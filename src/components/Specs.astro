@@ -30,6 +30,8 @@ interface Product {
   featured: boolean;
   /** A page of its own for this product, linked under the quote button. */
   href?: string;
+  /** Makes the card title a link to the product page (no separate "details" link). */
+  titleHref?: string;
 }
 
 // Shared with the JSON-LD — see src/config/specs.ts.
@@ -57,6 +59,7 @@ const products: Product[] = [
     grade: t('peat.value.form'),
     desc: t('specs.peat.desc'),
     badge: t('specs.peat.badge'),
+    titleHref: routePath('peatBriquettes', lang),
     segments: 'home',
     lead: { label: t('specs.row.material'), value: t('peat.value.material') },
     rows: peatRows,
@@ -229,7 +232,15 @@ const isLoneLast = (index: number) =>
                     </svg>
                   </span>
                   <div>
-                    <h3 class="text-2xl xl:text-xl">{product.title}</h3>
+                    <h3 class="text-2xl xl:text-xl">
+                      {product.titleHref ? (
+                        <a href={product.titleHref} class="underline-offset-4 transition-colors hover:text-wood-700 hover:underline">
+                          {product.title}
+                        </a>
+                      ) : (
+                        product.title
+                      )}
+                    </h3>
                     <p class="mt-1 text-sm font-semibold uppercase tracking-wider text-stone-500 xl:text-xs">
                       {product.grade}
                     </p>
