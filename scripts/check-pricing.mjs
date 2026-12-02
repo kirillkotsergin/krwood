@@ -32,6 +32,10 @@ const PRICED_PAGES = {
   'en/index.html': 4,
   'pl/index.html': 4,
   'it/index.html': 4,
+  'pelletid-6-mm/index.html': 1,
+  'en/wood-pellets-6-mm/index.html': 1,
+  'pl/pellet-drzewny-6-mm/index.html': 1,
+  'it/pellet-di-legno-6-mm/index.html': 1,
   'ligniin-pelletid/index.html': 1,
   'en/lignin-pellets/index.html': 1,
   'pl/pellet-ligninowy/index.html': 1,
@@ -71,6 +75,7 @@ function expectedProducts(page) {
     return [ID.pellet6mm, ID.pellet8mm, ID.lignin, ID.peat];
   }
   if (/lign/.test(page)) return [ID.lignin];
+  if (/(pelletid-6|6-mm)/.test(page)) return [ID.pellet6mm];
   if (/(turba|peat|torf|torba)/.test(page)) return [ID.peat];
   return [];
 }

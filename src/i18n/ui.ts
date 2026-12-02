@@ -133,6 +133,59 @@ const et = {
   'specs.d6.title': 'Pelletid 6 mm',
   'specs.d6.desc': 'Universaalne valik kodukateldele, pelletikaminatele ja väiksematele süsteemidele.',
   'specs.d6.badge': 'Populaarseim',
+  'nav.pellet6': 'Pelletid 6 mm',
+  'specs.more': 'Vaata lähemalt',
+  'pellet6.meta.title': 'Pelletid 6 mm ENplus A1 — tarne üle Eesti | KR Wood',
+  'pellet6.meta.description':
+    'ENplus A1 pelletid 6 mm kodukateldele, pelletikaminatele ja väiksematele süsteemidele. Kütteväärtus ≥ 4,9 kWh/kg, tuhk ≤ 0,5 %. Tarne üle Eesti või Loo laost.',
+  'pellet6.hero.titleAccent': 'Kodukateldele ja pelletikaminatele',
+  'pellet6.hero.lead':
+    '100% looduslik okaspuit ilma liimide ja keemiliste lisaaineteta. ENplus A1 kvaliteet, kõrge kütteväärtus ja madal tuhasisaldus — universaalne pellet kodukateldele, pelletikaminatele ja väiksematele süsteemidele.',
+  'pellet6.hero.ctaPrimary': 'Küsi pakkumist',
+  'pellet6.hero.ctaSecondary': 'Vaata tehnilisi andmeid',
+  'pellet6.answer.title': 'Lühike vastus',
+  'pellet6.answer.text':
+    '6 mm ENplus A1 pelletid on universaalne valik kodukateldele, pelletikaminatele ja väiksematele süsteemidele. Hind on {price} {perTon} (hulgihind tellimustele alates {min} tonnist). {vatNote} Kütteväärtus {calorific}, tuhasisaldus {ash}. Tarnime üle Eesti ja Baltikumis, kauba saab ka ise peale võtta meie laost Loos.',
+  'pellet6.overview.eyebrow': 'Toode',
+  'pellet6.overview.title': '6 mm pelletid ENplus A1 kvaliteediga',
+  'pellet6.overview.p1':
+    'Meie 6 mm pelletid pressitakse värskest okaspuidu saepurust (mänd, kuusk) ilma liimide, sideainete ja keemiliste lisaaineteta. Need vastavad ENplus A1 klassile — Euroopa puidugraanulite kvaliteedisertifikaadi kõrgeimale tasemele.',
+  'pellet6.overview.p2':
+    'Läbimõõt 6 mm on universaalne valik kodukateldele, pelletikaminatele ja väiksematele süsteemidele. Kahtluse korral kontrollige, millist läbimõõtu Teie katla tootja soovitab.',
+  'pellet6.benefits.title': 'Miks valida 6 mm pelletid',
+  'pellet6.specs.title': '6 mm pelletite tehnilised näitajad',
+  'pellet6.specs.subtitle': 'ENplus A1 klassi näitajad, pakendid ja hind tonni kohta.',
+  'pellet6.compare.title': '6 mm või 8 mm pelletid?',
+  'pellet6.compare.lead':
+    'Mõlemad on sama ENplus A1 kvaliteediga — kütteväärtus, tuhasisaldus ja niiskusesisaldus on samad. Erinevus on läbimõõdus ja kasutuses.',
+  'pellet6.compare.use': 'Sobib',
+  'pellet6.compare.price': 'Hind tonni kohta',
+  'pellet6.compare.grade': 'Kvaliteediklass',
+  'pellet6.compare.link': 'Vaata 8 mm pelleteid',
+  'pellet6.faq.eyebrow': 'KKK',
+  'pellet6.faq.title': '6 mm pelletid: korduma kippuvad küsimused',
+  'pellet6.faq.q1': 'Millistele katlatele ja kaminatele 6 mm pelletid sobivad?',
+  'pellet6.faq.a1':
+    'Läbimõõt 6 mm on universaalne valik kodukateldele, pelletikaminatele ja väiksematele süsteemidele. Sobiva läbimõõdu määrab Teie seadme tootja, seega vaadake enne ostu kasutusjuhendist, millist pelletit ta soovitab.',
+  'pellet6.faq.q2': 'Kui palju 6 mm pelletid maksavad?',
+  'pellet6.faq.a2':
+    '6 mm ENplus A1 pelletid maksavad {price} {perTon} (hulgihind tellimustele alates {min} tonnist). {vatNote} Täpse pakkumise saamiseks andke teada soovitud kogus, pakend ja tarneaadress.',
+  'pellet6.faq.q3': 'Mis vahe on 6 mm ja 8 mm pelletitel?',
+  'pellet6.faq.a3':
+    'Kvaliteet on sama: ENplus A1, kütteväärtus {calorific}, tuhasisaldus {ash} ja niiskusesisaldus {moisture}. Erinevus on läbimõõdus: 6 mm sobib kodukateldele, pelletikaminatele ja väiksematele süsteemidele, 8 mm suurematele katlamajadele, tööstuslikele põletitele ja mahukale tarbimisele.',
+  'pellet6.faq.q4': 'Millises pakendis 6 mm pelleteid saab?',
+  'pellet6.faq.a4':
+    '15 kg kotid alustel (65 kotti, kokku 975 kg alusel, termokile all ja ilmastikukindlalt) või 1000 kg Big Bag tõstesangade ja põhjaluugiga. Kotid sobivad eramajadele, Big Bag on parim valik suurema koguse soodsaks ladustamiseks.',
+  'pellet6.faq.q5': 'Kuhu te 6 mm pelleteid tarnite?',
+  'pellet6.faq.a5':
+    'Toimetame pelletid kohale üle Eesti, sealhulgas Tallinnasse ja kogu Harjumaale, ning Baltikumis. Kauba saab ka ise peale võtta meie laost Loos, Tallinna külje all. Ekspordime ka konteinerite ja täisautokoormustega (24 t) mis tahes riiki.',
+  'pellet6.faq.q6': 'Kas pelletid sisaldavad lisaaineid?',
+  'pellet6.faq.a6':
+    'Ei. Pelletid pressitakse värskest okaspuidu saepurust (mänd, kuusk) ilma liimide, sideainete ja keemiliste lisaaineteta — see on 100% looduslik ja taastuv kütus.',
+  'pellet6.cta.title': 'Vajate 6 mm pelleteid?',
+  'pellet6.cta.text':
+    'Kirjutage soovitud kogus, pakend ja tarneaadress ning vastame hinnapakkumisega ühe tööpäeva jooksul.',
+  'pellet6.cta.button': 'Küsi pakkumist',
   'specs.d8.title': 'Pelletid 8 mm',
   'specs.d8.desc': 'Sobib suurematele katlamajadele, tööstuslikele põletitele ja mahukale tarbimisele.',
   'specs.d8.badge': 'Tööstuslik',
@@ -743,6 +796,59 @@ const en: Dictionary = {
   'specs.d6.title': '6 mm pellets',
   'specs.d6.desc': 'The universal choice for domestic boilers, pellet stoves and smaller systems.',
   'specs.d6.badge': 'Most popular',
+  'nav.pellet6': '6 mm pellets',
+  'specs.more': 'See details',
+  'pellet6.meta.title': '6 mm Wood Pellets ENplus A1 — Delivery in Estonia | KR Wood',
+  'pellet6.meta.description':
+    'ENplus A1 wood pellets, 6 mm, for domestic boilers, pellet stoves and smaller systems. ≥ 4.9 kWh/kg, ash ≤ 0.5 %. Delivery across Estonia or collect in Loo.',
+  'pellet6.hero.titleAccent': 'For home boilers and pellet stoves',
+  'pellet6.hero.lead':
+    '100% natural softwood with no glues or chemical additives. ENplus A1 quality, high heat output and low ash content — the universal pellet for domestic boilers, pellet stoves and smaller systems.',
+  'pellet6.hero.ctaPrimary': 'Request a quote',
+  'pellet6.hero.ctaSecondary': 'See specifications',
+  'pellet6.answer.title': 'The short answer',
+  'pellet6.answer.text':
+    '6 mm ENplus A1 pellets are the universal choice for domestic boilers, pellet stoves and smaller systems. The price is {price} {perTon} (wholesale price, for orders from {min} tonnes). {vatNote} Calorific value {calorific}, ash content {ash}. We deliver across Estonia and the Baltics, or you can collect from our warehouse in Loo.',
+  'pellet6.overview.eyebrow': 'The product',
+  'pellet6.overview.title': '6 mm pellets in ENplus A1 quality',
+  'pellet6.overview.p1':
+    'Our 6 mm pellets are pressed from fresh softwood sawdust (pine, spruce) with no glues, binding agents or chemical additives. They meet the ENplus A1 class — the highest level of the European wood pellet quality certificate.',
+  'pellet6.overview.p2':
+    'The 6 mm diameter is the universal choice for domestic boilers, pellet stoves and smaller systems. If in doubt, check which diameter your boiler manufacturer recommends.',
+  'pellet6.benefits.title': 'Why choose 6 mm pellets',
+  'pellet6.specs.title': '6 mm pellet specifications',
+  'pellet6.specs.subtitle': 'ENplus A1 class figures, packaging and the price per tonne.',
+  'pellet6.compare.title': '6 mm or 8 mm pellets?',
+  'pellet6.compare.lead':
+    'Both are the same ENplus A1 quality — the same calorific value, ash and moisture content. The difference is the diameter and what it is used for.',
+  'pellet6.compare.use': 'Suited to',
+  'pellet6.compare.price': 'Price per tonne',
+  'pellet6.compare.grade': 'Quality class',
+  'pellet6.compare.link': 'See 8 mm pellets',
+  'pellet6.faq.eyebrow': 'FAQ',
+  'pellet6.faq.title': '6 mm pellets: frequently asked questions',
+  'pellet6.faq.q1': 'Which boilers and stoves are 6 mm pellets for?',
+  'pellet6.faq.a1':
+    'The 6 mm diameter is the universal choice for domestic boilers, pellet stoves and smaller systems. The right diameter is set by your appliance manufacturer, so check the manual for the pellet it recommends before you buy.',
+  'pellet6.faq.q2': 'How much do 6 mm pellets cost?',
+  'pellet6.faq.a2':
+    '6 mm ENplus A1 pellets cost {price} {perTon} (wholesale price, for orders from {min} tonnes). {vatNote} For an exact quote, tell us the quantity, the packaging and the delivery address.',
+  'pellet6.faq.q3': 'What is the difference between 6 mm and 8 mm pellets?',
+  'pellet6.faq.a3':
+    'The quality is the same: ENplus A1, a calorific value of {calorific}, ash content of {ash} and moisture content of {moisture}. The difference is the diameter: 6 mm suits domestic boilers, pellet stoves and smaller systems; 8 mm suits larger boiler houses, industrial burners and high-volume consumption.',
+  'pellet6.faq.q4': 'What packaging do 6 mm pellets come in?',
+  'pellet6.faq.a4':
+    '15 kg bags on pallets (65 bags, 975 kg per pallet, shrink-wrapped and weatherproof) or a 1000 kg Big Bag with lifting loops and a bottom discharge spout. The bags suit private households; the Big Bag is the most economical way to store larger volumes.',
+  'pellet6.faq.q5': 'Where do you deliver 6 mm pellets?',
+  'pellet6.faq.a5':
+    'We deliver throughout Estonia, Tallinn and Harju County included, and the Baltics, and export by container and full truckload (24 t) to any country. You can also collect from our warehouse in Loo, just outside Tallinn.',
+  'pellet6.faq.q6': 'Do the pellets contain additives?',
+  'pellet6.faq.a6':
+    'No. The pellets are pressed from fresh softwood sawdust (pine, spruce) with no glues, binding agents or chemical additives — a 100% natural, renewable fuel.',
+  'pellet6.cta.title': 'Need 6 mm pellets?',
+  'pellet6.cta.text':
+    'Tell us the quantity, packaging and delivery address you need, and we will come back to you with a price quote within one business day.',
+  'pellet6.cta.button': 'Request a quote',
   'specs.d8.title': '8 mm pellets',
   'specs.d8.desc': 'Suited to larger boiler houses, industrial burners and high-volume consumption.',
   'specs.d8.badge': 'Industrial',
@@ -1309,6 +1415,59 @@ const pl: Dictionary = {
   'specs.d6.title': 'Pellet 6 mm',
   'specs.d6.desc': 'Uniwersalny wybór do kotłów domowych, kominków na pellet i mniejszych instalacji.',
   'specs.d6.badge': 'Najpopularniejszy',
+  'nav.pellet6': 'Pellet 6 mm',
+  'specs.more': 'Zobacz szczegóły',
+  'pellet6.meta.title': 'Pellet 6 mm ENplus A1 — dostawa z Estonii | KR Wood',
+  'pellet6.meta.description':
+    'Pellet drzewny 6 mm ENplus A1 do kotłów domowych, kominków na pellet i mniejszych instalacji. ≥ 4,9 kWh/kg, popiół ≤ 0,5 %. Dostawa z Estonii lub odbiór w Loo.',
+  'pellet6.hero.titleAccent': 'Do kotłów domowych i kominków',
+  'pellet6.hero.lead':
+    '100% naturalne drewno iglaste bez klejów i dodatków chemicznych. Jakość ENplus A1, wysoka wartość opałowa i niska zawartość popiołu — uniwersalny pellet do kotłów domowych, kominków na pellet i mniejszych instalacji.',
+  'pellet6.hero.ctaPrimary': 'Zapytaj o ofertę',
+  'pellet6.hero.ctaSecondary': 'Zobacz dane techniczne',
+  'pellet6.answer.title': 'W skrócie',
+  'pellet6.answer.text':
+    'Pellet 6 mm ENplus A1 to uniwersalny wybór do kotłów domowych, kominków na pellet i mniejszych instalacji. Cena wynosi {price} {perTon} (cena hurtowa przy zamówieniach od {min} ton). {vatNote} Wartość opałowa {calorific}, zawartość popiołu {ash}. Dostarczamy do Polski i do każdego innego kraju, w kontenerach i pełnymi ładunkami (24 t); możliwy jest też odbiór własny z naszego magazynu w Loo.',
+  'pellet6.overview.eyebrow': 'Produkt',
+  'pellet6.overview.title': 'Pellet 6 mm w jakości ENplus A1',
+  'pellet6.overview.p1':
+    'Nasz pellet 6 mm jest prasowany ze świeżych trocin drewna iglastego (sosna, świerk), bez klejów, środków wiążących i dodatków chemicznych. Spełnia klasę ENplus A1 — najwyższy poziom europejskiego certyfikatu jakości pelletu drzewnego.',
+  'pellet6.overview.p2':
+    'Średnica 6 mm to uniwersalny wybór do kotłów domowych, kominków na pellet i mniejszych instalacji. W razie wątpliwości sprawdź, jaką średnicę zaleca producent Twojego kotła.',
+  'pellet6.benefits.title': 'Dlaczego pellet 6 mm',
+  'pellet6.specs.title': 'Parametry pelletu 6 mm',
+  'pellet6.specs.subtitle': 'Parametry klasy ENplus A1, opakowania i cena za tonę.',
+  'pellet6.compare.title': 'Pellet 6 mm czy 8 mm?',
+  'pellet6.compare.lead':
+    'Oba mają tę samą jakość ENplus A1 — taką samą wartość opałową, zawartość popiołu i wilgotność. Różnią się średnicą i zastosowaniem.',
+  'pellet6.compare.use': 'Przeznaczenie',
+  'pellet6.compare.price': 'Cena za tonę',
+  'pellet6.compare.grade': 'Klasa jakości',
+  'pellet6.compare.link': 'Zobacz pellet 8 mm',
+  'pellet6.faq.eyebrow': 'FAQ',
+  'pellet6.faq.title': 'Pellet 6 mm — najczęstsze pytania',
+  'pellet6.faq.q1': 'Do jakich kotłów i kominków jest pellet 6 mm?',
+  'pellet6.faq.a1':
+    'Średnica 6 mm to uniwersalny wybór do kotłów domowych, kominków na pellet i mniejszych instalacji. Odpowiednią średnicę określa producent urządzenia, dlatego przed zakupem sprawdź w instrukcji, jaki pellet zaleca.',
+  'pellet6.faq.q2': 'Ile kosztuje pellet 6 mm?',
+  'pellet6.faq.a2':
+    'Pellet 6 mm ENplus A1 kosztuje {price} {perTon} (cena hurtowa przy zamówieniach od {min} ton). {vatNote} Aby otrzymać dokładną ofertę, podaj potrzebną ilość, rodzaj opakowania i adres dostawy.',
+  'pellet6.faq.q3': 'Czym różni się pellet 6 mm od 8 mm?',
+  'pellet6.faq.a3':
+    'Jakość jest taka sama: ENplus A1, wartość opałowa {calorific}, zawartość popiołu {ash} i wilgotność {moisture}. Różni się średnica: 6 mm pasuje do kotłów domowych, kominków na pellet i mniejszych instalacji, a 8 mm do większych kotłowni, palników przemysłowych i dużego zużycia.',
+  'pellet6.faq.q4': 'W jakim opakowaniu jest pellet 6 mm?',
+  'pellet6.faq.a4':
+    'Worki 15 kg na paletach (65 worków, 975 kg na palecie, zabezpieczone folią termokurczliwą i odporne na warunki atmosferyczne) albo big bag 1000 kg z uchwytami do podnoszenia i wysypem dolnym. Worki sprawdzają się w gospodarstwach domowych, a big bag to najbardziej ekonomiczny sposób magazynowania większych ilości.',
+  'pellet6.faq.q5': 'Dokąd dostarczacie pellet 6 mm?',
+  'pellet6.faq.a5':
+    'Dostarczamy pellet drzewny do Polski i do każdego innego kraju, w kontenerach i pełnymi ładunkami (24 t). Na terenie Estonii i krajów bałtyckich dowozimy na miejsce, możliwy jest też odbiór własny z naszego magazynu w Loo pod Tallinnem.',
+  'pellet6.faq.q6': 'Czy pellet zawiera dodatki?',
+  'pellet6.faq.a6':
+    'Nie. Pellet jest prasowany ze świeżych trocin drewna iglastego (sosna, świerk), bez klejów, środków wiążących i dodatków chemicznych — to w 100% naturalne, odnawialne paliwo.',
+  'pellet6.cta.title': 'Potrzebujesz pelletu 6 mm?',
+  'pellet6.cta.text':
+    'Napisz nam, jakiej ilości, opakowania i adresu dostawy potrzebujesz, a odpowiemy z wyceną w ciągu jednego dnia roboczego.',
+  'pellet6.cta.button': 'Zapytaj o ofertę',
   'specs.d8.title': 'Pellet 8 mm',
   'specs.d8.desc': 'Przeznaczony do większych kotłowni, palników przemysłowych i dużego zużycia.',
   'specs.d8.badge': 'Przemysłowy',
@@ -1879,6 +2038,59 @@ const it: Dictionary = {
   'specs.d6.title': 'Pellet 6 mm',
   'specs.d6.desc': 'La scelta universale per caldaie domestiche, stufe a pellet e piccoli impianti.',
   'specs.d6.badge': 'Il più richiesto',
+  'nav.pellet6': 'Pellet 6 mm',
+  'specs.more': 'Scopri i dettagli',
+  'pellet6.meta.title': 'Pellet di legno 6 mm ENplus A1 | KR Wood Estonia',
+  'pellet6.meta.description':
+    'Pellet di legno 6 mm ENplus A1 per caldaie domestiche, stufe a pellet e piccoli impianti. ≥ 4,9 kWh/kg, ceneri ≤ 0,5 %. Consegna in Italia o ritiro a Loo.',
+  'pellet6.hero.titleAccent': 'Per caldaie domestiche e stufe a pellet',
+  'pellet6.hero.lead':
+    '100% legno di conifera naturale, senza colle né additivi chimici. Qualità ENplus A1, alto potere calorifico e poche ceneri: il pellet universale per caldaie domestiche, stufe a pellet e piccoli impianti.',
+  'pellet6.hero.ctaPrimary': 'Richiedi un preventivo',
+  'pellet6.hero.ctaSecondary': 'Vedi i dati tecnici',
+  'pellet6.answer.title': 'In breve',
+  'pellet6.answer.text':
+    'Il pellet ENplus A1 da 6 mm è la scelta universale per caldaie domestiche, stufe a pellet e piccoli impianti. Il prezzo è {price} {perTon} (prezzo all’ingrosso per ordini a partire da {min} tonnellate). {vatNote} Potere calorifico {calorific}, ceneri {ash}. Consegniamo in Italia, in container e a carico completo (24 t); è possibile anche il ritiro presso il nostro magazzino di Loo.',
+  'pellet6.overview.eyebrow': 'Il prodotto',
+  'pellet6.overview.title': 'Pellet da 6 mm di qualità ENplus A1',
+  'pellet6.overview.p1':
+    'Il nostro pellet da 6 mm è prodotto con segatura fresca di conifera (pino, abete rosso), senza colle, leganti o additivi chimici. Rispetta la classe ENplus A1, il livello più alto della certificazione europea di qualità per il pellet di legno.',
+  'pellet6.overview.p2':
+    'Il diametro da 6 mm è la scelta universale per caldaie domestiche, stufe a pellet e piccoli impianti. Nel dubbio, verifica il diametro consigliato dal produttore della tua stufa o caldaia.',
+  'pellet6.benefits.title': 'Perché scegliere il pellet da 6 mm',
+  'pellet6.specs.title': 'Specifiche del pellet da 6 mm',
+  'pellet6.specs.subtitle': 'Valori della classe ENplus A1, confezioni e prezzo a tonnellata.',
+  'pellet6.compare.title': 'Pellet da 6 mm o da 8 mm?',
+  'pellet6.compare.lead':
+    'Hanno la stessa qualità ENplus A1: stesso potere calorifico, stesse ceneri e stessa umidità. Cambiano il diametro e l’impiego.',
+  'pellet6.compare.use': 'Ideale per',
+  'pellet6.compare.price': 'Prezzo a tonnellata',
+  'pellet6.compare.grade': 'Classe di qualità',
+  'pellet6.compare.link': 'Vedi il pellet da 8 mm',
+  'pellet6.faq.eyebrow': 'FAQ',
+  'pellet6.faq.title': 'Pellet da 6 mm: domande frequenti',
+  'pellet6.faq.q1': 'Per quali caldaie e stufe è il pellet da 6 mm?',
+  'pellet6.faq.a1':
+    'Il diametro da 6 mm è la scelta universale per caldaie domestiche, stufe a pellet e piccoli impianti. Il diametro giusto lo stabilisce il produttore dell’apparecchio: prima dell’acquisto controlla nel manuale quale pellet consiglia.',
+  'pellet6.faq.q2': 'Quanto costa il pellet da 6 mm?',
+  'pellet6.faq.a2':
+    'Il pellet ENplus A1 da 6 mm costa {price} {perTon} (prezzo all’ingrosso per ordini a partire da {min} tonnellate). {vatNote} Per un preventivo preciso, indicaci la quantità, la confezione e l’indirizzo di consegna.',
+  'pellet6.faq.q3': 'Che differenza c’è tra pellet da 6 mm e da 8 mm?',
+  'pellet6.faq.a3':
+    'La qualità è la stessa: ENplus A1, potere calorifico {calorific}, ceneri {ash} e umidità {moisture}. Cambia il diametro: il 6 mm è adatto a caldaie domestiche, stufe a pellet e piccoli impianti, l’8 mm a grandi centrali termiche, bruciatori industriali e consumi elevati.',
+  'pellet6.faq.q4': 'In quali confezioni è disponibile il pellet da 6 mm?',
+  'pellet6.faq.a4':
+    'Sacchi da 15 kg su bancale (65 sacchi, 975 kg per bancale, cellofanati e protetti dalle intemperie) oppure big bag da 1000 kg con maniglie di sollevamento e scarico dal fondo. I sacchi sono ideali per l’uso domestico, il big bag è la soluzione più conveniente per stoccare grandi quantità.',
+  'pellet6.faq.q5': 'Dove consegnate il pellet da 6 mm?',
+  'pellet6.faq.a5':
+    'Consegniamo in Italia, in container e a carico completo (24 t), così come in Estonia, nei Paesi baltici e in qualsiasi altro paese. È possibile anche il ritiro presso il nostro magazzino di Loo, alle porte di Tallinn.',
+  'pellet6.faq.q6': 'Il pellet contiene additivi?',
+  'pellet6.faq.a6':
+    'No. Il pellet è prodotto con segatura fresca di conifera (pino, abete rosso), senza colle, leganti o additivi chimici: un combustibile naturale al 100% e rinnovabile.',
+  'pellet6.cta.title': 'Ti serve il pellet da 6 mm?',
+  'pellet6.cta.text':
+    'Indicaci quantità, confezione e indirizzo di consegna: ti invieremo un preventivo entro un giorno lavorativo.',
+  'pellet6.cta.button': 'Richiedi un preventivo',
   'specs.d8.title': 'Pellet 8 mm',
   'specs.d8.desc': 'Ideale per grandi centrali termiche, bruciatori industriali e consumi elevati.',
   'specs.d8.badge': 'Industriale',

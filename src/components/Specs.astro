@@ -28,6 +28,8 @@ interface Product {
   /** Rows after the lead row. */
   rows: SpecRow[];
   featured: boolean;
+  /** A page of its own for this product, linked under the quote button. */
+  href?: string;
 }
 
 // Shared with the JSON-LD — see src/config/specs.ts.
@@ -78,6 +80,7 @@ const products: Product[] = [
     lead: { label: diameter, value: '6 mm' },
     rows: pelletRows,
     featured: true,
+    href: routePath('pellet6mm', lang),
   },
   {
     id: 'pellet-8mm',
@@ -327,6 +330,14 @@ const isLoneLast = (index: number) =>
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </a>
+              {product.href && (
+                <a
+                  href={product.href}
+                  class="mt-3 flex min-h-11 items-center justify-center text-sm font-bold text-forest-800 underline-offset-4 hover:underline"
+                >
+                  {t('specs.more')}
+                </a>
+              )}
             </footer>
           </article>
         ))

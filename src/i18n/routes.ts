@@ -33,6 +33,12 @@ export const routes = {
     pl: 'pellet-ligninowy',
     it: 'pellet-di-lignina',
   },
+  pellet6mm: {
+    et: 'pelletid-6-mm',
+    en: 'wood-pellets-6-mm',
+    pl: 'pellet-drzewny-6-mm',
+    it: 'pellet-di-legno-6-mm',
+  },
   peatBriquettes: {
     et: 'turbabrikett',
     en: 'peat-briquettes',

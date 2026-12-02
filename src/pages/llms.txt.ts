@@ -55,7 +55,7 @@ const otherLanguages = (Object.keys(languages) as Lang[])
   .filter((lang) => lang !== 'en')
   .map(
     (lang) =>
-      `- ${languages[lang]}${lang === defaultLang ? ' (default)' : ''}: ${abs(routePath('home', lang))} · ${abs(routePath('ligninPellets', lang))} · ${abs(routePath('peatBriquettes', lang))}`,
+      `- ${languages[lang]}${lang === defaultLang ? ' (default)' : ''}: ${abs(routePath('home', lang))} · ${abs(routePath('pellet6mm', lang))} · ${abs(routePath('ligninPellets', lang))} · ${abs(routePath('peatBriquettes', lang))}`,
   )
   .join('\n');
 
@@ -84,7 +84,7 @@ ${t('specs.d6.desc')}
 
 ${list([diameter('6 mm'), pelletPackagingRow(t), ...pelletSpecRows(t)])}
 ${priceLine('pellet6mm')}
-- Details: ${abs(anchorLink('pellet-6mm', 'en'))}
+- Details: ${abs(routePath('pellet6mm', 'en'))}
 
 ### ${t('specs.d8.title')} — ${PELLET_CERTIFICATION.name}
 
@@ -123,6 +123,7 @@ ${priceLine('peatBriquettes')}; one pallet is 1000 kg
 ## Pages
 
 - [Wood pellets](${abs(routePath('home', 'en'))}): products, prices, packaging, FAQ and the enquiry form
+- [6 mm wood pellets](${abs(routePath('pellet6mm', 'en'))}): the 6 mm ENplus A1 pellet — specifications, 6 mm vs 8 mm, price and FAQ
 - [Lignin pellets](${abs(routePath('ligninPellets', 'en'))}): specifications, industrial applications and FAQ
 - [Peat briquettes](${abs(routePath('peatBriquettes', 'en'))}): what they are, how they burn, where to use them, specifications, price and FAQ
 - [Privacy policy](${abs(routePath('privacy', 'en'))})

@@ -359,10 +359,10 @@ The "B2B" button opens the contact form with *Company with VAT* preselected.
 
 | Locale | Routes |
 | --- | --- |
-| Estonian (`et`) | `/` · `/ligniin-pelletid/` · `/turbabrikett/` · `/privacy/` — default, no `/et/` prefix |
-| English (`en`) | `/en/` · `/en/lignin-pellets/` · `/en/peat-briquettes/` · `/en/privacy/` |
-| Polish (`pl`) | `/pl/` · `/pl/pellet-ligninowy/` · `/pl/brykiet-torfowy/` · `/pl/privacy/` |
-| Italian (`it`) | `/it/` · `/it/pellet-di-lignina/` · `/it/bricchetti-di-torba/` · `/it/privacy/` |
+| Estonian (`et`) | `/` · `/pelletid-6-mm/` · `/ligniin-pelletid/` · `/turbabrikett/` · `/privacy/` — default, no `/et/` prefix |
+| English (`en`) | `/en/` · `/en/wood-pellets-6-mm/` · `/en/lignin-pellets/` · `/en/peat-briquettes/` · `/en/privacy/` |
+| Polish (`pl`) | `/pl/` · `/pl/pellet-drzewny-6-mm/` · `/pl/pellet-ligninowy/` · `/pl/brykiet-torfowy/` · `/pl/privacy/` |
+| Italian (`it`) | `/it/` · `/it/pellet-di-legno-6-mm/` · `/it/pellet-di-lignina/` · `/it/bricchetti-di-torba/` · `/it/privacy/` |
 
 Routing is configured by the `i18n` block in `astro.config.ts`
 (`prefixDefaultLocale: false`), whose locale list is read from `languages` in

@@ -1,0 +1,12 @@
+---
+// English — /en/wood-pellets-6-mm/
+import Layout from '../../layouts/Layout.astro';
+import Pellets6mm from '../../components/Pellets6mm.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<Layout title={t('pellet6.meta.title')} description={t('pellet6.meta.description')}>
+  <Pellets6mm />
+</Layout>

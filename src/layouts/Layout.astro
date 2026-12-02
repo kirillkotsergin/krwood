@@ -108,12 +108,13 @@ const otherOgLocales = (Object.keys(ogLocales) as Lang[])
   .filter((code) => code !== lang)
   .map((code) => ogLocales[code]);
 
-// Where each product can be enquired about, in the visitor's locale. The two
-// pellet diameters live in the landing page's product cards; lignin and peat
-// each have a page of their own, with a per-locale slug.
+// Where each product can be enquired about, in the visitor's locale. The 8 mm
+// pellet lives in the landing page's product cards; the 6 mm pellet, lignin
+// and peat each have a page of their own, with a per-locale slug.
 const landingUrl = new URL(localizePath('/', lang), origin).href;
 const ligninUrl = new URL(routePath('ligninPellets', lang), origin).href;
 const peatUrl = new URL(routePath('peatBriquettes', lang), origin).href;
+const pellet6Url = new URL(routePath('pellet6mm', lang), origin).href;
 
 // Spec rows for `additionalProperty` — the same rows the visible tables show,
 // with the diameter first and, for the wood pellets, both packaging formats.
@@ -132,7 +133,8 @@ const catalogue: SchemaProduct[] = [
     key: 'pellet6mm',
     name: t('specs.d6.title'),
     description: t('specs.d6.desc'),
-    url: `${landingUrl}#pellet-6mm`,
+    // The 6 mm pellet has a page of its own since 02.12.2026.
+    url: pellet6Url,
     material: t('specs.value.material'),
     properties: pelletProperties('6 mm'),
     enplusCertified: true,
@@ -183,7 +185,9 @@ const mainEntityId =
     ? PRODUCT_IDS.ligninPellets
     : routeKey === 'peatBriquettes'
       ? PRODUCT_IDS.peatBriquettes
-      : undefined;
+      : routeKey === 'pellet6mm'
+        ? PRODUCT_IDS.pellet6mm
+        : undefined;
 
 const jsonLd = noindex
   ? [businessSchema]
