@@ -297,11 +297,25 @@ const isLoneLast = (index: number) =>
                   ))}
                 </tbody>
               </table>
+              {product.href && (
+                <a
+                  href={product.href}
+                  class="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-forest-800 underline underline-offset-4 hover:text-wood-700"
+                >
+                  {t('specs.more')}
+                </a>
+              )}
             </div>
 
-            {/* Price */}
-            <div class="px-7 pb-2 xl:px-6">
-              <PriceTag product={product.priceKey} tone={product.featured ? 'wood' : 'forest'} />
+            {/* Price. data-price: the script below gives every price in a row the
+                same height, so the amounts sit on one line whether or not a card
+                has the wholesale note. */}
+            <div class="flex px-7 pb-2 xl:px-6" data-price>
+              <PriceTag
+                product={product.priceKey}
+                tone={product.featured ? 'wood' : 'forest'}
+                class="w-full"
+              />
             </div>
 
             {/* Card footer CTA */}
@@ -330,14 +344,6 @@ const isLoneLast = (index: number) =>
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </a>
-              {product.href && (
-                <a
-                  href={product.href}
-                  class="mt-3 flex min-h-11 items-center justify-center text-sm font-bold text-forest-800 underline-offset-4 hover:underline"
-                >
-                  {t('specs.more')}
-                </a>
-              )}
             </footer>
           </article>
         ))
@@ -390,6 +396,27 @@ const isLoneLast = (index: number) =>
     link.addEventListener('click', () => prefillMessage(link.dataset.quote ?? ''));
   });
 
+  // Prices on one line: a card whose price has the wholesale note has a taller
+  // price box than one without, which would push its amount up. Every price
+  // box in a row gets the height of the tallest, content at the top.
+  function alignPrices() {
+    const boxes = [...document.querySelectorAll<HTMLElement>('[data-spec-grid] > article:not([hidden]) [data-price]')];
+    boxes.forEach((box) => (box.style.minHeight = ''));
+    const rows = new Map<number, HTMLElement[]>();
+    boxes.forEach((box) => {
+      const top = (box.closest('article') as HTMLElement).offsetTop;
+      rows.set(top, [...(rows.get(top) ?? []), box]);
+    });
+    rows.forEach((group) => {
+      if (group.length < 2) return;
+      const tallest = Math.max(...group.map((box) => box.offsetHeight));
+      group.forEach((box) => (box.style.minHeight = `${tallest}px`));
+    });
+  }
+  alignPrices();
+  window.addEventListener('resize', alignPrices);
+  document.fonts?.ready.then(alignPrices);
+
   // Use-case filter: show only the cards that answer the chosen use.
   const tabs = document.querySelectorAll<HTMLButtonElement>('[data-spec-tabs] [data-tab]');
   const cards = document.querySelectorAll<HTMLElement>('[data-spec-grid] > article');
@@ -401,6 +428,7 @@ const isLoneLast = (index: number) =>
         const match = wanted === 'all' || (card.dataset.segments ?? '').split(' ').includes(wanted);
         card.hidden = !match;
       });
+      alignPrices();
     });
   });
 </script>
