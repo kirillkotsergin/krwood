@@ -16,6 +16,8 @@ interface Product {
   grade: string;
   desc: string;
   badge: string;
+  /** Use cases the card is shown for in the tab filter: home, boiler, industrial. */
+  segments: string;
   /**
    * Set for a badge too long to share the title row: it then sits on a line
    * of its own under the title instead of in the top corner.
@@ -60,6 +62,7 @@ const products: Product[] = [
     grade: t('peat.value.form'),
     desc: t('specs.peat.desc'),
     badge: t('specs.peat.badge'),
+    segments: 'home',
     lead: { label: t('specs.row.material'), value: t('peat.value.material') },
     rows: peatRows,
     featured: false,
@@ -71,6 +74,7 @@ const products: Product[] = [
     grade: 'ENplus® A1',
     desc: t('specs.d6.desc'),
     badge: t('specs.d6.badge'),
+    segments: 'home',
     lead: { label: diameter, value: '6 mm' },
     rows: pelletRows,
     featured: true,
@@ -82,6 +86,7 @@ const products: Product[] = [
     grade: 'ENplus® A1',
     desc: t('specs.d8.desc'),
     badge: t('specs.d8.badge'),
+    segments: 'boiler',
     lead: { label: diameter, value: '8 mm' },
     rows: pelletRows,
     featured: false,
@@ -94,6 +99,7 @@ const products: Product[] = [
     grade: t('lignin.value.packaging'),
     desc: t('specs.lignin.desc'),
     badge: t('specs.lignin.badge'),
+    segments: 'industrial',
     wideBadge: true,
     lead: { label: diameter, value: t('lignin.value.diameter') },
     rows: ligninRows,
@@ -105,6 +111,15 @@ const badgeClass = (product: Product) =>
   `rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
     product.featured ? 'bg-wood-600 text-white' : 'bg-forest-700 text-white'
   }`;
+
+// Filter chips above the grid: the cards already hold every figure, so the tabs
+// only narrow the choice. Without JavaScript they stay hidden and all four show.
+const tabs = [
+  { id: 'all', label: t('specs.tabs.all') },
+  { id: 'home', label: t('specs.tabs.home') },
+  { id: 'boiler', label: t('specs.tabs.boiler') },
+  { id: 'industrial', label: t('specs.tabs.industrial') },
+];
 
 /**
  * On an odd count, the last card is centred under the two-column row (lg).
@@ -141,19 +156,43 @@ const isLoneLast = (index: number) =>
       </p>
     </div>
 
-    <!-- Product cards -->
-    <div class="mx-auto mt-16 grid max-w-5xl gap-8 lg:mt-20 lg:grid-cols-2 xl:max-w-none xl:grid-cols-4 xl:gap-5">
+    <!-- Use-case filter (progressive enhancement: needs JavaScript, hidden without it) -->
+    <div class="mt-12 hidden justify-center [.js_&]:flex" data-animate>
+      <div
+        role="group"
+        aria-label={t('specs.tabs.label')}
+        class="inline-flex max-w-full flex-wrap justify-center gap-1.5 rounded-3xl border border-stone-200 bg-white p-1.5 shadow-soft sm:rounded-full"
+        data-spec-tabs
+      >
+        {
+          tabs.map((tab, index) => (
+            <button
+              type="button"
+              data-tab={tab.id}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              class="min-h-11 rounded-full px-5 py-2 text-sm font-bold text-stone-700 transition-colors duration-200 hover:bg-stone-100 aria-pressed:bg-graphite-900 aria-pressed:text-white"
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Product cards. From xl the row is flex so a filtered set of 1–3 cards stays centred. -->
+    <div class="mx-auto mt-10 grid max-w-5xl gap-8 lg:mt-12 lg:grid-cols-2 xl:flex xl:max-w-none xl:flex-wrap xl:justify-center xl:gap-5" data-spec-grid>
       {
         products.map((product, index) => (
           <article
             id={product.id}
+            data-segments={product.segments}
             data-animate
             data-animate-stagger
-            class={`relative flex flex-col overflow-hidden rounded-3xl border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-stone-900/[0.08] ${
+            class={`relative flex flex-col overflow-hidden rounded-3xl border bg-white shadow-soft transition-all xl:w-[calc((100%-3.75rem)/4)] duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-stone-900/[0.08] ${
               product.featured
                 ? 'border-wood-300 ring-1 ring-wood-200'
                 : 'border-stone-200'
-            } ${isLoneLast(index) ? 'lg:col-span-2 lg:mx-auto lg:w-[calc(50%-1rem)] xl:col-span-1 xl:mx-0 xl:w-auto' : ''}`}
+            } ${isLoneLast(index) ? 'lg:col-span-2 lg:mx-auto lg:w-[calc(50%-1rem)] xl:col-span-1 xl:mx-0' : ''}`}
           >
             {/* Card header */}
             <header
@@ -332,24 +371,25 @@ const isLoneLast = (index: number) =>
 </section>
 
 <script>
+  import { prefillMessage } from '../scripts/prefill';
+
   // A product card's button leads to the contact form; the product is put into
-  // the message so the owner sees what was asked about. What the visitor typed
-  // is never overwritten — only the text this script itself inserted.
-  const message = document.querySelector<HTMLTextAreaElement>('#message');
-  if (message) {
-    message.addEventListener('input', () => {
-      if (message.dataset.quoteAuto !== message.value) delete message.dataset.quoteAuto;
-    });
-    document.querySelectorAll<HTMLAnchorElement>('a[data-quote]').forEach((link) => {
-      link.addEventListener('click', () => {
-        const text = link.dataset.quote ?? '';
-        const untouched = message.value.trim() === '' || message.dataset.quoteAuto === message.value;
-        if (!text || !untouched) return;
-        message.value = text;
-        message.dataset.quoteAuto = text;
-        // Lets the form clear a "required" error it may be showing.
-        message.dispatchEvent(new Event('input', { bubbles: true }));
+  // the message so the owner sees what was asked about.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-quote]').forEach((link) => {
+    link.addEventListener('click', () => prefillMessage(link.dataset.quote ?? ''));
+  });
+
+  // Use-case filter: show only the cards that answer the chosen use.
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-spec-tabs] [data-tab]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-spec-grid] > article');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const wanted = tab.dataset.tab ?? 'all';
+      tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+      cards.forEach((card) => {
+        const match = wanted === 'all' || (card.dataset.segments ?? '').split(' ').includes(wanted);
+        card.hidden = !match;
       });
     });
-  }
+  });
 </script>

@@ -1,0 +1,364 @@
+---
+/**
+ * Order calculator (redesign 2026): fuel, packaging and quantity in, total
+ * weight, pack count, approximate heat energy and the share of a 24 t truck
+ * out — then a pre-filled enquiry.
+ *
+ * No figure is typed here a second time. Weights and pack counts are read
+ * from the packaging copy the page already shows ("65 kotti × 15 kg",
+ * "84 pakki, kokku 1000 kg"), calorific values from the product cards, and
+ * the wholesale threshold from src/config/pricing.ts. If the packaging copy
+ * is ever reworded so a figure can no longer be read, the build stops here
+ * instead of publishing a wrong calculator.
+ *
+ * The calculator is JavaScript-only: without it the section shows a plain
+ * "write to us" prompt.
+ */
+import { getLangFromUrl, useTranslations, anchorLink } from '../i18n/utils';
+import { calorificFigures } from '../config/figures';
+import { pricing } from '../config/pricing';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const numbers = (text: string): number[] => (text.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => Number(n.replace(',', '.')));
+
+// Pellets in 15 kg bags: 65 bags make a 975 kg pallet.
+const [bagsPerPallet, bagKg] = numbers(t('packaging.bags.spec1'));
+const [palletKg] = numbers(t('packaging.bags.spec2'));
+// Big Bag: the weight is in the title ("Big Bag 1000 kg").
+const [bigBagKg] = numbers(t('packaging.bigbag.title'));
+// Peat briquettes: "84 packs, 1000 kg in total".
+const [peatPacks, peatPalletKg] = numbers(t('peat.value.packaging'));
+
+if (![bagsPerPallet, bagKg, palletKg, bigBagKg, peatPacks, peatPalletKg].every((n) => Number.isFinite(n) && n > 0)) {
+  throw new Error('Calculator: could not read the packaging figures from the packaging copy in src/i18n/ui.ts.');
+}
+if (bagsPerPallet * bagKg !== palletKg) {
+  throw new Error(`Calculator: ${bagsPerPallet} bags × ${bagKg} kg is not the ${palletKg} kg pallet the copy states.`);
+}
+
+const heat = calorificFigures(t);
+const TRUCK_KG = 24_000;
+
+const formats = {
+  bags: { label: t('packaging.bags.title'), short: t('packaging.bags.title'), unitKg: palletKg, packs: bagsPerPallet, packLabel: t('calc.unit.bags') },
+  bigbag: { label: t('packaging.bigbag.title'), short: t('packaging.bigbag.title'), unitKg: bigBagKg, packs: 1, packLabel: t('calc.unit.bigbags') },
+  // The pill spells the pack count out; the enquiry names the unit: "3 × Pallet".
+  pallet: { label: t('peat.value.packaging'), short: t('peat.row.pallet'), unitKg: peatPalletKg, packs: peatPacks, packLabel: t('calc.unit.packs') },
+};
+
+const products = [
+  { id: 'pellet6', title: t('specs.d6.title'), kwh: heat.pellet, approx: false, minTons: pricing.pellet6mm.minOrderTons, formats: ['bags', 'bigbag'] },
+  { id: 'pellet8', title: t('specs.d8.title'), kwh: heat.pellet, approx: false, minTons: pricing.pellet8mm.minOrderTons, formats: ['bags', 'bigbag'] },
+  { id: 'lignin', title: t('specs.lignin.title'), kwh: heat.lignin, approx: false, minTons: pricing.ligninPellets.minOrderTons, formats: ['bigbag'] },
+  { id: 'peat', title: t('peat.hero.title'), kwh: heat.peat, approx: true, minTons: pricing.peatBriquettes.minOrderTons, formats: ['pallet'] },
+];
+
+const data = {
+  lang,
+  truckKg: TRUCK_KG,
+  products,
+  formats,
+  text: {
+    quote: t('contact.quote.prefill'),
+    summary: t('calc.summary'),
+    wholesale: t('price.wholesaleNote'),
+  },
+};
+
+const radioCard =
+  'flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-bold text-stone-800 transition-colors duration-200 hover:border-forest-700 has-[:checked]:border-forest-700 has-[:checked]:bg-forest-50 has-[:checked]:text-forest-900 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wood-600';
+const stepButton =
+  'grid size-11 shrink-0 place-items-center rounded-xl border border-stone-300 bg-white text-xl font-bold text-stone-800 transition-colors hover:border-forest-700 hover:text-forest-800 disabled:opacity-40';
+---
+
+<section id="calculator" class="relative scroll-mt-20 bg-stone-100 py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <p
+        data-animate
+        class="inline-flex items-center gap-2 rounded-full bg-wood-100 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-wood-800"
+      >
+        <span class="size-1.5 rounded-full bg-wood-600"></span>
+        {t('calc.eyebrow')}
+      </p>
+      <h2 data-animate style="--animate-delay:60ms" class="mt-5 text-3xl sm:text-4xl lg:text-5xl">{t('calc.title')}</h2>
+      <p data-animate style="--animate-delay:120ms" class="mt-5 text-lg leading-relaxed text-stone-600">{t('calc.subtitle')}</p>
+    </div>
+
+    <!-- Without JavaScript the calculator cannot work: offer the enquiry instead. -->
+    <noscript>
+      <p class="mt-12 text-center text-stone-700">
+        {t('calc.noscript')}
+        <a class="font-bold text-wood-700 underline" href={anchorLink('contact', lang)}>{t('nav.cta')}</a>
+      </p>
+    </noscript>
+
+    <div id="calc" class="mt-14 hidden gap-6 [.js_&]:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]" data-animate>
+      <!-- Inputs -->
+      <form class="flex flex-col gap-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-soft sm:p-8" novalidate onsubmit="return false">
+        <fieldset>
+          <legend class="text-sm font-bold uppercase tracking-wider text-stone-500">{t('calc.fuel')}</legend>
+          <div class="mt-3 grid gap-2.5 sm:grid-cols-2">
+            {
+              products.map((product, index) => (
+                <label class={radioCard}>
+                  <input type="radio" name="calc-product" value={product.id} checked={index === 0} class="size-4 shrink-0 accent-forest-700" />
+                  {product.title}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="text-sm font-bold uppercase tracking-wider text-stone-500">{t('lignin.row.packaging')}</legend>
+          <div class="mt-3 grid gap-2.5 sm:grid-cols-2" data-formats>
+            {
+              Object.entries(formats).map(([id, format]) => (
+                <label class={radioCard} data-format={id}>
+                  <input type="radio" name="calc-format" value={id} class="size-4 shrink-0 accent-forest-700" />
+                  {format.label}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="calc-quantity" class="text-sm font-bold uppercase tracking-wider text-stone-500">{t('calc.quantity')}</label>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <div class="inline-flex items-center gap-2">
+              <button type="button" class={stepButton} data-step="-1" aria-label={t('calc.less')}>−</button>
+              <input
+                id="calc-quantity"
+                name="calc-quantity"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="999"
+                value="1"
+                class="h-11 w-24 rounded-xl border border-stone-300 bg-white text-center text-lg font-bold tabular-nums text-stone-900"
+              />
+              <button type="button" class={stepButton} data-step="1" aria-label={t('calc.more')}>+</button>
+            </div>
+            <div class="flex flex-wrap gap-2" aria-hidden="false">
+              {
+                [1, 5, 10, 25].map((preset) => (
+                  <button
+                    type="button"
+                    data-preset={preset}
+                    class="min-h-11 min-w-11 rounded-xl border border-stone-200 bg-stone-50 px-3 text-sm font-bold tabular-nums text-stone-700 transition-colors hover:border-forest-700 hover:text-forest-800"
+                  >
+                    {preset}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Result -->
+      <aside class="relative flex flex-col overflow-hidden rounded-3xl bg-graphite-900 p-6 text-white shadow-lift sm:p-8" aria-live="polite" aria-atomic="true">
+        <span class="pointer-events-none absolute -right-10 -top-10 size-44 rounded-full bg-wood-500/20 blur-2xl" aria-hidden="true"></span>
+        <h3 class="relative text-sm font-bold uppercase tracking-wider text-stone-300">{t('calc.result.title')}</h3>
+        <p class="relative mt-2 text-base font-semibold text-wood-300" data-out="product"></p>
+
+        <dl class="relative mt-6 grid gap-5">
+          <div>
+            <dt class="text-sm text-stone-300">{t('calc.result.weight')}</dt>
+            <dd class="mt-1 text-4xl font-extrabold tabular-nums sm:text-5xl"><span data-out="weight">—</span> <span class="text-lg font-bold text-stone-300">kg</span></dd>
+            <dd class="text-sm font-semibold tabular-nums text-stone-300" data-out="tons"></dd>
+          </div>
+          <div class="grid grid-cols-2 gap-5 border-t border-white/10 pt-5">
+            <div>
+              <dt class="text-sm text-stone-300">{t('calc.result.packs')}</dt>
+              <dd class="mt-1 text-xl font-bold tabular-nums" data-out="packs">—</dd>
+            </div>
+            <div>
+              <dt class="text-sm text-stone-300">{t('calc.result.energy')}</dt>
+              <dd class="mt-1 text-xl font-bold tabular-nums"><span data-out="energy">—</span> kWh</dd>
+              <dd class="text-xs text-stone-400">{t('calc.result.energyNote')}</dd>
+            </div>
+          </div>
+        </dl>
+
+        <div class="relative mt-6 border-t border-white/10 pt-5">
+          <div class="flex items-baseline justify-between gap-3 text-sm">
+            <span class="text-stone-300">{t('calc.truck')}</span>
+            <span class="font-bold tabular-nums" data-out="truck">0 %</span>
+          </div>
+          <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+            <span class="block h-full w-0 rounded-full bg-wood-500 transition-[width] duration-200 ease-out" data-out="truck-bar"></span>
+          </div>
+          <p class="mt-3 hidden items-start gap-2 text-sm font-semibold text-stone-200 data-[state=reached]:text-white" data-out="wholesale">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 size-4 shrink-0 text-forest-300" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+            <span data-out="wholesale-text"></span>
+          </p>
+        </div>
+
+        <a
+          href={anchorLink('contact', lang)}
+          data-calc-cta
+          class="group relative mt-8 inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-full bg-wood-600 px-6 py-3.5 text-center text-base font-bold text-white shadow-lg shadow-black/30 transition-all duration-300 hover:bg-wood-700 active:scale-[0.99]"
+        >
+          {t('calc.cta')}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+      </aside>
+    </div>
+  </div>
+
+  <script is:inline type="application/json" id="calc-data" set:html={JSON.stringify(data)} />
+</section>
+
+<script>
+  import { prefillMessage } from '../scripts/prefill';
+
+  interface Product {
+    id: string;
+    title: string;
+    kwh: number;
+    approx: boolean;
+    minTons: number | null;
+    formats: string[];
+  }
+  interface Format {
+    label: string;
+    short: string;
+    unitKg: number;
+    packs: number;
+    packLabel: string;
+  }
+  interface Data {
+    lang: string;
+    truckKg: number;
+    products: Product[];
+    formats: Record<string, Format>;
+    text: { quote: string; summary: string; wholesale: string };
+  }
+
+  const root = document.getElementById('calc');
+  const raw = document.getElementById('calc-data')?.textContent;
+
+  if (root && raw) {
+    const data = JSON.parse(raw) as Data;
+    const number = new Intl.NumberFormat(data.lang);
+    const decimal = new Intl.NumberFormat(data.lang, { maximumFractionDigits: 2 });
+    const fill = (template: string, values: Record<string, string>) =>
+      template.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
+
+    const quantity = root.querySelector<HTMLInputElement>('#calc-quantity')!;
+    const productRadios = [...root.querySelectorAll<HTMLInputElement>('input[name="calc-product"]')];
+    const formatRadios = [...root.querySelectorAll<HTMLInputElement>('input[name="calc-format"]')];
+    const out = (name: string) => root.querySelector<HTMLElement>(`[data-out="${name}"]`)!;
+    const cta = root.querySelector<HTMLAnchorElement>('[data-calc-cta]')!;
+
+    const currentProduct = () => data.products.find((p) => p.id === productRadios.find((r) => r.checked)?.value) ?? data.products[0]!;
+    const currentFormat = () => formatRadios.find((r) => r.checked && !r.disabled)?.value ?? '';
+    const quantityValue = () => Math.min(999, Math.max(1, Math.round(Number(quantity.value) || 1)));
+
+    /** Only the formats the chosen fuel ships in are offered; a valid one is always selected. */
+    function syncFormats(): void {
+      const product = currentProduct();
+      formatRadios.forEach((radio) => {
+        const allowed = product.formats.includes(radio.value);
+        radio.disabled = !allowed;
+        const label = radio.closest<HTMLElement>('[data-format]');
+        if (label) label.hidden = !allowed;
+      });
+      if (!product.formats.includes(currentFormat())) {
+        const first = formatRadios.find((radio) => radio.value === product.formats[0]);
+        if (first) first.checked = true;
+      }
+    }
+
+    function render(): void {
+      const product = currentProduct();
+      const format = data.formats[currentFormat()]!;
+      const units = quantityValue();
+      const weight = units * format.unitKg;
+      const packs = units * format.packs;
+      const energy = Math.round(weight * product.kwh);
+      const truck = (weight / data.truckKg) * 100;
+
+      out('product').textContent = `${product.title} · ${format.label}`;
+      out('weight').textContent = number.format(weight);
+      out('tons').textContent = `${decimal.format(weight / 1000)} t`;
+      out('packs').textContent = fill(format.packLabel, { n: number.format(packs) });
+      out('energy').textContent = `${product.approx ? '≈' : '≥'} ${number.format(energy)}`;
+      out('truck').textContent = `${truck >= 100 ? '≥ 100' : Math.round(truck)} %`;
+      out('truck-bar').style.width = `${Math.min(100, truck)}%`;
+
+      const note = out('wholesale');
+      if (product.minTons === null) {
+        note.classList.add('hidden');
+        note.classList.remove('flex');
+      } else {
+        note.classList.remove('hidden');
+        note.classList.add('flex');
+        note.dataset.state = weight >= product.minTons * 1000 ? 'reached' : 'pending';
+        out('wholesale-text').textContent = fill(data.text.wholesale, { min: String(product.minTons) });
+      }
+
+      const summary = fill(data.text.summary, {
+        format: format.short,
+        quantity: `${units} ×`,
+        weight: number.format(weight),
+        packs: fill(format.packLabel, { n: number.format(packs) }),
+      });
+      cta.dataset.message = `${fill(data.text.quote, { product: product.title })} ${summary}`;
+    }
+
+    const refresh = () => {
+      syncFormats();
+      render();
+    };
+
+    productRadios.forEach((radio) => radio.addEventListener('change', refresh));
+    formatRadios.forEach((radio) => radio.addEventListener('change', render));
+    quantity.addEventListener('input', render);
+    quantity.addEventListener('change', () => {
+      quantity.value = String(quantityValue());
+      render();
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
+      button.addEventListener('click', () => {
+        quantity.value = String(Math.min(999, Math.max(1, quantityValue() + Number(button.dataset.step))));
+        render();
+      });
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
+      button.addEventListener('click', () => {
+        quantity.value = button.dataset.preset ?? '1';
+        render();
+      });
+    });
+
+    cta.addEventListener('click', () => prefillMessage(cta.dataset.message ?? ''));
+
+    // Links elsewhere on the page can open the calculator on a given format:
+    // <a href="#calculator" data-calc-format="bigbag">
+    document.querySelectorAll<HTMLElement>('[data-calc-format]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const wanted = link.dataset.calcFormat ?? '';
+        const product = data.products.find((p) => p.formats.includes(wanted));
+        const radio = productRadios.find((r) => r.value === (product?.id ?? ''));
+        if (!product || !radio) return;
+        if (!currentProduct().formats.includes(wanted)) radio.checked = true;
+        syncFormats();
+        const format = formatRadios.find((r) => r.value === wanted);
+        if (format) format.checked = true;
+        render();
+      });
+    });
+
+    refresh();
+  }
+</script>
