@@ -156,6 +156,32 @@
 }
 
 /* -------------------------------------------------------------------------- */
+/* Accordion                                                                  */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * FAQ answers open and close over 220 ms where the browser can animate
+ * <details> (::details-content, interpolate-size); elsewhere they simply
+ * toggle. The text is in the DOM either way. prefers-reduced-motion is
+ * covered by the global reset above.
+ */
+@supports selector(::details-content) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 220ms ease,
+      content-visibility 220ms allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
 /* Scroll-reveal animation                                                    */
 /* -------------------------------------------------------------------------- */
 

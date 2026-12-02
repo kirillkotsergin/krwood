@@ -1,52 +1,54 @@
 ---
+/**
+ * Packaging and delivery (redesign 2026): the two pellet formats as visual
+ * cards with a schematic of each pack, the delivery terms on a dark card.
+ *
+ * Each schematic carries numbered markers that match the numbered feature
+ * list under it, so the drawing needs no text of its own and works in every
+ * language. The drawings show features the copy already states (bags on a
+ * pallet in shrink film; a Big Bag with lifting loops and a bottom discharge
+ * spout) — they carry no dimensions, because the site gives none.
+ *
+ * "Calculate" on a format card opens the order calculator on that format
+ * (`data-calc-format`, handled in Calculator.astro).
+ */
 import { getLangFromUrl, useTranslations, anchorLink } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-type PackIcon = 'bags' | 'bigbag' | 'truck';
-
-interface Pack {
-  icon: PackIcon;
-  title: string;
-  desc: string;
-  specs: string[];
-}
-
-const packs: Pack[] = [
+const formats = [
   {
-    icon: 'bags',
+    id: 'bags',
     title: t('packaging.bags.title'),
     desc: t('packaging.bags.desc'),
     specs: [t('packaging.bags.spec1'), t('packaging.bags.spec2'), t('packaging.bags.spec3')],
   },
   {
-    icon: 'bigbag',
+    id: 'bigbag',
     title: t('packaging.bigbag.title'),
     desc: t('packaging.bigbag.desc'),
     specs: [t('packaging.bigbag.spec1'), t('packaging.bigbag.spec2'), t('packaging.bigbag.spec3')],
   },
-  {
-    icon: 'truck',
-    title: t('packaging.delivery.title'),
-    desc: t('packaging.delivery.desc'),
-    specs: [
-      t('packaging.delivery.spec1'),
-      t('packaging.delivery.spec2'),
-      t('packaging.delivery.spec3'),
-    ],
-  },
-];
+] as const;
+
+const delivery = {
+  title: t('packaging.delivery.title'),
+  desc: t('packaging.delivery.desc'),
+  specs: [t('packaging.delivery.spec1'), t('packaging.delivery.spec2'), t('packaging.delivery.spec3')],
+};
+
+const marker = 'fill-forest-800 stroke-white';
 ---
 
-<section id="packaging" class="relative scroll-mt-20 bg-stone-100/70 py-24 lg:py-32">
+<section id="packaging" class="relative scroll-mt-20 bg-white py-24 lg:py-32">
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <div class="mx-auto max-w-3xl text-center">
       <p
         data-animate
-        class="inline-flex items-center gap-2 rounded-full bg-forest-100 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-forest-700"
+        class="inline-flex items-center gap-2 rounded-full bg-forest-100 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-forest-800"
       >
-        <span class="size-1.5 rounded-full bg-forest-500"></span>
+        <span class="size-1.5 rounded-full bg-forest-600"></span>
         {t('packaging.eyebrow')}
       </p>
       <h2 data-animate style="--animate-delay:60ms" class="mt-5 text-3xl sm:text-4xl lg:text-5xl">
@@ -57,124 +59,128 @@ const packs: Pack[] = [
       </p>
     </div>
 
-    <ul class="mt-16 grid gap-6 md:grid-cols-3 lg:mt-20">
+    <ul class="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.85fr)]">
       {
-        packs.map((pack) => (
+        formats.map((format) => (
           <li
             data-animate
             data-animate-stagger
-            class="group flex flex-col rounded-3xl border border-stone-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-forest-200 hover:shadow-xl hover:shadow-stone-900/[0.07]"
+            class="flex flex-col rounded-3xl border border-stone-200 bg-white p-6 shadow-soft sm:p-7"
           >
-            <span class="grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 text-white shadow-lg shadow-forest-900/25 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
-              {pack.icon === 'bags' && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="size-8"
-                  aria-hidden="true"
-                >
-                  <path d="M7 3.5h10l-1 4H8l-1-4Z" />
-                  <path d="M8 7.5h8l1.6 9.2a2 2 0 0 1-2 2.3H8.4a2 2 0 0 1-2-2.3L8 7.5Z" />
-                  <path d="M3 21.5h18" />
-                  <path d="M10.5 11.5h3" />
+            <!-- Schematic: decorative, the numbered list below says the same in words -->
+            <div class="rounded-2xl bg-stone-100 p-4" aria-hidden="true">
+              {format.id === 'bags' && (
+                <svg viewBox="0 0 240 180" class="mx-auto h-44 w-full max-w-[17rem]" role="presentation">
+                  <!-- shrink film -->
+                  <rect x="22" y="22" width="196" height="132" rx="14" fill="none" stroke-width="2" stroke-dasharray="5 5" class="stroke-forest-600" />
+                  <!-- bags: three tiers of four -->
+                  {[0, 1, 2].map((row) =>
+                    [0, 1, 2, 3].map((col) => (
+                      <rect x={32 + col * 44} y={32 + row * 36} width="40" height="30" rx="8" stroke-width="2" class="fill-wood-100 stroke-wood-600" />
+                    ))
+                  )}
+                  <!-- pallet -->
+                  <rect x="26" y="142" width="188" height="10" rx="2" class="fill-wood-700" />
+                  <rect x="34" y="152" width="26" height="14" rx="2" class="fill-wood-800" />
+                  <rect x="107" y="152" width="26" height="14" rx="2" class="fill-wood-800" />
+                  <rect x="180" y="152" width="26" height="14" rx="2" class="fill-wood-800" />
+                  <!-- markers -->
+                  <circle cx="104" cy="82" r="11" class={marker} stroke-width="2" /><text x="104" y="86.5" text-anchor="middle" font-size="13" font-weight="700" class="fill-white">1</text>
+                  <circle cx="120" cy="147" r="11" class={marker} stroke-width="2" /><text x="120" y="151.5" text-anchor="middle" font-size="13" font-weight="700" class="fill-white">2</text>
+                  <circle cx="212" cy="26" r="11" class={marker} stroke-width="2" /><text x="212" y="30.5" text-anchor="middle" font-size="13" font-weight="700" class="fill-white">3</text>
                 </svg>
               )}
-              {pack.icon === 'bigbag' && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="size-8"
-                  aria-hidden="true"
-                >
-                  <path d="M7.5 2.5v2.2a2.2 2.2 0 0 0 4.4 0V2.5" opacity="0.85" />
-                  <path d="M12.1 2.5v2.2a2.2 2.2 0 0 0 4.4 0V2.5" opacity="0.85" />
-                  <path d="M5 6.5h14v11a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-11Z" />
-                  <path d="M10 20.5v1.2h4v-1.2" />
-                  <path d="M5 10.5h14" opacity="0.6" />
+              {format.id === 'bigbag' && (
+                <svg viewBox="0 0 240 180" class="mx-auto h-44 w-full max-w-[17rem]" role="presentation">
+                  <!-- lifting loops -->
+                  <path d="M68 52V30a8 8 0 0 1 16 0v22" fill="none" stroke-width="5" stroke-linecap="round" class="stroke-forest-700" />
+                  <path d="M156 52V30a8 8 0 0 1 16 0v22" fill="none" stroke-width="5" stroke-linecap="round" class="stroke-forest-700" />
+                  <!-- body -->
+                  <rect x="56" y="48" width="128" height="102" rx="12" stroke-width="2" class="fill-wood-100 stroke-wood-600" />
+                  <path d="M56 84h128M56 116h128" fill="none" stroke-width="1.5" stroke-dasharray="3 5" class="stroke-wood-600/60" />
+                  <!-- bottom discharge spout -->
+                  <path d="M104 150h32l-5 18h-22z" stroke-width="2" stroke-linejoin="round" class="fill-wood-200 stroke-wood-600" />
+                  <!-- markers -->
+                  <circle cx="120" cy="100" r="11" class={marker} stroke-width="2" /><text x="120" y="104.5" text-anchor="middle" font-size="13" font-weight="700" class="fill-white">1</text>
+                  <circle cx="164" cy="26" r="11" class={marker} stroke-width="2" /><text x="164" y="30.5" text-anchor="middle" font-size="13" font-weight="700" class="fill-white">2</text>
+                  <circle cx="156" cy="165" r="11" class={marker} stroke-width="2" /><text x="156" y="169.5" text-anchor="middle" font-size="13" font-weight="700" class="fill-white">3</text>
                 </svg>
               )}
-              {pack.icon === 'truck' && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="size-8"
-                  aria-hidden="true"
-                >
-                  <path d="M2 6.5h11v10H2v-10Z" />
-                  <path d="M13 9.5h4.2l3.3 3.4v3.6H13v-7Z" />
-                  <circle cx="6.5" cy="18.5" r="2" />
-                  <circle cx="17" cy="18.5" r="2" />
-                  <path d="M8.5 18.5H15" />
-                </svg>
-              )}
-            </span>
+            </div>
 
-            <h3 class="mt-7 text-xl">{pack.title}</h3>
-            <p class="mt-3 text-[0.9375rem] leading-relaxed text-stone-600">{pack.desc}</p>
+            <h3 class="mt-6 text-xl">{format.title}</h3>
+            <p class="mt-3 text-[0.9375rem] leading-relaxed text-stone-600">{format.desc}</p>
 
-            <ul class="mt-6 flex flex-col gap-2.5 border-t border-stone-100 pt-6">
-              {pack.specs.map((spec) => (
-                <li class="flex items-center gap-3 text-sm font-medium text-stone-700">
-                  <span class="grid size-5 shrink-0 place-items-center rounded-full bg-forest-100 text-forest-700">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="3.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="size-3"
-                      aria-hidden="true"
-                    >
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                  </span>
-                  {spec}
-                </li>
-              ))}
-            </ul>
+            <ol class="mt-6 flex flex-col gap-2.5 border-t border-stone-200 pt-6">
+              {
+                format.specs.map((spec, index) => (
+                  <li class="flex items-center gap-3 text-sm font-medium text-stone-800">
+                    <span class="grid size-6 shrink-0 place-items-center rounded-full bg-forest-800 text-xs font-bold text-white" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    {spec}
+                  </li>
+                ))
+              }
+            </ol>
+
+            <a
+              href={anchorLink('calculator', lang)}
+              data-calc-format={format.id}
+              class="group mt-7 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full bg-stone-100 px-6 py-3 text-sm font-bold text-forest-800 transition-all duration-300 hover:bg-forest-800 hover:text-white"
+            >
+              {t('calc.title')}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
           </li>
         ))
       }
-    </ul>
 
-    <!-- Section CTA -->
-    <div data-animate class="mt-14 text-center">
-      <a
-        href={anchorLink('contact', lang)}
-        class="group inline-flex items-center justify-center gap-2 rounded-full bg-forest-800 px-8 py-4 text-base font-bold text-white shadow-lg shadow-forest-900/25 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:bg-forest-700 hover:shadow-xl active:translate-y-0 active:scale-100"
+      <!-- Delivery: the dark card, aimed at larger and B2B orders -->
+      <li
+        data-animate
+        data-animate-stagger
+        class="relative flex flex-col overflow-hidden rounded-3xl bg-graphite-900 p-6 text-white shadow-lift sm:p-7"
       >
-        {t('packaging.cta')}
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="size-5 transition-transform duration-300 group-hover:translate-x-1"
-          aria-hidden="true"
+        <span class="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full bg-wood-500/20 blur-2xl" aria-hidden="true"></span>
+        <span class="relative grid size-14 place-items-center rounded-2xl bg-white/10 text-wood-300 ring-1 ring-inset ring-white/15">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-8" aria-hidden="true">
+            <path d="M2 6.5h11v10H2v-10Z" />
+            <path d="M13 9.5h4.2l3.3 3.4v3.6H13v-7Z" />
+            <circle cx="6.5" cy="18.5" r="2" />
+            <circle cx="17" cy="18.5" r="2" />
+            <path d="M8.5 18.5H15" />
+          </svg>
+        </span>
+        <h3 class="relative mt-6 text-xl text-white">{delivery.title}</h3>
+        <p class="relative mt-3 text-[0.9375rem] leading-relaxed text-stone-300">{delivery.desc}</p>
+        <ul class="relative mt-6 flex flex-col gap-2.5 border-t border-white/10 pt-6">
+          {
+            delivery.specs.map((spec) => (
+              <li class="flex items-center gap-3 text-sm font-medium text-stone-100">
+                <span class="grid size-5 shrink-0 place-items-center rounded-full bg-forest-600 text-white">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="size-3" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                {spec}
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={anchorLink('contact', lang)}
+          data-role="company"
+          class="group relative mt-7 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full bg-wood-600 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-wood-500 hover:text-graphite-900"
         >
-          <path d="M5 12h14M13 6l6 6-6 6"></path>
-        </svg>
-      </a>
-    </div>
+          {t('packaging.cta')}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>

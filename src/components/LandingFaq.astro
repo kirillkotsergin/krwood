@@ -6,7 +6,7 @@
  */
 import { getLangFromUrl, useTranslations, fillPlaceholders } from '../i18n/utils';
 import { pricing, formatPrice, vatSentence } from '../config/pricing';
-import Faq from './Faq.astro';
+import Faq, { type FaqTopic } from './Faq.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -31,15 +31,23 @@ const values = {
 };
 const fill = (text: string) => fillPlaceholders(text, values);
 
+// Topic chips (redesign 2026): products and specs, price and packaging, storage, delivery.
+const topics: FaqTopic[] = [
+  { id: 'products', label: t('faq.topic.products') },
+  { id: 'price', label: t('faq.topic.price') },
+  { id: 'storage', label: t('faq.topic.storage') },
+  { id: 'delivery', label: t('faq.topic.delivery') },
+];
+
 const items = [
-  { question: t('faq.q1'), answer: fill(t('faq.a1')) },
-  { question: t('faq.q2'), answer: fill(t('faq.a2')) },
-  { question: t('faq.q3'), answer: fill(t('faq.a3')) },
-  { question: t('faq.q4'), answer: fill(t('faq.a4')) },
-  { question: t('faq.q5'), answer: fill(t('faq.a5')) },
-  { question: t('faq.q6'), answer: fill(t('faq.a6')) },
-  { question: t('faq.q7'), answer: fill(t('faq.a7')) },
+  { question: t('faq.q1'), answer: fill(t('faq.a1')), topic: 'products' },
+  { question: t('faq.q2'), answer: fill(t('faq.a2')), topic: 'products' },
+  { question: t('faq.q3'), answer: fill(t('faq.a3')), topic: 'price' },
+  { question: t('faq.q4'), answer: fill(t('faq.a4')), topic: 'price' },
+  { question: t('faq.q5'), answer: fill(t('faq.a5')), topic: 'storage' },
+  { question: t('faq.q6'), answer: fill(t('faq.a6')), topic: 'delivery' },
+  { question: t('faq.q7'), answer: fill(t('faq.a7')), topic: 'products' },
 ];
 ---
 
-<Faq id="faq" eyebrow={t('faq.eyebrow')} title={t('faq.title')} items={items} class="bg-stone-50 py-24 lg:py-32" />
+<Faq id="faq" eyebrow={t('faq.eyebrow')} title={t('faq.title')} items={items} topics={topics} class="bg-stone-50 py-24 lg:py-32" />

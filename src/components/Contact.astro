@@ -1,12 +1,25 @@
 ---
 import { getLangFromUrl, useTranslations, localizePath } from '../i18n/utils';
-import { siteConfig, formatAddress, mapUrl } from '../config/site';
+import { siteConfig, formatAddress, mapUrl, whatsappUrl } from '../config/site';
 import WhatsAppLink from './WhatsAppLink.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const privacyHref = localizePath('/privacy', lang);
+// Quick ways to reach the owner without the form (redesign 2026). The WhatsApp
+// link disappears when no number is configured.
+const whatsappHref = whatsappUrl(t('contact.whatsappMessage'));
+const quick = [
+  { id: 'call', label: t('contact.quick.call'), value: siteConfig.phone, href: `tel:${siteConfig.phoneHref}` },
+  ...(whatsappHref ? [{ id: 'whatsapp', label: t('contact.whatsapp'), value: '', href: whatsappHref }] : []),
+  { id: 'email', label: t('contact.quick.email'), value: siteConfig.email, href: `mailto:${siteConfig.email}` },
+];
+const quickPaths: Record<string, string> = {
+  call: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z',
+  whatsapp: 'M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z',
+  email: 'M3 5.5h18v13H3zM3 7l9 6.5L21 7',
+};
 const postalAddress = formatAddress(t('contact.info.country'));
 
 const details = [
@@ -24,14 +37,6 @@ const details = [
     value: siteConfig.email,
     href: `mailto:${siteConfig.email}`,
     external: false,
-    whatsapp: false,
-  },
-  {
-    icon: 'pin',
-    label: t('contact.info.address'),
-    value: postalAddress,
-    href: mapUrl,
-    external: true,
     whatsapp: false,
   },
   {
@@ -74,7 +79,7 @@ const legalDetails = [
       <!-- Contact details card -->
       <aside
         data-animate
-        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest-800 to-forest-950 p-8 text-white shadow-xl shadow-forest-950/20"
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-graphite-800 to-graphite-900 p-8 text-white shadow-lift"
       >
         <!-- decorative blob -->
         <span
@@ -120,22 +125,6 @@ const legalDetails = [
                       <path d="m2 6.5 10 6 10-6" />
                     </svg>
                   )}
-                  {detail.icon === 'pin' && (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="size-5"
-                      aria-hidden="true"
-                    >
-                      <path d="M20 10c0 5.4-8 12-8 12s-8-6.6-8-12a8 8 0 0 1 16 0Z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                  )}
                   {detail.icon === 'clock' && (
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -177,6 +166,25 @@ const legalDetails = [
           </ul>
         </address>
 
+        <!-- Warehouse: where to collect an order -->
+        <div class="relative mt-8 rounded-2xl bg-white/5 p-5 ring-1 ring-inset ring-white/10">
+          <p class="text-xs font-bold uppercase tracking-wider text-wood-300">{t('contact.warehouse.title')}</p>
+          <p class="mt-2 font-semibold text-white">{postalAddress}</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-stone-300">{t('contact.warehouse.text')}</p>
+          <a
+            href={mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-inset ring-white/20 transition-colors duration-200 hover:bg-white hover:text-graphite-900"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+              <path d="M20 10c0 5.4-8 12-8 12s-8-6.6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            {t('contact.warehouse.map')}
+          </a>
+        </div>
+
         <!-- Company registration details -->
         <dl class="relative mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-white/15 pt-6 text-sm">
           {
@@ -196,6 +204,26 @@ const legalDetails = [
         style="--animate-delay:100ms"
         class="rounded-3xl border border-stone-200 bg-stone-50/60 p-8 shadow-sm lg:p-10"
       >
+        <!-- Quick contact: a tap away, no form needed -->
+        <ul class="mb-8 grid gap-3 sm:grid-cols-3">
+          {
+            quick.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  {...(item.id === 'whatsapp' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  class="flex min-h-12 items-center justify-center gap-2.5 rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-bold text-stone-900 shadow-sm transition-colors duration-200 hover:border-forest-700 hover:text-forest-800"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="size-5 shrink-0 text-forest-700" aria-hidden="true">
+                    <path d={quickPaths[item.id]} />
+                  </svg>
+                  <span class="min-w-0 truncate">{item.id === 'whatsapp' ? item.label : item.id === 'call' ? `${item.label} · ${item.value}` : item.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
         <form
           id="contact-form"
           action="/contact.php"
@@ -215,6 +243,21 @@ const legalDetails = [
             </div>
             <input type="hidden" name="lang" value={lang} />
 
+            <!-- Who is asking: a private customer or a company that needs a VAT invoice -->
+            <div role="radiogroup" aria-labelledby="role-legend" class="flex flex-col gap-2">
+              <p id="role-legend" class="text-sm font-bold text-stone-800">{t('contact.role.legend')}</p>
+              <div class="grid gap-2.5 sm:grid-cols-2">
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm font-bold text-stone-800 transition-colors hover:border-forest-700 has-[:checked]:border-forest-700 has-[:checked]:bg-forest-50 has-[:checked]:text-forest-900 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wood-600">
+                  <input type="radio" name="role" value="private" data-label="Private customer" checked class="size-4 shrink-0 accent-forest-700" />
+                  {t('contact.role.private')}
+                </label>
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm font-bold text-stone-800 transition-colors hover:border-forest-700 has-[:checked]:border-forest-700 has-[:checked]:bg-forest-50 has-[:checked]:text-forest-900 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wood-600">
+                  <input type="radio" name="role" value="company" data-label="Company with VAT" class="size-4 shrink-0 accent-forest-700" />
+                  {t('contact.role.company')}
+                </label>
+              </div>
+            </div>
+
             <div class="grid gap-6 sm:grid-cols-2">
               <!-- Name -->
               <div class="flex flex-col gap-2">
@@ -230,7 +273,7 @@ const legalDetails = [
                   maxlength="120"
                   placeholder={t('contact.form.namePlaceholder')}
                   aria-describedby="name-error"
-                  class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-400 transition-all duration-200 focus:border-wood-500 focus:outline-none focus:ring-4 focus:ring-wood-500/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15"
+                  class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-500 transition-all duration-200 focus:border-wood-500 focus:outline-none focus:ring-4 focus:ring-wood-500/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15"
                 />
                 <p id="name-error" data-error-for="name" class="hidden text-sm font-medium text-red-600"></p>
               </div>
@@ -249,7 +292,7 @@ const legalDetails = [
                   maxlength="180"
                   placeholder={t('contact.form.emailPlaceholder')}
                   aria-describedby="email-error"
-                  class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-400 transition-all duration-200 focus:border-wood-500 focus:outline-none focus:ring-4 focus:ring-wood-500/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15"
+                  class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-500 transition-all duration-200 focus:border-wood-500 focus:outline-none focus:ring-4 focus:ring-wood-500/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15"
                 />
                 <p id="email-error" data-error-for="email" class="hidden text-sm font-medium text-red-600"></p>
               </div>
@@ -270,7 +313,7 @@ const legalDetails = [
                 autocomplete="tel"
                 maxlength="40"
                 placeholder={t('contact.form.phonePlaceholder')}
-                class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-400 transition-all duration-200 focus:border-wood-500 focus:outline-none focus:ring-4 focus:ring-wood-500/15"
+                class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-500 transition-all duration-200 focus:border-wood-500 focus:outline-none focus:ring-4 focus:ring-wood-500/15"
               />
             </div>
 
@@ -287,7 +330,7 @@ const legalDetails = [
                 maxlength="4000"
                 placeholder={t('contact.form.messagePlaceholder')}
                 aria-describedby="message-error"
-                class="w-full resize-y rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-400 transition-all duration-200 focus:border-wood-500 focus:outline-none focus:ring-4 focus:ring-wood-500/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15"
+                class="w-full resize-y rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-500 transition-all duration-200 focus:border-wood-500 focus:outline-none focus:ring-4 focus:ring-wood-500/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15"
               ></textarea>
               <p id="message-error" data-error-for="message" class="hidden text-sm font-medium text-red-600"></p>
             </div>
@@ -374,6 +417,13 @@ const legalDetails = [
 </section>
 
 <script>
+  import { selectRole } from '../scripts/prefill';
+
+  // Buttons elsewhere on the page ("B2B and wholesale") open the form as a company.
+  document.querySelectorAll<HTMLElement>('[data-role]').forEach((link) => {
+    link.addEventListener('click', () => selectRole(link.dataset.role === 'company' ? 'company' : 'private'));
+  });
+
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const submit = document.getElementById('contact-submit') as HTMLButtonElement | null;
   const status = document.getElementById('form-status');
@@ -479,9 +529,18 @@ const legalDetails = [
       setBusy(true);
 
       try {
+        // contact.php reads name, email, phone and message only, so the customer
+        // type is written into the message the owner receives (English, like the
+        // mail's own field labels).
+        const payload = new FormData(form);
+        const role = form.querySelector<HTMLInputElement>('input[name="role"]:checked');
+        if (role) {
+          payload.set('message', `[${role.dataset.label ?? role.value}]\n${String(payload.get('message') ?? '')}`);
+        }
+
         const response = await fetch(form.action, {
           method: 'POST',
-          body: new FormData(form),
+          body: payload,
           headers: { Accept: 'application/json' },
         });
 

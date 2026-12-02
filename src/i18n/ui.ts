@@ -204,6 +204,13 @@ const et = {
   // values above.
   'faq.eyebrow': 'KKK',
   'faq.title': 'Korduma kippuvad küsimused pelletite kohta',
+  'faq.search': 'Otsi küsimuste seast',
+  'faq.noResults': 'Midagi ei leitud. Proovige teist sõna või küsige meilt otse.',
+  'faq.topic.all': 'Kõik',
+  'faq.topic.products': 'Tooted ja tehnika',
+  'faq.topic.price': 'Hind ja pakend',
+  'faq.topic.storage': 'Hoiustamine',
+  'faq.topic.delivery': 'Tarne',
   'faq.q1': 'Kas valida 6 mm või 8 mm pelletid?',
   'faq.a1':
     'Mõlemad on sama ENplus A1 kvaliteediga: kütteväärtus {calorific}, tuhasisaldus {ash} ja niiskusesisaldus {moisture}. Erinevus on läbimõõdus. 6 mm pelletid on universaalne valik kodukateldele, pelletikaminatele ja väiksematele süsteemidele, 8 mm pelletid sobivad suurematele katlamajadele, tööstuslikele põletitele ja mahukale tarbimisele. Kahtluse korral kontrollige, millist läbimõõtu Teie katla tootja soovitab.',
@@ -260,6 +267,15 @@ const et = {
   'contact.info.vat': 'KMKR number',
   'contact.info.country': 'Eesti',
   'contact.whatsapp': 'Kirjuta WhatsAppis',
+  'contact.quick.call': 'Helista',
+  'contact.quick.email': 'Kirjuta e-kiri',
+  'contact.role.legend': 'Kes te olete?',
+  'contact.role.private': 'Eraklient',
+  'contact.role.company': 'Ettevõte (KMKR)',
+  'contact.warehouse.title': 'Ladu Loos',
+  'contact.warehouse.text': 'Tellimuse saab ise peale võtta meie laost Loos, Tallinna külje all.',
+  'contact.warehouse.map': 'Ava kaardil',
+  'bar.call': 'Helista',
   'contact.whatsappMessage':
     'Tere! Sooviksin küsida pakkumist pelletite kohta.',
 
@@ -788,6 +804,13 @@ const en: Dictionary = {
 
   'faq.eyebrow': 'FAQ',
   'faq.title': 'Frequently asked questions about wood pellets',
+  'faq.search': 'Search the questions',
+  'faq.noResults': 'Nothing found. Try another word or ask us directly.',
+  'faq.topic.all': 'All',
+  'faq.topic.products': 'Products & specs',
+  'faq.topic.price': 'Price & packaging',
+  'faq.topic.storage': 'Storage',
+  'faq.topic.delivery': 'Delivery',
   'faq.q1': 'Should I choose 6 mm or 8 mm pellets?',
   'faq.a1':
     'Both are the same ENplus A1 quality: a calorific value of {calorific}, ash content of {ash} and moisture content of {moisture}. The difference is the diameter. 6 mm pellets are the universal choice for domestic boilers, pellet stoves and smaller systems; 8 mm pellets suit larger boiler houses, industrial burners and high-volume consumption. If in doubt, check which diameter your boiler manufacturer recommends.',
@@ -843,6 +866,16 @@ const en: Dictionary = {
   'contact.info.vat': 'VAT number',
   'contact.info.country': 'Estonia',
   'contact.whatsapp': 'Chat on WhatsApp',
+  'contact.quick.call': 'Call',
+  'contact.quick.email': 'Send an email',
+  'contact.role.legend': 'Who are you?',
+  'contact.role.private': 'Private customer',
+  'contact.role.company': 'Company with VAT',
+  'contact.warehouse.title': 'Warehouse in Loo',
+  'contact.warehouse.text':
+    'You can collect your order yourself from our warehouse in Loo, right next to Tallinn.',
+  'contact.warehouse.map': 'Open on the map',
+  'bar.call': 'Call',
   'contact.whatsappMessage':
     'Hello! I would like to request a quote for wood pellets.',
 
@@ -1337,6 +1370,13 @@ const pl: Dictionary = {
 
   'faq.eyebrow': 'FAQ',
   'faq.title': 'Najczęściej zadawane pytania o pellet drzewny',
+  'faq.search': 'Szukaj w pytaniach',
+  'faq.noResults': 'Nic nie znaleziono. Spróbuj innego słowa lub zapytaj nas bezpośrednio.',
+  'faq.topic.all': 'Wszystkie',
+  'faq.topic.products': 'Produkty i parametry',
+  'faq.topic.price': 'Cena i opakowanie',
+  'faq.topic.storage': 'Przechowywanie',
+  'faq.topic.delivery': 'Dostawa',
   'faq.q1': 'Pellet 6 mm czy 8 mm?',
   'faq.a1':
     'Oba mają tę samą jakość ENplus A1: wartość opałową {calorific}, zawartość popiołu {ash} i wilgotność {moisture}. Różnią się średnicą. Pellet 6 mm to uniwersalny wybór do kotłów domowych, kominków na pellet i mniejszych instalacji, a pellet 8 mm jest przeznaczony do większych kotłowni, palników przemysłowych i dużego zużycia. W razie wątpliwości sprawdź, jaką średnicę zaleca producent Twojego kotła.',
@@ -1392,6 +1432,16 @@ const pl: Dictionary = {
   'contact.info.vat': 'Numer VAT',
   'contact.info.country': 'Estonia',
   'contact.whatsapp': 'Napisz na WhatsAppie',
+  'contact.quick.call': 'Zadzwoń',
+  'contact.quick.email': 'Napisz e-mail',
+  'contact.role.legend': 'Kim jesteś?',
+  'contact.role.private': 'Klient prywatny',
+  'contact.role.company': 'Firma (z VAT)',
+  'contact.warehouse.title': 'Magazyn w Loo',
+  'contact.warehouse.text':
+    'Zamówienie można odebrać osobiście w naszym magazynie w Loo, tuż obok Tallinna.',
+  'contact.warehouse.map': 'Pokaż na mapie',
+  'bar.call': 'Zadzwoń',
   'contact.whatsappMessage':
     'Dzień dobry! Chciałbym poprosić o ofertę na pellet drzewny.',
 
@@ -1890,6 +1940,13 @@ const it: Dictionary = {
 
   'faq.eyebrow': 'FAQ',
   'faq.title': 'Domande frequenti sul pellet di legno',
+  'faq.search': 'Cerca tra le domande',
+  'faq.noResults': 'Nessun risultato. Prova un\'altra parola o chiedici direttamente.',
+  'faq.topic.all': 'Tutti',
+  'faq.topic.products': 'Prodotti e specifiche',
+  'faq.topic.price': 'Prezzo e confezioni',
+  'faq.topic.storage': 'Stoccaggio',
+  'faq.topic.delivery': 'Consegna',
   'faq.q1': 'Meglio il pellet da 6 mm o da 8 mm?',
   'faq.a1':
     'Entrambi hanno la stessa qualità ENplus A1: potere calorifico {calorific}, ceneri {ash} e umidità {moisture}. Cambia il diametro. Il pellet da 6 mm è la scelta universale per caldaie domestiche, stufe a pellet e piccoli impianti; quello da 8 mm è ideale per grandi centrali termiche, bruciatori industriali e consumi elevati. Nel dubbio, verifica il diametro consigliato dal produttore della tua stufa o caldaia.',
@@ -1946,6 +2003,16 @@ const it: Dictionary = {
   'contact.info.vat': 'Partita IVA',
   'contact.info.country': 'Estonia',
   'contact.whatsapp': 'Scrivici su WhatsApp',
+  'contact.quick.call': 'Chiama',
+  'contact.quick.email': 'Scrivi un\'email',
+  'contact.role.legend': 'Chi sei?',
+  'contact.role.private': 'Cliente privato',
+  'contact.role.company': 'Azienda con partita IVA',
+  'contact.warehouse.title': 'Magazzino a Loo',
+  'contact.warehouse.text':
+    'Puoi ritirare l\'ordine di persona nel nostro magazzino a Loo, alle porte di Tallinn.',
+  'contact.warehouse.map': 'Apri sulla mappa',
+  'bar.call': 'Chiama',
   'contact.whatsappMessage':
     'Buongiorno! Vorrei richiedere un preventivo per il pellet di legno.',
 

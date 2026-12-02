@@ -30,6 +30,7 @@ import ligninPhoto from '../assets/lignin-pellets.webp';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
 import Analytics from '../components/Analytics.astro';
 
 interface Props {
@@ -294,7 +295,7 @@ const jsonLd = noindex
     </script>
   </head>
 
-  <body class="min-h-screen bg-stone-50">
+  <body class="min-h-screen bg-stone-50 max-lg:pb-[4.5rem]">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-forest-800 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-xl"
@@ -310,12 +311,15 @@ const jsonLd = noindex
 
     <Footer />
 
+    {/* Phones only: call / get a quote (redesign 2026) */}
+    <MobileActionBar />
+
     {/* Back-to-top button */}
     <button
       type="button"
       id="back-to-top"
       aria-label={t('a11y.backToTop')}
-      class="fixed bottom-6 right-6 z-40 grid size-12 translate-y-4 place-items-center rounded-full bg-forest-800 text-white opacity-0 shadow-lg shadow-forest-950/25 transition-all duration-300 hover:scale-110 hover:bg-forest-700 hover:shadow-xl focus-visible:opacity-100 data-[visible]:translate-y-0 data-[visible]:opacity-100"
+      class="fixed bottom-24 right-6 z-40 grid size-12 lg:bottom-6 translate-y-4 place-items-center rounded-full bg-forest-800 text-white opacity-0 shadow-lg shadow-forest-950/25 transition-all duration-300 hover:scale-110 hover:bg-forest-700 hover:shadow-xl focus-visible:opacity-100 data-[visible]:translate-y-0 data-[visible]:opacity-100"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

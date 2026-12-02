@@ -345,18 +345,13 @@ exists. Still absent: a product **`image`** for the 6 mm, 8 mm and peat
 products — Google's merchant listings require one, and there are no photos
 yet.
 
-### Hero image
+### Hero
 
-The hero currently uses a generated SVG forest illustration at
-`public/images/hero-forest.svg`. To use a real photograph, drop a wide JPG at
-`public/images/hero.jpg` and change one line in `src/components/Hero.astro`:
-
-```diff
-- style="background-image:url('/images/hero-forest.svg')"
-+ style="background-image:url('/images/hero.jpg')"
-```
-
-The dark gradient overlay, text colours and contrast all keep working unchanged.
+Since the 2026 redesign the hero is a clean light first screen: headline, subtitle,
+two actions (order calculator / "B2B and wholesale") and a graphite panel with the
+three figures that decide a purchase. It has no background image
+(`public/images/hero-forest.svg` is no longer referenced and can be deleted).
+The "B2B" button opens the contact form with *Company with VAT* preselected.
 
 ---
 
@@ -410,6 +405,11 @@ const it: Dictionary = { /* must implement every key */ };
 
 Miss a key in `en`, `pl` or `it` and `npm run check` fails — which also fails
 CI, so an untranslated string can never reach production.
+
+### Adding several strings at once
+
+`node scripts/add-i18n-keys.cjs keys.json` inserts new keys into all four dictionaries
+right after an anchor key. `keys.json`: `{ "anchor": "hero.ctaSecondary", "keys": { "hero.ctaB2b": { "et": "…", "en": "…", "pl": "…", "it": "…" } } }`.
 
 ### Adding a string
 
@@ -497,9 +497,20 @@ them available as ordinary Tailwind utilities (`bg-wood-600`, `text-forest-800`,
 
 | Scale | Role |
 | --- | --- |
-| `wood-50…950` | Warm amber/orange — primary brand colour |
+| `wood-50…950` | Warm amber → terracotta. **500 = #D96B27** (icons, rules, large figures), **600 = #B04F16** (every button with white text), 700 = hover |
 | `forest-50…950` | Deep coniferous green — accent |
-| `stone-*` | Tailwind's built-in neutral — backgrounds and text |
+| `pine` | #1E4D3B — trust surfaces (certification card) |
+| `graphite-700/800/900` | #181A17 family — footer, hero trust panel, calculator result, B2B cards |
+| `stone-50 / 100 / 200` | **Overridden to warm neutrals**: #FAF9F6 page, #F5F3EE recessed band, #E5E0D8 hairline border. Other stone steps are Tailwind's |
+
+Shadows: `shadow-soft` (cards) and `shadow-lift` (dark panels) — a hairline plus a soft lift.
+Headings use -0.02em tracking; `table`, `dl` and `[data-num]` use tabular figures.
+
+**Contrast rule (WCAG 2.2 AA, 4.5:1).** White on #D96B27 is only 3.45:1, so a
+button with white text uses `wood-600` (5.28:1) and darkens to `wood-700` on hover —
+never `wood-500`. On light surfaces body text is `stone-600` or darker and small
+labels `stone-500` at the lightest (4.56:1 on the page colour); `stone-400` is for
+dark surfaces only. Placeholders are `stone-500`.
 
 ### Scroll animations
 
@@ -510,6 +521,31 @@ Add `data-animate` to any element to fade-and-rise it into view; add
 Two deliberate guards: the hiding CSS is scoped to `html.js` (set by an inline
 script in `<head>`), so **content is never hidden from crawlers or no-JS
 visitors**, and `prefers-reduced-motion` disables the effect entirely.
+
+---
+
+## Redesign 2026 — what the home page is made of
+
+Built on branch `redesign-2026`. Order of sections: hero → "Why KR Wood" bento →
+products → order calculator → packaging → FAQ → contact. **The home page must always
+show all four products (peat briquettes, 6 mm and 8 mm wood pellets, lignin pellets),
+each with price and description** — `npm run check:pricing` counts four prices.
+
+| Part | File | Notes |
+| --- | --- | --- |
+| Bento "Why KR Wood" | `Features.astro` | The comparison bars use real catalogue figures, read from the dictionary by `src/config/figures.ts` |
+| Product cards + use-case tabs | `Specs.astro` | Tabs *All / For home / Boiler houses (B2B) / Industrial lignin* only hide cards in the browser; "All" is the default and the HTML always holds all four |
+| Order calculator | `Calculator.astro` | Fuel, packaging, quantity → weight, packs, heat energy (≥ / ≈ kWh), share of a 24 t truck, wholesale note; the button pre-fills the contact form |
+| Packaging | `Packaging.astro` | Schematics carry numbered markers that match the numbered list; "Calculate" opens the calculator on that format |
+| FAQ | `Faq.astro` | Topic chips; search from six questions up; answers open over 220 ms (`::details-content`). All text stays in the DOM and in the FAQPage JSON-LD |
+| Mobile bar | `MobileActionBar.astro` | Phones only: call / get a quote, 48 px targets; slides away while the contact form is on screen |
+| Form helpers | `src/scripts/prefill.ts` | `prefillMessage()` never overwrites text the visitor typed |
+
+**No figure is typed twice.** The calculator reads weights and pack counts from the
+packaging copy ("65 kotti × 15 kg", "84 pakki, kokku 1000 kg") and heat values from
+the product cards; the build stops if a figure can no longer be read or
+65 × 15 ≠ 975. The wholesale threshold comes from `pricing.ts`. The calculator shows no
+price on purpose: 6 mm pellets and peat briquettes are priced as wholesale from 24 t.
 
 ---
 
@@ -526,6 +562,12 @@ Protections in place:
 - **Header-injection filter** on all single-line fields
 - Server-side validation of name, email, message and the consent checkbox
 - `Reply-To` is the visitor; `From` stays on your own domain so SPF/DMARC pass
+
+The form has a *Who are you?* choice (private customer / company with VAT).
+`contact.php` reads only name, email, phone and message, so the browser writes the
+choice into the first line of the message (`[Company with VAT]`). Quick call /
+WhatsApp / email buttons sit above the form and a warehouse card (Saha tee 18d, Loo)
+beside it.
 
 Change the recipient by editing `MAIL_TO` at the top of the file. If mail is not
 arriving, check `~/public_html/error_log` on the server.

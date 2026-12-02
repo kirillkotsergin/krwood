@@ -12,13 +12,25 @@
  * Callers pass answers with every figure already filled in (see
  * `fillPlaceholders` in src/i18n/utils.ts), so an answer cannot contradict
  * the price block or spec table on the same page.
+ *
+ * Redesign 2026: topic chips and a search box narrow a long list (JavaScript
+ * only). Every question and answer stays in the HTML at all times — the
+ * filter merely hides entries in the browser — so search and AI engines read
+ * the full text, and visitors without JavaScript see the plain accordion.
  */
-import { getLangFromUrl } from '../i18n/utils';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { languageTags } from '../i18n/ui';
 
 export interface FaqItem {
   question: string;
   answer: string;
+  /** Topic id from `topics`; entries without one show under "All" only. */
+  topic?: string;
+}
+
+export interface FaqTopic {
+  id: string;
+  label: string;
 }
 
 interface Props {
@@ -27,13 +39,20 @@ interface Props {
   eyebrow: string;
   title: string;
   items: FaqItem[];
+  /** Topic chips above the list; omit for a plain accordion. */
+  topics?: FaqTopic[];
   /** Background and padding for the <section>. */
   class?: string;
 }
 
-const { id, eyebrow, title, items, class: sectionClass = 'bg-white py-24 lg:py-32' } = Astro.props;
+const { id, eyebrow, title, items, topics = [], class: sectionClass = 'bg-white py-24 lg:py-32' } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+// Searching a handful of questions is noise: offer it from six upwards.
+const searchable = items.length >= 6;
+const chip =
+  'min-h-11 rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-bold text-stone-700 transition-colors hover:border-forest-700 aria-pressed:border-graphite-900 aria-pressed:bg-graphite-900 aria-pressed:text-white';
 const origin = Astro.site ?? new URL(Astro.url.origin);
 const pageUrl = new URL(Astro.url.pathname, origin).href;
 
@@ -63,13 +82,50 @@ const faqSchema = {
       {title}
     </h2>
 
-    <div class="mt-10 flex flex-col gap-3">
+    {
+      (searchable || topics.length > 0) && (
+        <div class="mt-10 hidden flex-col gap-4 [.js_&]:flex" data-faq-tools>
+          {searchable && (
+            <div class="relative">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-stone-500" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                data-faq-search
+                placeholder={t('faq.search')}
+                aria-label={t('faq.search')}
+                autocomplete="off"
+                class="h-12 w-full rounded-2xl border border-stone-300 bg-white pl-12 pr-4 text-base text-stone-900 placeholder:text-stone-500"
+              />
+            </div>
+          )}
+          {topics.length > 0 && (
+            <div class="flex flex-wrap gap-2" role="group" aria-label={title}>
+              <button type="button" data-faq-topic="all" aria-pressed="true" class={chip}>
+                {t('faq.topic.all')}
+              </button>
+              {topics.map((topic) => (
+                <button type="button" data-faq-topic={topic.id} aria-pressed="false" class={chip}>
+                  {topic.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    <div class="mt-8 flex flex-col gap-3" data-faq-list>
       {
         items.map((item) => (
           <details
             data-animate
             data-animate-stagger
-            class="group rounded-2xl border border-stone-200 bg-white shadow-sm transition-colors duration-300 open:border-wood-200 open:bg-wood-50/40"
+            data-topic={item.topic ?? ''}
+            data-text={`${item.question} ${item.answer}`.toLocaleLowerCase(languageTags[lang])}
+            class="faq-item group rounded-2xl border border-stone-200 bg-white shadow-sm transition-colors duration-300 open:border-wood-200 open:bg-wood-50/40"
           >
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
               <h3 class="text-lg font-bold text-stone-900">{item.question}</h3>
@@ -92,7 +148,41 @@ const faqSchema = {
         ))
       }
     </div>
+    <p class="mt-6 hidden rounded-2xl bg-stone-100 px-5 py-4 text-sm font-medium text-stone-700" data-faq-empty role="status">{t('faq.noResults')}</p>
   </div>
 </section>
+
+<script>
+  // Narrow the list by topic and by typed text; entries are only hidden, never removed.
+  document.querySelectorAll<HTMLElement>('section:has([data-faq-list])').forEach((section) => {
+    const items = [...section.querySelectorAll<HTMLElement>('[data-faq-list] > details')];
+    const chips = [...section.querySelectorAll<HTMLButtonElement>('[data-faq-topic]')];
+    const search = section.querySelector<HTMLInputElement>('[data-faq-search]');
+    const empty = section.querySelector<HTMLElement>('[data-faq-empty]');
+    let topic = 'all';
+
+    const apply = () => {
+      const words = (search?.value ?? '').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      items.forEach((item) => {
+        const topicMatch = topic === 'all' || item.dataset.topic === topic;
+        const text = item.dataset.text ?? '';
+        const match = topicMatch && words.every((word) => text.includes(word));
+        item.hidden = !match;
+        if (match) shown += 1;
+      });
+      empty?.classList.toggle('hidden', shown > 0);
+    };
+
+    chips.forEach((chipButton) => {
+      chipButton.addEventListener('click', () => {
+        topic = chipButton.dataset.faqTopic ?? 'all';
+        chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chipButton)));
+        apply();
+      });
+    });
+    search?.addEventListener('input', apply);
+  });
+</script>
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

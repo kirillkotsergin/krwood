@@ -32,7 +32,7 @@ const legalDetails = [
 ];
 ---
 
-<footer class="relative overflow-hidden bg-forest-950 text-stone-300">
+<footer class="relative overflow-hidden bg-graphite-900 text-stone-300">
   <!-- Top accent line -->
   <div class="h-1 w-full bg-gradient-to-r from-wood-700 via-wood-500 to-forest-600" aria-hidden="true"></div>
 
@@ -49,7 +49,7 @@ const legalDetails = [
 
         {socialLinks.length > 0 && (
         <div class="mt-7">
-          <p class="mb-3 text-xs font-bold uppercase tracking-wider text-stone-500">
+          <p class="mb-3 text-xs font-bold uppercase tracking-wider text-stone-400">
             {t('footer.socialTitle')}
           </p>
           <ul class="flex items-center gap-3">
@@ -164,7 +164,7 @@ const legalDetails = [
                 {postalAddress}
               </a>
             </li>
-            <li class="text-stone-500">{t('contact.info.hoursValue')}</li>
+            <li class="text-stone-400">{t('contact.info.hoursValue')}</li>
           </ul>
         </address>
       </div>
@@ -184,7 +184,7 @@ const legalDetails = [
           <li class="font-semibold text-stone-400">{siteConfig.legalName}</li>
         </ul>
 
-        <dl class="mt-3 flex flex-col gap-1.5 text-sm text-stone-500">
+        <dl class="mt-3 flex flex-col gap-1.5 text-sm text-stone-400">
           {
             legalDetails.map((item) => (
               <div class="flex flex-wrap gap-x-1.5">
@@ -203,7 +203,7 @@ const legalDetails = [
 
     <!-- Bottom bar -->
     <div
-      class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-stone-500 sm:flex-row"
+      class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-stone-400 sm:flex-row"
     >
       <p>
         © {copyrightRange} <span class="font-semibold text-stone-400">{siteConfig.domain}</span>. {
