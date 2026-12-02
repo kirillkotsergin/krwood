@@ -11,17 +11,42 @@
     'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
-  /* Warm wood tones — primary brand colour */
+  /*
+   * Design system 2026 — "warm eco-industrial".
+   *
+   * Warm mineral neutrals replace the stock grey stone scale: the page is
+   * #FAF9F6, a card is white with a 1px #E5E0D8 hairline, a recessed band is
+   * #F5F3EE. Overriding stone-50/100/200 re-tones every existing surface and
+   * border at once. Dark blocks (footer, B2B panels) use graphite #181A17.
+   */
+  --color-stone-50: #faf9f6;
+  --color-stone-100: #f5f3ee;
+  --color-stone-200: #e5e0d8;
+
+  --color-graphite-700: #2c2f29;
+  --color-graphite-800: #20231f;
+  --color-graphite-900: #181a17;
+
+  /* Coniferous green for trust and eco; the brief's #1E4D3B. */
+  --color-pine: #1e4d3b;
+
+  /*
+   * Terracotta / amber — heat and calls to action. 500 is the brief's #D96B27:
+   * for icons, rules and large display figures. White text on it is only
+   * 3.45:1, below WCAG 2.2 AA (4.5:1), so every button that carries white
+   * text uses 600 (#B04F16, 5.28:1) and darkens on hover through 700.
+   * The previous 600 (#C2661A) was 4.03:1.
+   */
   --color-wood-50: #fdf8f0;
   --color-wood-100: #f9ecd6;
   --color-wood-200: #f2d5a7;
   --color-wood-300: #eab871;
   --color-wood-400: #e39c45;
-  --color-wood-500: #d98127;
-  --color-wood-600: #c2661a;
-  --color-wood-700: #a14d18;
-  --color-wood-800: #833e1a;
-  --color-wood-900: #6c3418;
+  --color-wood-500: #d96b27;
+  --color-wood-600: #b04f16;
+  --color-wood-700: #94420f;
+  --color-wood-800: #7a360f;
+  --color-wood-900: #622c10;
   --color-wood-950: #3d1b0a;
 
   /* Deep coniferous greens — accent colour */
@@ -43,6 +68,10 @@
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layered, low-noise shadows: a hairline contact shadow plus a soft lift. */
+  --shadow-soft: 0 1px 2px rgb(24 26 23 / 0.05), 0 8px 24px -10px rgb(24 26 23 / 0.1);
+  --shadow-lift: 0 1px 2px rgb(24 26 23 / 0.06), 0 18px 40px -14px rgb(24 26 23 / 0.2);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -88,8 +117,16 @@
   h2,
   h3,
   h4 {
-    @apply font-bold tracking-tight text-stone-900;
+    @apply font-bold text-stone-900;
+    letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+
+  /* Technical figures read like a dashboard: equal-width digits in columns. */
+  table,
+  dl,
+  [data-num] {
+    font-variant-numeric: tabular-nums;
   }
 
   p {
