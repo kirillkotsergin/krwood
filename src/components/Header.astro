@@ -11,8 +11,8 @@ const t = useTranslations(lang);
 // `wideOnly` items leave the desktop bar below xl to make room for the rest;
 // the mobile menu always lists all of them.
 const navItems = [
-  { href: anchorLink('features', lang), label: t('nav.features'), wideOnly: true },
   { href: anchorLink('specs', lang), label: t('nav.specs') },
+  { href: anchorLink('features', lang), label: t('nav.features'), wideOnly: true },
   { href: anchorLink('packaging', lang), label: t('nav.packaging'), wideOnly: true },
   { href: routePath('ligninPellets', lang), label: t('nav.lignin') },
   { href: routePath('peatBriquettes', lang), label: t('nav.peat') },
