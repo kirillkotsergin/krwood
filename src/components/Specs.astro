@@ -1,6 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations, anchorLink, routePath, fillPlaceholders } from '../i18n/utils';
-import { pricing, formatPrice, vatSentence, type ProductKey } from '../config/pricing';
+import type { ProductKey } from '../config/pricing';
 import { pelletSpecRows, ligninSpecRows, type SpecRow } from '../config/specs';
 import PriceTag from './PriceTag.astro';
 
@@ -45,13 +45,6 @@ const peatRows: SpecRow[] = [
   { label: t('peat.row.burn'), value: t('peat.value.burn') },
   { label: t('lignin.row.packaging'), value: t('peat.value.packaging') },
 ];
-
-// The teaser quotes the peat price from src/config/pricing.ts.
-const peatTeaser = fillPlaceholders(t('peat.teaser.text'), {
-  price: formatPrice(pricing.peatBriquettes.amount, lang),
-  perTon: t('price.perTon'),
-  vatNote: vatSentence(t),
-});
 
 const diameter = t('specs.row.diameter');
 
@@ -349,41 +342,6 @@ const isLoneLast = (index: number) =>
         ))
       }
     </div>
-
-    <!--
-      Peat briquettes sit in the grid above since 02.12.2026 (owner's request;
-      before that only this teaser linked to them). The teaser stays: it is the
-      way to the product page, which the card's quote button is not.
-    -->
-    <aside
-      data-animate
-      class="mx-auto mt-10 flex max-w-5xl flex-col items-start gap-5 rounded-3xl border border-forest-200 bg-forest-100/40 p-7 sm:flex-row sm:items-center sm:justify-between sm:gap-8 xl:max-w-none"
-    >
-      <div>
-        <!-- The title already says "in stock" in every language. -->
-        <h3 class="text-xl">{t('peat.teaser.title')}</h3>
-        <p class="mt-1 text-[0.9375rem] leading-relaxed text-stone-600">{peatTeaser}</p>
-      </div>
-      <a
-        href={routePath('peatBriquettes', lang)}
-        class="group inline-flex shrink-0 items-center gap-2 rounded-full bg-forest-700 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:scale-[1.02] hover:bg-forest-600 hover:shadow-lg active:scale-100"
-      >
-        {t('peat.teaser.link')}
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="size-4 transition-transform duration-300 group-hover:translate-x-1"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </a>
-    </aside>
   </div>
 </section>
 
