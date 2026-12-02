@@ -290,6 +290,7 @@ const et = {
   'footer.visitsTotal': 'Külastusi kokku',
   'footer.visitsToday': 'Täna',
   'footer.socialTitle': 'Jälgi meid',
+  'footer.registry': 'Ettevõtte andmed registris',
 
   // --- Privacy policy page -------------------------------------------------
   'privacy.meta.title': 'Privaatsuspoliitika | KR Wood',
@@ -889,6 +890,7 @@ const en: Dictionary = {
   'footer.visitsTotal': 'Total visits',
   'footer.visitsToday': 'Today',
   'footer.socialTitle': 'Follow us',
+  'footer.registry': 'Company details in the registry',
 
   'privacy.meta.title': 'Privacy Policy | KR Wood',
   'privacy.meta.description':
@@ -1455,6 +1457,7 @@ const pl: Dictionary = {
   'footer.visitsTotal': 'Wszystkich wizyt',
   'footer.visitsToday': 'Dziś',
   'footer.socialTitle': 'Obserwuj nas',
+  'footer.registry': 'Dane firmy w rejestrze',
 
   'privacy.meta.title': 'Polityka prywatności | KR Wood',
   'privacy.meta.description':
@@ -2026,6 +2029,7 @@ const it: Dictionary = {
   'footer.visitsTotal': 'Visite totali',
   'footer.visitsToday': 'Oggi',
   'footer.socialTitle': 'Seguici',
+  'footer.registry': 'Dati dell\'azienda nel registro',
 
   'privacy.meta.title': 'Informativa sulla privacy | KR Wood',
   'privacy.meta.description':

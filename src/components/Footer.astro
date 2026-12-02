@@ -181,7 +181,16 @@ const legalDetails = [
               {t('footer.privacy')}
             </a>
           </li>
-          <li class="font-semibold text-stone-400">{siteConfig.legalName}</li>
+          <li class="font-semibold text-stone-400">
+            <a
+              href={siteConfig.registryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline-offset-4 transition-colors duration-200 hover:text-wood-300 hover:underline"
+            >
+              {siteConfig.legalName}
+            </a>
+          </li>
         </ul>
 
         <dl class="mt-3 flex flex-col gap-1.5 text-sm text-stone-400">
@@ -194,6 +203,18 @@ const legalDetails = [
             ))
           }
         </dl>
+
+        <a
+          href={siteConfig.registryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-3 inline-flex items-center gap-1.5 text-sm text-stone-400 underline-offset-4 transition-colors duration-200 hover:text-wood-300 hover:underline"
+        >
+          {t('footer.registry')}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+            <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+          </svg>
+        </a>
 
         <div class="mt-7">
           <LanguagePicker variant="light" />

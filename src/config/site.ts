@@ -73,6 +73,8 @@ export interface SiteConfig {
    * Not shown in the footer: they are not profiles a visitor would follow.
    */
   profiles: readonly string[];
+  /** The company's page in the business directory, linked from the footer. */
+  registryUrl: string;
   /** Leave a value empty to hide that profile everywhere. */
   social: {
     facebook: string;
@@ -80,6 +82,13 @@ export interface SiteConfig {
     linkedin: string;
   };
 }
+
+/**
+ * The company's page in the Estonian business directory (teatmik.ee, from the
+ * Äriregister data). Linked from the footer and listed in the JSON-LD
+ * `sameAs`, so Google can tie the site to the legal entity (owner, 02.12.2026).
+ */
+const REGISTRY_URL = 'https://www.teatmik.ee/en/personlegal/14459624-KR-Wood-O%C3%9C';
 
 export const siteConfig: SiteConfig = {
   name: 'KR Wood',
@@ -121,7 +130,10 @@ export const siteConfig: SiteConfig = {
     closes: '17:00',
   },
 
+  registryUrl: REGISTRY_URL,
+
   profiles: [
+    REGISTRY_URL,
     'https://ariregister.rik.ee/est/company/14459624',
     'https://www.inforegister.ee/14459624-KR-WOOD-OU/',
   ],

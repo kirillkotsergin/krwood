@@ -246,7 +246,10 @@ export function buildLocalBusinessSchema(options: SchemaOptions): Record<string,
     // No mainEntityOfPage and no inLanguage: the first would claim the
     // business is what every page is about, product pages included, and the
     // second is not a property of Organization at all.
-    name: siteConfig.name,
+    // The legal entity (owner, 02.12.2026); the brand "KR Wood" stays as
+    // alternateName, and the WebSite node below still names the site "KR Wood".
+    name: siteConfig.legalName,
+    alternateName: siteConfig.name,
     legalName: siteConfig.legalName,
     description: options.description,
     url: siteConfig.url,
