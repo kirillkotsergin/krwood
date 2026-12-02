@@ -60,6 +60,7 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   '@id': `${pageUrl}#${id}`,
+  isPartOf: { '@id': `${pageUrl}#webpage` },
   inLanguage: languageTags[lang],
   mainEntity: items.map((item) => ({
     '@type': 'Question',

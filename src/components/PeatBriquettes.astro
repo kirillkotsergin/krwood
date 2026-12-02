@@ -63,6 +63,12 @@ const figures = {
   // The FAQ's price answer — the same figures <PriceTag> shows.
   price: formatPrice(pricing.peatBriquettes.amount, lang),
   perTon: t('price.perTon'),
+  // The wholesale threshold, as on the price card (<PriceTag>) and in the
+  // Offer's eligibleQuantity — empty when the price carries no minimum.
+  wholesale:
+    pricing.peatBriquettes.minOrderTons === null
+      ? ''
+      : `${t('price.wholesaleNote').replace('{min}', String(pricing.peatBriquettes.minOrderTons))}. `,
   vatNote: vatSentence(t),
 };
 const fill = (text: string) => fillPlaceholders(text, figures);

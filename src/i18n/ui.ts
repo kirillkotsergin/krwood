@@ -619,7 +619,7 @@ const et = {
     'Mõlemad sobivad käsitsi köetavatele ahjudele ja tahkekütusekateldele. Puitbrikett annab kilogrammi kohta veidi rohkem soojust ({woodCalorific}, turbabrikett {calorific}), põleb kuumema ja kiirema leegiga ning sellest jääb vähe tuhka. Turbabrikett hõõgub kauem ja ühtlasemalt, nii et see sobib eriti ööseks; tuhka jääb sellest märgatavalt rohkem. Paljud kombineerivad: puitbrikett kiireks soojenemiseks, turbabrikett pika ja ühtlase soojuse hoidmiseks.',
   'peat.faq.q5': 'Kui palju turbabrikett maksab?',
   'peat.faq.a5':
-    'Turbabrikett maksab {price} {perTon} — see on üks kaubaalus ({packaging}). {vatNote} Täpse pakkumise saamiseks andke teada soovitud kogus ja tarneaadress. Turbabrikett on laos.',
+    'Turbabrikett maksab {price} {perTon} (üks kaubaalus: {packaging}). {wholesale}{vatNote} Täpse pakkumise saamiseks andke teada soovitud kogus ja tarneaadress. Turbabrikett on laos.',
   'peat.faq.q6': 'Kas turbabriketi tuhka võib aias kasutada?',
   'peat.faq.a6':
     'Jah, mõõdukalt. Tuhk on kaltsiumirikas ({calcium}) ja tugevalt aluseline (pH {ph}), nii et aias toimib see eelkõige lubjana; kaaliumi ja lämmastikku on selles vähe. Puistake jahtunud tuhka õhukese kihina happelisele mullale, kuid mitte happelist mulda armastavate taimede ega kartulite alla. Tuhka tekib rohkem kui puitbrikettidest, seega tuleb tuhasahtlit sagedamini tühjendada.',
@@ -1194,7 +1194,7 @@ const en: Dictionary = {
     'Both suit manually loaded stoves and solid-fuel boilers. Wood briquettes give a little more heat per kilogram ({woodCalorific}, against {calorific} for peat), burn hotter and faster with a livelier flame, and leave little ash. Peat briquettes smoulder longer and more evenly, which makes them the better choice for the night, but they leave noticeably more ash. Many people combine the two: wood briquettes to heat up quickly, peat briquettes to hold the heat for hours.',
   'peat.faq.q5': 'How much do peat briquettes cost?',
   'peat.faq.a5':
-    'Peat briquettes cost {price} {perTon} — one pallet ({packaging}). {vatNote} For an exact quote, tell us the quantity you need and the delivery address. Peat briquettes are in stock.',
+    'Peat briquettes cost {price} {perTon} (one pallet: {packaging}). {wholesale}{vatNote} For an exact quote, tell us the quantity you need and the delivery address. Peat briquettes are in stock.',
   'peat.faq.q6': 'Can peat briquette ash be used in the garden?',
   'peat.faq.a6':
     'Yes, in moderation. The ash is rich in calcium ({calcium}) and strongly alkaline (pH {ph}), so in the garden it works mainly like lime; it holds little potassium or nitrogen. Spread cold ash thinly on acidic soil, but not under acid-loving plants or on potato beds. There is more of it than with wood briquettes, so the ash pan needs emptying more often.',
@@ -1762,7 +1762,7 @@ const pl: Dictionary = {
     'Oba nadają się do ręcznie ładowanych pieców i kotłów na paliwo stałe. Brykiet drzewny daje nieco więcej ciepła z kilograma ({woodCalorific} wobec {calorific} dla torfowego), pali się goręcej i szybciej, żywszym płomieniem, i zostawia mało popiołu. Brykiet torfowy tli się dłużej i równiej, dlatego lepiej sprawdza się na noc, ale popiołu zostaje z niego wyraźnie więcej. Wiele osób łączy oba: drzewny, by szybko nagrzać dom, torfowy, by utrzymać ciepło przez wiele godzin.',
   'peat.faq.q5': 'Ile kosztuje brykiet torfowy?',
   'peat.faq.a5':
-    'Brykiet torfowy kosztuje {price} {perTon}, czyli za jedną paletę ({packaging}). {vatNote} Aby otrzymać dokładną ofertę, podaj potrzebną ilość i adres dostawy. Brykiet torfowy jest dostępny od ręki.',
+    'Brykiet torfowy kosztuje {price} {perTon} (jedna paleta: {packaging}). {wholesale}{vatNote} Aby otrzymać dokładną ofertę, podaj potrzebną ilość i adres dostawy. Brykiet torfowy jest dostępny od ręki.',
   'peat.faq.q6': 'Czy popiół z brykietu torfowego można stosować w ogrodzie?',
   'peat.faq.a6':
     'Tak, z umiarem. Popiół jest bogaty w wapń ({calcium}) i silnie zasadowy (pH {ph}), więc w ogrodzie działa przede wszystkim jak wapno; potasu i azotu zawiera niewiele. Rozsypuj zimny popiół cienką warstwą na kwaśnej glebie, ale nie pod rośliny lubiące kwaśne podłoże i nie na grządki ziemniaków. Popiołu jest więcej niż z brykietu drzewnego, więc popielnik trzeba częściej opróżniać.',
@@ -2336,7 +2336,7 @@ const it: Dictionary = {
     'Entrambi sono adatti a stufe e caldaie a combustibile solido caricate a mano. I bricchetti di legno danno un po’ più di calore per chilogrammo ({woodCalorific}, contro {calorific} della torba), bruciano più caldi e più in fretta, con una fiamma più viva, e lasciano poca cenere. I bricchetti di torba ardono più a lungo e in modo più uniforme, quindi sono la scelta migliore per la notte, ma lasciano sensibilmente più cenere. Molti li combinano: legno per scaldare in fretta, torba per mantenere il calore per ore.',
   'peat.faq.q5': 'Quanto costano i bricchetti di torba?',
   'peat.faq.a5':
-    'I bricchetti di torba costano {price} {perTon}, cioè un bancale ({packaging}). {vatNote} Per un preventivo preciso, indicaci la quantità desiderata e l’indirizzo di consegna. I bricchetti di torba sono disponibili a magazzino.',
+    'I bricchetti di torba costano {price} {perTon} (un bancale: {packaging}). {wholesale}{vatNote} Per un preventivo preciso, indicaci la quantità desiderata e l’indirizzo di consegna. I bricchetti di torba sono disponibili a magazzino.',
   'peat.faq.q6': 'La cenere dei bricchetti di torba si può usare in giardino?',
   'peat.faq.a6':
     'Sì, con moderazione. La cenere è ricca di calcio ({calcium}) e fortemente alcalina (pH {ph}), quindi in giardino agisce soprattutto come la calce; contiene poco potassio e poco azoto. Spargi la cenere fredda in uno strato sottile sui terreni acidi, ma non sotto le piante acidofile né sulle aiuole di patate. È più abbondante di quella dei bricchetti di legno, quindi il cassetto della cenere va svuotato più spesso.',

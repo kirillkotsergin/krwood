@@ -108,7 +108,7 @@ ${priceLine('ligninPellets')}
 ${t('peat.about.lead')}
 
 ${list(peatSpecRows(t))}
-${priceLine('peatBriquettes')} (one pallet, 1000 kg)
+${priceLine('peatBriquettes')}; one pallet is 1000 kg
 - Availability: ${t('peat.stock').toLowerCase()}
 - ${t('peat.specs.note')}
 - Ash: ${t('peat.ash.lead')} Manufacturer’s analysis: ${peatAsh.map((row) => `${t(row.label)} ${formatAshValue(row, 'en')}`).join('; ')}.
