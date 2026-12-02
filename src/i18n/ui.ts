@@ -615,6 +615,13 @@ const et = {
   'peat.teaser.text':
     'Ahjudele ja tahkekütusekateldele: pikk ja ühtlane põlemine kogu ööks. Hind {price} {perTon}. {vatNote}',
   'peat.teaser.link': 'Vaata turbabriketti',
+
+  // Peat briquette card in the home page's product grid (02.12.2026).
+  'specs.peat.desc':
+    'Ahjudele ja tahkekütusekateldele: kuivatatud ja suure rõhu all pressitud turvas põleb pikalt ja ühtlaselt, kogu öö.',
+  'specs.peat.badge': 'Kauakestev soojus',
+  // Pre-fills the contact form's message when a product card's button is used.
+  'contact.quote.prefill': 'Soovin hinnapakkumist: {product}.',
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -1138,6 +1145,13 @@ const en: Dictionary = {
   'peat.teaser.text':
     'For stoves and solid-fuel boilers: a long, even burn through the night. {price} {perTon}. {vatNote}',
   'peat.teaser.link': 'See peat briquettes',
+
+  // Peat briquette card in the home page's product grid (02.12.2026).
+  'specs.peat.desc':
+    'For stoves and solid-fuel boilers: dried peat pressed under high pressure, burning long and evenly through the night.',
+  'specs.peat.badge': 'Long-lasting heat',
+  // Pre-fills the contact form's message when a product card's button is used.
+  'contact.quote.prefill': 'I would like a price quote for: {product}.',
 };
 
 /* -------------------------------------------------------------------------- */
@@ -1654,6 +1668,13 @@ const pl: Dictionary = {
   'peat.teaser.text':
     'Do pieców i kotłów na paliwo stałe: długie, równe spalanie przez całą noc. Cena: {price} {perTon}. {vatNote}',
   'peat.teaser.link': 'Zobacz brykiet torfowy',
+
+  // Peat briquette card in the home page's product grid (02.12.2026).
+  'specs.peat.desc':
+    'Do pieców i kotłów na paliwo stałe: suszony torf prasowany pod wysokim ciśnieniem, spalający się długo i równo przez całą noc.',
+  'specs.peat.badge': 'Długo trwałe ciepło',
+  // Pre-fills the contact form's message when a product card's button is used.
+  'contact.quote.prefill': 'Proszę o wycenę: {product}.',
 };
 
 /* -------------------------------------------------------------------------- */
@@ -2176,6 +2197,13 @@ const it: Dictionary = {
   'peat.teaser.text':
     'Per stufe e caldaie a combustibile solido: una combustione lunga e regolare per tutta la notte. Prezzo: {price} {perTon}. {vatNote}',
   'peat.teaser.link': 'Scopri i bricchetti di torba',
+
+  // Peat briquette card in the home page's product grid (02.12.2026).
+  'specs.peat.desc':
+    'Per stufe e caldaie a combustibile solido: torba essiccata e pressata ad alta pressione, brucia a lungo e in modo regolare per tutta la notte.',
+  'specs.peat.badge': 'Calore di lunga durata',
+  // Pre-fills the contact form's message when a product card's button is used.
+  'contact.quote.prefill': 'Vorrei un preventivo per: {product}.',
 };
 
 /* -------------------------------------------------------------------------- */

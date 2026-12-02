@@ -27,10 +27,11 @@ const NBSP = ' ';
 
 /** Pages that must carry a visible price, and how many. */
 const PRICED_PAGES = {
-  'index.html': 3,
-  'en/index.html': 3,
-  'pl/index.html': 3,
-  'it/index.html': 3,
+  // Home: the three pellets plus the peat briquette card (02.12.2026).
+  'index.html': 4,
+  'en/index.html': 4,
+  'pl/index.html': 4,
+  'it/index.html': 4,
   'ligniin-pelletid/index.html': 1,
   'en/lignin-pellets/index.html': 1,
   'pl/pellet-ligninowy/index.html': 1,

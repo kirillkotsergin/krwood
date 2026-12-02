@@ -21,8 +21,9 @@ interface Product {
    * of its own under the title instead of in the top corner.
    */
   wideBadge?: boolean;
-  diameter: string;
-  /** Rows after the diameter, which is always first and accented. */
+  /** First row of the table, accented — the diameter for pellets, the raw material for peat. */
+  lead: SpecRow;
+  /** Rows after the lead row. */
   rows: SpecRow[];
   featured: boolean;
 }
@@ -31,6 +32,16 @@ interface Product {
 const pelletRows = pelletSpecRows(t);
 const ligninRows = ligninSpecRows(t);
 
+// Peat briquettes (02.12.2026): the same figures as the product page and its
+// JSON-LD — see peatSpecRows() in src/config/specs.ts. The ash analysis is of
+// the ash itself, not the fuel's ash content, so no "ash" row is shown here.
+const peatRows: SpecRow[] = [
+  { label: t('specs.row.calorific'), value: t('peat.value.calorific') },
+  { label: t('specs.row.moisture'), value: t('peat.value.moisture') },
+  { label: t('peat.row.burn'), value: t('peat.value.burn') },
+  { label: t('lignin.row.packaging'), value: t('peat.value.packaging') },
+];
+
 // The teaser quotes the peat price from src/config/pricing.ts.
 const peatTeaser = fillPlaceholders(t('peat.teaser.text'), {
   price: formatPrice(pricing.peatBriquettes.amount, lang),
@@ -38,7 +49,21 @@ const peatTeaser = fillPlaceholders(t('peat.teaser.text'), {
   vatNote: vatSentence(t),
 });
 
+const diameter = t('specs.row.diameter');
+
 const products: Product[] = [
+  {
+    id: 'peat-briquettes',
+    priceKey: 'peatBriquettes',
+    title: t('peat.hero.title'),
+    // The form of the briquette — no pellet certification to name here.
+    grade: t('peat.value.form'),
+    desc: t('specs.peat.desc'),
+    badge: t('specs.peat.badge'),
+    lead: { label: t('specs.row.material'), value: t('peat.value.material') },
+    rows: peatRows,
+    featured: false,
+  },
   {
     id: 'pellet-6mm',
     priceKey: 'pellet6mm',
@@ -46,7 +71,7 @@ const products: Product[] = [
     grade: 'ENplus® A1',
     desc: t('specs.d6.desc'),
     badge: t('specs.d6.badge'),
-    diameter: '6 mm',
+    lead: { label: diameter, value: '6 mm' },
     rows: pelletRows,
     featured: true,
   },
@@ -57,7 +82,7 @@ const products: Product[] = [
     grade: 'ENplus® A1',
     desc: t('specs.d8.desc'),
     badge: t('specs.d8.badge'),
-    diameter: '8 mm',
+    lead: { label: diameter, value: '8 mm' },
     rows: pelletRows,
     featured: false,
   },
@@ -70,7 +95,7 @@ const products: Product[] = [
     desc: t('specs.lignin.desc'),
     badge: t('specs.lignin.badge'),
     wideBadge: true,
-    diameter: t('lignin.value.diameter'),
+    lead: { label: diameter, value: t('lignin.value.diameter') },
     rows: ligninRows,
     featured: false,
   },
@@ -83,7 +108,8 @@ const badgeClass = (product: Product) =>
 
 /**
  * On an odd count, the last card is centred under the two-column row (lg).
- * From xl all three cards share one row, so it drops back into the grid.
+ * From xl all cards share one row, so it drops back into the grid. With the
+ * four cards of 02.12.2026 the count is even and this never applies.
  */
 const isLoneLast = (index: number) =>
   products.length % 2 === 1 && index === products.length - 1;
@@ -98,7 +124,7 @@ const isLoneLast = (index: number) =>
   >
   </div>
 
-  <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 2xl:max-w-[88rem]">
     <div class="mx-auto max-w-3xl text-center">
       <p
         data-animate
@@ -116,7 +142,7 @@ const isLoneLast = (index: number) =>
     </div>
 
     <!-- Product cards -->
-    <div class="mx-auto mt-16 grid max-w-5xl gap-8 lg:mt-20 lg:grid-cols-2 xl:max-w-none xl:grid-cols-3 xl:gap-6">
+    <div class="mx-auto mt-16 grid max-w-5xl gap-8 lg:mt-20 lg:grid-cols-2 xl:max-w-none xl:grid-cols-4 xl:gap-5">
       {
         products.map((product, index) => (
           <article
@@ -209,14 +235,14 @@ const isLoneLast = (index: number) =>
                 <tbody>
                   <tr class="border-b border-stone-100">
                     <th scope="row" class="py-3 text-left font-medium text-stone-600 xl:py-2.5">
-                      {t('specs.row.diameter')}
+                      {product.lead.label}
                     </th>
                     <td
                       class={`py-3 text-right font-bold xl:py-2.5 ${
                         product.featured ? 'text-wood-700' : 'text-forest-700'
                       }`}
                     >
-                      {product.diameter}
+                      {product.lead.value}
                     </td>
                   </tr>
                   {product.rows.map((row) => (
@@ -240,6 +266,7 @@ const isLoneLast = (index: number) =>
             <footer class="px-7 pb-6 pt-4 xl:px-6 xl:pb-5">
               <a
                 href={anchorLink('contact', lang)}
+                data-quote={fillPlaceholders(t('contact.quote.prefill'), { product: product.title })}
                 class={`group flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-300 hover:scale-[1.02] active:scale-100 ${
                   product.featured
                     ? 'bg-wood-600 text-white shadow-md shadow-wood-900/20 hover:bg-wood-500 hover:shadow-lg'
@@ -268,8 +295,9 @@ const isLoneLast = (index: number) =>
     </div>
 
     <!--
-      Peat briquettes get a link to their own page rather than a card in the
-      grid above: the grid compares pellets, and the teaser quotes the price.
+      Peat briquettes sit in the grid above since 02.12.2026 (owner's request;
+      before that only this teaser linked to them). The teaser stays: it is the
+      way to the product page, which the card's quote button is not.
     -->
     <aside
       data-animate
@@ -302,3 +330,26 @@ const isLoneLast = (index: number) =>
     </aside>
   </div>
 </section>
+
+<script>
+  // A product card's button leads to the contact form; the product is put into
+  // the message so the owner sees what was asked about. What the visitor typed
+  // is never overwritten — only the text this script itself inserted.
+  const message = document.querySelector<HTMLTextAreaElement>('#message');
+  if (message) {
+    message.addEventListener('input', () => {
+      if (message.dataset.quoteAuto !== message.value) delete message.dataset.quoteAuto;
+    });
+    document.querySelectorAll<HTMLAnchorElement>('a[data-quote]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const text = link.dataset.quote ?? '';
+        const untouched = message.value.trim() === '' || message.dataset.quoteAuto === message.value;
+        if (!text || !untouched) return;
+        message.value = text;
+        message.dataset.quoteAuto = text;
+        // Lets the form clear a "required" error it may be showing.
+        message.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+  }
+</script>
