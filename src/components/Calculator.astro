@@ -6,7 +6,7 @@
  *
  * No figure is typed here a second time. Weights and pack counts are read
  * from the packaging copy the page already shows ("65 kotti × 15 kg",
- * "84 pakki, kokku 1000 kg"), calorific values from the product cards, and
+ * "96 pakki, kokku 1000 kg"), calorific values from the product cards, and
  * the wholesale threshold from src/config/pricing.ts. If the packaging copy
  * is ever reworded so a figure can no longer be read, the build stops here
  * instead of publishing a wrong calculator.
@@ -28,7 +28,7 @@ const [bagsPerPallet, bagKg] = numbers(t('packaging.bags.spec1'));
 const [palletKg] = numbers(t('packaging.bags.spec2'));
 // Big Bag: the weight is in the title ("Big Bag 1000 kg").
 const [bigBagKg] = numbers(t('packaging.bigbag.title'));
-// Peat briquettes: "84 packs, 1000 kg in total".
+// Peat briquettes: "96 packs, 1000 kg in total".
 const [peatPacks, peatPalletKg] = numbers(t('peat.value.packaging'));
 
 if (![bagsPerPallet, bagKg, palletKg, bigBagKg, peatPacks, peatPalletKg].every((n) => Number.isFinite(n) && n > 0)) {

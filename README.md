@@ -86,10 +86,11 @@ visible price and the structured data cannot drift apart.
 | Graanulid 6 mm | €400 / t | 24 t — a full truck load |
 | Graanulid 8 mm | €400 / t | — |
 | Ligniini pelletid | €390 / t | — |
-| Turbabrikett | €420 / t | — |
+| Turbabrikett | €390 / t | 24 t — wholesale price |
 
-**Peat briquettes: €420 per pallet**, which is one tonne (84 packs, 1000 kg),
-so it fits the per-tonne scheme below unchanged. Price set by the owner on
+**Peat briquettes: €390 per pallet**, which is one tonne (96 packs, 1000 kg),
+so it fits the per-tonne scheme below unchanged. Price, pack count and pallet
+weight confirmed by the owner on 11 December 2026. First priced on
 3 November 2026; until then it was "on request" and the page had no `Product`
 node. Now the page shows `<PriceTag>` in its hero, carries a `Product` node with
 `buildOffer('peatBriquettes', …)` (same `@id` as in the offer catalogue), and
@@ -237,8 +238,8 @@ done
 
 ### Analytics
 
-**Cloudflare Web Analytics**, wired up but **not yet switched on** — it needs
-a site token. Cookieless and aggregate-only, so no consent banner is legally
+**Cloudflare Web Analytics**, **switched on** — `src/config/analytics.ts` holds
+the site token. Cookieless and aggregate-only, so no consent banner is legally
 required, which is why it was chosen over GA4.
 
 #### Switching it on
@@ -297,7 +298,7 @@ the site does, but it is not legal advice.
 `src/config/schema.ts` builds a `LocalBusiness` node (a subtype of
 `Organization`, so it satisfies both). It carries `legalName`, `vatID`,
 `taxID`, a `PostalAddress`, `openingHoursSpecification`, a `ContactPoint`, an
-`areaServed` list and `priceRange` (derived from `pricing.ts`: `390–420 EUR/t`).
+`areaServed` list and `priceRange` (derived from `pricing.ts`: `390–400 EUR/t`).
 The `@id` is a stable `https://krwood.ee/#organization` so every page and
 locale references one entity — which is why its `description` is the
 business's own (`meta.description`), the same on every page of a locale, and
@@ -470,7 +471,7 @@ src/
 │   ├── Footer.astro          Nav, contact, legal, social
 │   ├── LanguagePicker.astro  EE | EN | PL | IT, highlights the active locale
 │   ├── LandingPage.astro     Composes the five landing sections
-│   ├── PeatBriquettes.astro  Peat briquette page — €420 / t, in stock
+│   ├── PeatBriquettes.astro  Peat briquette page — €390 / t, in stock
 │   ├── PrivacyContent.astro  Shared privacy-policy body
 │   └── Logo.astro
 ├── config/
@@ -542,7 +543,7 @@ each with price and description** — `npm run check:pricing` counts four prices
 | Form helpers | `src/scripts/prefill.ts` | `prefillMessage()` never overwrites text the visitor typed |
 
 **No figure is typed twice.** The calculator reads weights and pack counts from the
-packaging copy ("65 kotti × 15 kg", "84 pakki, kokku 1000 kg") and heat values from
+packaging copy ("65 kotti × 15 kg", "96 pakki, kokku 1000 kg") and heat values from
 the product cards; the build stops if a figure can no longer be read or
 65 × 15 ≠ 975. The wholesale threshold comes from `pricing.ts`. The calculator shows no
 price on purpose: 6 mm pellets and peat briquettes are priced as wholesale from 24 t.

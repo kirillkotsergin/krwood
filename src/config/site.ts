@@ -59,7 +59,7 @@ export interface SiteConfig {
   /**
    * Google's LocalBusiness guidance lists `priceRange` as recommended.
    * Free text: '€€', 'Quote on request', etc. Empty string (the default)
-   * derives it from src/config/pricing.ts — '390–420 EUR/t' — see
+   * derives it from src/config/pricing.ts — '390–400 EUR/t' — see
    * buildPriceRange() in src/config/schema.ts.
    */
   priceRange: string;

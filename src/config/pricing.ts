@@ -53,9 +53,9 @@ export const pricing: Record<ProductKey, ProductPricing> = {
   pellet6mm: { amount: 400, minOrderTons: 24 },
   pellet8mm: { amount: 400, minOrderTons: null },
   ligninPellets: { amount: 390, minOrderTons: null },
-  // The owner's price, 03.11.2026 — one pallet, 84 packs. Wholesale price from
+  // The owner's price, 11.12.2026 — one pallet, 96 packs. Wholesale price from
   // 24 tonnes, like the 6 mm pellet (owner, 02.12.2026).
-  peatBriquettes: { amount: 420, minOrderTons: 24 },
+  peatBriquettes: { amount: 390, minOrderTons: 24 },
 };
 
 /**
