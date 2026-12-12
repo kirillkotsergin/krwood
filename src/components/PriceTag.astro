@@ -20,7 +20,6 @@ import {
   PRICES_INCLUDE_VAT,
   VAT_PERCENT,
   WHOLESALE_MIN_TONS,
-  RETAIL_NOTE,
   type ProductKey,
 } from '../config/pricing';
 
@@ -63,9 +62,9 @@ const netNote = showsNetPrice(lang)
   ? `${formatPriceWithCents(netAmount(amount), lang)} ${t('price.netLabel')}`
   : null;
 
-// What the price applies from (one pallet, one Big Bag), and where the
-// wholesale price starts — the brief's retail/wholesale split, 11.12.2026.
-const retailNote = t(RETAIL_NOTE[product]);
+// Where the wholesale price starts. The line "retail price from 1 pallet"
+// that stood above it was taken off every page at the owner's request
+// (12.12.2026); the price itself still means retail.
 const wholesaleNote = t('price.wholesaleNote').replace('{min}', String(WHOLESALE_MIN_TONS));
 
 const surface =
@@ -100,8 +99,6 @@ const radius = size === 'lg' ? 'rounded-3xl' : 'rounded-2xl';
   {netNote && <p class="mt-1.5 text-sm font-semibold text-stone-500">{netNote}</p>}
 
   {vatNote && <p class="mt-2 text-[0.8125rem] font-medium text-stone-500">{vatNote}</p>}
-
-  <p class={`mt-3 text-[0.8125rem] font-bold ${accent}`}>{retailNote}</p>
 
   {
     wholesaleNote && (

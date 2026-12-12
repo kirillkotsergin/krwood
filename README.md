@@ -99,8 +99,14 @@ prices are **retail, from one pallet or Big Bag**. Wholesale starts at
 site shows no wholesale figure. Before this, 6 mm pellets and peat briquettes
 were described as wholesale-only from 24 t; that wording, `minOrderTons` and
 the `eligibleQuantity` in the markup are gone. `PriceTag.astro` prints the
-VAT line, then the retail note (`RETAIL_NOTE`: which pack sizes, per
-product), then the wholesale note.
+VAT line, then the wholesale note.
+
+**The "retail price from 1 pallet" label is gone (owner, 12.12.2026).**
+The line under every price ("Jaehind alates 1 alusest" and its variants), the
+same clause in the price FAQs and the comparison-table notes were removed in
+all five languages. The meaning above stands; the site still says the
+warehouse hands out and delivers from one pallet, and the Russian home page
+H1 says "от 1 поддона" (from the brief). Do not bring the label back.
 
 **Pack prices are computed, never typed:** `packPrice()` in
 `src/config/copy.ts` is the tonne price × the pack weight, and the pack
@@ -149,7 +155,7 @@ ratings than there are reviews to back it.
 
 ### Adding a priced product
 
-1. Add it to `pricing`, `RETAIL_NOTE`, `PRODUCT_KEYS` and `PRODUCT_IDS` in
+1. Add it to `pricing`, `PRODUCT_KEYS` and `PRODUCT_IDS` in
    `src/config/pricing.ts`; TypeScript then lists what else needs it
    (`src/config/products.ts`, `faq.ts`, `routes.ts`).
 2. Add its id to `expectedProducts()` in `scripts/check-pricing.mjs`.

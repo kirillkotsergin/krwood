@@ -74,14 +74,6 @@ export const pricing: Record<ProductKey, ProductPricing> = {
   peatBriquettes: { amount: 390 },
 };
 
-/** What the retail price applies from, per product: the smallest unit sold. */
-export const RETAIL_NOTE: Record<ProductKey, TranslationKey> = {
-  pellet6mm: 'price.retail.palletOrBigbag',
-  pellet8mm: 'price.retail.palletOrBigbag',
-  ligninPellets: 'price.retail.bigbag',
-  peatBriquettes: 'price.retail.pallet',
-};
-
 /** Products in the order the site lists them. */
 export const PRODUCT_KEYS: readonly ProductKey[] = ['pellet6mm', 'pellet8mm', 'ligninPellets', 'peatBriquettes'];
 

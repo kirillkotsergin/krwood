@@ -17,7 +17,7 @@
 import { useTranslations, routePath, fillPlaceholders, type Lang } from '../i18n/utils';
 import { languages, defaultLang } from '../i18n/ui';
 import { siteConfig, formatAddress } from './site';
-import { pricing, formatPrice, VAT_PERCENT, WHOLESALE_MIN_TONS, PRODUCT_KEYS, RETAIL_NOTE, type ProductKey } from './pricing';
+import { pricing, formatPrice, VAT_PERCENT, WHOLESALE_MIN_TONS, PRODUCT_KEYS, type ProductKey } from './pricing';
 import { copyValues, orderFormats, formatAmount } from './copy';
 import { faqEntries } from './faq';
 import { PRODUCT_NAME, PRODUCT_USE, productSpecRows } from './products';
@@ -88,7 +88,7 @@ function section(lang: Lang, full: boolean): string {
       .map((format) => `${format.label}: ${formatAmount(format.amount, lang)}`)
       .join('; ');
     out.push(
-      `- [${t(PRODUCT_NAME[product])}](${abs(routePath(product, lang))}): ${formatPrice(pricing[product].amount, lang)} ${t('price.perTon')}, ${t('price.vatIncluded').replace('{vat}', String(VAT_PERCENT))}. ${t(RETAIL_NOTE[product])} — ${packs}. ${fillPlaceholders(t('price.wholesaleNote'), own)}.`,
+      `- [${t(PRODUCT_NAME[product])}](${abs(routePath(product, lang))}): ${formatPrice(pricing[product].amount, lang)} ${t('price.perTon')}, ${t('price.vatIncluded').replace('{vat}', String(VAT_PERCENT))}. ${packs}. ${fillPlaceholders(t('price.wholesaleNote'), own)}.`,
     );
   }
   out.push('');

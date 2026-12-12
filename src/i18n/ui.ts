@@ -186,7 +186,7 @@ const et = {
     'Läbimõõt 6 mm on universaalne valik kodukateldele, pelletikaminatele ja väiksematele süsteemidele. Sobiva läbimõõdu määrab Teie seadme tootja, seega vaadake enne ostu kasutusjuhendist, millist pelletit ta soovitab.',
   'pellet6.faq.q2': 'Kui palju 6 mm pelletid maksavad?',
   'pellet6.faq.a2':
-    '6 mm ENplus A1 pelletid maksavad {price} {perTon}; see on jaehind alates 1 alusest või Big Bagist. {vatNote} Alus {bagKg} kg kottidega ({palletKg} kg) maksab {palletPrice}, Big Bag ({bigBagKg} kg) {bigBagPrice}. Alates {min} tonnist (täisautokoorem) teeme eraldi hulgipakkumise.',
+    '6 mm ENplus A1 pelletid maksavad {price} {perTon}. {vatNote} Alus {bagKg} kg kottidega ({palletKg} kg) maksab {palletPrice}, Big Bag ({bigBagKg} kg) {bigBagPrice}. Alates {min} tonnist (täisautokoorem) teeme eraldi hulgipakkumise.',
   'pellet6.faq.q3': 'Mis vahe on 6 mm ja 8 mm pelletitel?',
   'pellet6.faq.a3':
     'Kvaliteet on sama: ENplus A1, kütteväärtus {calorific}, tuhasisaldus {ash} ja niiskusesisaldus {moisture}. Erinevus on läbimõõdus: 6 mm sobib kodukateldele, pelletikaminatele ja väiksematele süsteemidele, 8 mm suurematele katlamajadele, tööstuslikele põletitele ja mahukale tarbimisele.',
@@ -242,7 +242,7 @@ const et = {
     'Ainult läbimõõdu poolest. Mõlemad on ENplus A1 klassist: kütteväärtus {calorific}, tuhasisaldus {ash} ja niiskusesisaldus {moisture}. 8 mm on mõeldud võimsatele kateldele ja katlamajadele, 6 mm kodukateldele ja pelletikaminatele.',
   'pellet8.faq.q2': 'Kui palju 8 mm pelletid maksavad ja millises pakendis neid saab?',
   'pellet8.faq.a2':
-    '8 mm pelletid maksavad {price} {perTon}; see on jaehind alates 1 alusest või Big Bagist. {vatNote} Alus {bagKg} kg kottidega ({bags}, {palletKg} kg) maksab {palletPrice}, Big Bag ({bigBagKg} kg) {bigBagPrice}.',
+    '8 mm pelletid maksavad {price} {perTon}. {vatNote} Alus {bagKg} kg kottidega ({bags}, {palletKg} kg) maksab {palletPrice}, Big Bag ({bigBagKg} kg) {bigBagPrice}.',
   'pellet8.faq.q3': 'Kuidas 8 mm pelletid kätte saab?',
   'pellet8.faq.a3':
     'Kauba saab ise peale võtta Loo laost ({street}), 3 minuti sõidu kaugusel Tallinna piirist ja Lasnamäelt, {hours}. Toome pelletid ka kohale Tallinnas, Harjumaal ja üle Eesti ning laadime maha.',
@@ -288,17 +288,15 @@ const et = {
 
   // --- Pricing -------------------------------------------------------------
   // Amounts live in src/config/pricing.ts, not here. The published price is the
-  // retail price from 1 pallet or Big Bag; from {min} tonnes (a full truck) the
-  // wholesale price is quoted on request (owner, 11.12.2026).
+  // retail price; from {min} tonnes (a full truck) the wholesale price is quoted
+  // on request (owner, 11.12.2026). "Retail price from 1 pallet" is not written
+  // next to prices any more (owner, 12.12.2026).
   'price.label': 'Hind',
   'price.perTon': 'tonni kohta',
   'price.vatIncluded': 'Sisaldab {vat}% käibemaksu',
   // Shown only in the export locales (NET_PRICE_LOCALES); required here by type.
   'price.netLabel': 'ilma käibemaksuta',
   'price.wholesaleNote': 'Hulgihind alates {min} tonnist: küsige pakkumist',
-  'price.retail.palletOrBigbag': 'Jaehind alates 1 alusest või Big Bagist',
-  'price.retail.bigbag': 'Jaehind alates 1 Big Bagist',
-  'price.retail.pallet': 'Jaehind alates 1 alusest',
 
   // --- Packaging -----------------------------------------------------------
   'packaging.eyebrow': 'Pakendid',
@@ -333,7 +331,7 @@ const et = {
   'compare.eyebrow': 'Võrdlus',
   'compare.title': 'Võrrelge nelja kütust',
   'compare.lead':
-    'Pelletid, ligniin ja turbabrikett ühes tabelis: hind, pakend, kütteväärtus ja sobiv seade. Hinnad on jaehinnad alates 1 alusest või Big Bagist.',
+    'Pelletid, ligniin ja turbabrikett ühes tabelis: hind, pakend, kütteväärtus ja sobiv seade.',
   'compare.col.fuel': 'Kütus',
   'compare.col.price': 'Hind (koos KM-iga {vat}%)',
   'compare.col.use': 'Millisele seadmele sobib',
@@ -374,7 +372,7 @@ const et = {
     'ENplus on Euroopa puidugraanulite kvaliteedisertifikaat ja A1 on selle kõrgeim kvaliteediklass. See tähendab ühtlast läbimõõtu, kõrget tihedust, madalat tuhasisaldust ja minimaalset peenosakeste sisaldust — pelletid põlevad puhtalt ning katel ja korsten püsivad puhtana.',
   'faq.q3': 'Mis on pelletite hind?',
   'faq.a3':
-    '6 mm ENplus A1 pelletid maksavad {price6} ja 8 mm pelletid {price8} {perTon}; see on jaehind alates 1 alusest või Big Bagist. {vatNote} Alates {min} tonnist (täisautokoorem) teeme eraldi hulgipakkumise. Täpse pakkumise saamiseks andke teada kogus, pakend ja tarneaadress.',
+    '6 mm ENplus A1 pelletid maksavad {price6} ja 8 mm pelletid {price8} {perTon}. {vatNote} Alates {min} tonnist (täisautokoorem) teeme eraldi hulgipakkumise. Täpse pakkumise saamiseks andke teada kogus, pakend ja tarneaadress.',
   'faq.q4': 'Kas osta 15 kg kotid või Big Bag?',
   'faq.a4':
     '15 kg kotid tarnitakse alustel: 65 kotti, kokku 975 kg alusel, termokile all ja ilmastikukindlalt. Neid on mugav käsitseda ja ladustada, mistõttu sobivad need ideaalselt eramajadele. 1000 kg Big Bag on tõstesangade ja põhjaluugiga suurkott ning parim valik suurema koguse soodsaks ladustamiseks.',
@@ -627,7 +625,7 @@ const et = {
     'Ligniini pelleteid tarnitakse 1000 kg suurkottides (Big Bag), millel on tõstesangad: neid liigutatakse tõstuki või teleskooplaaduriga. Alates 1 Big Bagist saab kauba ise peale võtta Loo laost Tallinna piiril või tellida kohale Tallinnas, Harjumaal ja üle Eesti. Täisautokoormad alates {min} tonnist saadame ka Baltikumi ja mujale Euroopasse.',
   'lignin.faq.q6': 'Kui palju ligniini pelletid maksavad?',
   'lignin.faq.a6':
-    'Ligniini pelletite jaehind on {price} {perTon}, alates 1 Big Bagist. {vatNote} Alates {min} tonnist (täisautokoorem) teeme hulgipakkumise. Täpse pakkumise saamiseks andke teada soovitud kogus ja tarneaadress.',
+    'Ligniini pelletid maksavad {price} {perTon}. {vatNote} Alates {min} tonnist (täisautokoorem) teeme hulgipakkumise. Täpse pakkumise saamiseks andke teada soovitud kogus ja tarneaadress.',
   'lignin.faq.q7': 'Kas tarnega on kaasas analüüsisertifikaat?',
   'lignin.faq.a7':
     'Jah. Tehnilises tabelis toodud väärtused on selle klassi tüüpilised näitajad; täpsed andmed kinnitatakse iga partii kohta kaasasolevas analüüsisertifikaadis.',
@@ -795,7 +793,7 @@ const et = {
     'Mõlemad sobivad käsitsi köetavatele ahjudele ja tahkekütusekateldele. Puitbrikett annab kilogrammi kohta veidi rohkem soojust ({woodCalorific}, turbabrikett {calorific}), põleb kuumema ja kiirema leegiga ning sellest jääb vähe tuhka. Turbabrikett hõõgub kauem ja ühtlasemalt, nii et see sobib eriti ööseks; tuhka jääb sellest märgatavalt rohkem. Paljud kombineerivad: puitbrikett kiireks soojenemiseks, turbabrikett pika ja ühtlase soojuse hoidmiseks.',
   'peat.faq.q5': 'Kui palju turbabrikett maksab?',
   'peat.faq.a5':
-    'Turbabrikett maksab {price} {perTon} (üks kaubaalus: {packaging}); see on jaehind alates 1 alusest. {vatNote} Alates {min} tonnist (täisautokoorem) teeme hulgipakkumise. Turbabrikett on laos, kauba saab ise peale võtta Loo laost või tellida kohale.',
+    'Turbabrikett maksab {price} {perTon} (üks kaubaalus: {packaging}). {vatNote} Alates {min} tonnist (täisautokoorem) teeme hulgipakkumise. Turbabrikett on laos, kauba saab ise peale võtta Loo laost või tellida kohale.',
   'peat.faq.q6': 'Kas turbabriketi tuhka võib aias kasutada?',
   'peat.faq.a6':
     'Jah, mõõdukalt. Tuhk on kaltsiumirikas ({calcium}) ja tugevalt aluseline (pH {ph}), nii et aias toimib see eelkõige lubjana; kaaliumi ja lämmastikku on selles vähe. Puistake jahtunud tuhka õhukese kihina happelisele mullale, kuid mitte happelist mulda armastavate taimede ega kartulite alla. Tuhka tekib rohkem kui puitbrikettidest, seega tuleb tuhasahtlit sagedamini tühjendada.',
@@ -925,7 +923,7 @@ const ru: Dictionary = {
   'specs.eyebrow': 'Товары',
   'specs.title': 'Цены и характеристики топлива',
   'specs.subtitle':
-    'Древесные пеллеты ENplus A1 диаметром 6 и 8 мм, лигниновые пеллеты 8 мм и торфяной брикет. Цены розничные, от 1 поддона или Big Bag; от {min} тонн считаем оптовую цену.',
+    'Древесные пеллеты ENplus A1 диаметром 6 и 8 мм, лигниновые пеллеты 8 мм и торфяной брикет. От {min} тонн считаем оптовую цену.',
   'specs.d6.title': 'Древесные пеллеты 6 мм',
   'specs.d6.desc': 'Для бытовых пеллетных котлов, пеллетных каминов и автоматических горелок.',
   'specs.d6.badge': 'Берут чаще всего',
@@ -1026,7 +1024,7 @@ const ru: Dictionary = {
     'Только диаметром. Обе гранулы класса ENplus® A1: теплотворность {calorific}, зольность {ash}, влажность {moisture}. 8 мм берут для мощных котлов и котельных, 6 мм — для бытовых котлов и пеллетных каминов.',
   'pellet8.faq.q2': 'Сколько стоят пеллеты 8 мм в Big Bag и в мешках по {bagKg} кг?',
   'pellet8.faq.a2':
-    'Цена одинаковая в обеих фасовках: {price} {perTon}. {vatNote} Big Bag {bigBagKg} кг стоит {bigBagPrice}, поддон с мешками по {bagKg} кг ({bags}, {palletKg} кг) — {palletPrice}. Цена розничная, от 1 поддона или Big Bag.',
+    'Цена одинаковая в обеих фасовках: {price} {perTon}. {vatNote} Big Bag {bigBagKg} кг стоит {bigBagPrice}, поддон с мешками по {bagKg} кг ({bags}, {palletKg} кг) — {palletPrice}.',
   'pellet8.faq.q3': 'Как получить пеллеты 8 мм: доставка или самовывоз?',
   'pellet8.faq.a3':
     'Возможны оба варианта. Забрать пеллеты можно со склада в Лоо ({street}), в 3 минутах от границы Таллинна и Ласнамяэ, {hours}. Доставляем по Таллинну, Харьюмаа и всей Эстонии, разгружаем гидробортом с рохлей или манипулятором.',
@@ -1076,9 +1074,6 @@ const ru: Dictionary = {
   'price.vatIncluded': 'Включая НСО {vat}%',
   'price.netLabel': 'без НСО',
   'price.wholesaleNote': 'Опт от {min} тонн: цена по запросу',
-  'price.retail.palletOrBigbag': 'Розничная цена от 1 поддона или Big Bag',
-  'price.retail.bigbag': 'Розничная цена от 1 Big Bag',
-  'price.retail.pallet': 'Розничная цена от 1 поддона',
 
   // --- Packaging -----------------------------------------------------------
   'packaging.eyebrow': 'Фасовка',
@@ -1113,7 +1108,7 @@ const ru: Dictionary = {
   'compare.eyebrow': 'Сравнение',
   'compare.title': 'Сравнение четырёх видов топлива',
   'compare.lead':
-    'Пеллеты, лигнин и торфяной брикет в одной таблице: цена, фасовка, теплотворность и подходящее оборудование. Цены розничные, от 1 поддона или Big Bag.',
+    'Пеллеты, лигнин и торфяной брикет в одной таблице: цена, фасовка, теплотворность и подходящее оборудование.',
   'compare.col.fuel': 'Вид топлива',
   'compare.col.price': 'Цена (с НСО {vat}%)',
   'compare.col.use': 'Для какого оборудования подходит',
@@ -1153,7 +1148,7 @@ const ru: Dictionary = {
     'ENplus — европейский сертификат качества древесных пеллет, A1 — его высший класс. Он означает ровный диаметр, высокую плотность, мало золы и мелкой фракции: пеллеты горят чисто, а котёл и дымоход дольше остаются чистыми.',
   'faq.q3': 'Сколько стоят пеллеты?',
   'faq.a3':
-    'Пеллеты ENplus A1 диаметром 6 мм стоят {price6}, 8 мм — {price8} {perTon}. Это розничная цена от 1 поддона или Big Bag. {vatNote} От {min} тонн (полная фура) считаем оптовую цену по запросу.',
+    'Пеллеты ENplus A1 диаметром 6 мм стоят {price6}, 8 мм — {price8} {perTon}. {vatNote} От {min} тонн (полная фура) считаем оптовую цену по запросу.',
   'faq.q4': 'Что взять: мешки по 15 кг или Big Bag?',
   'faq.a4':
     'Мешки по {bagKg} кг приходят на поддоне: {bags}, {palletKg} кг, под термоплёнкой. Их легко переносить и хранить, поэтому для частного дома они удобнее. Big Bag {bigBagKg} кг со стропами и нижним клапаном подходит, если есть чем его поднять и где хранить большой запас.',
@@ -1705,7 +1700,7 @@ const en: Dictionary = {
     'The 6 mm diameter is the universal choice for domestic boilers, pellet stoves and smaller systems. The right diameter is set by your appliance manufacturer, so check the manual for the pellet it recommends before you buy.',
   'pellet6.faq.q2': 'How much do 6 mm pellets cost?',
   'pellet6.faq.a2':
-    '6 mm ENplus A1 pellets cost {price} {perTon}, the retail price from 1 pallet or Big Bag. {vatNote} A pallet of {bagKg} kg bags ({palletKg} kg) costs {palletPrice}, a {bigBagKg} kg Big Bag {bigBagPrice}. From {min} tonnes (a full truck) we quote a wholesale price.',
+    '6 mm ENplus A1 pellets cost {price} {perTon}. {vatNote} A pallet of {bagKg} kg bags ({palletKg} kg) costs {palletPrice}, a {bigBagKg} kg Big Bag {bigBagPrice}. From {min} tonnes (a full truck) we quote a wholesale price.',
   'pellet6.faq.q3': 'What is the difference between 6 mm and 8 mm pellets?',
   'pellet6.faq.a3':
     'The quality is the same: ENplus A1, a calorific value of {calorific}, ash content of {ash} and moisture content of {moisture}. The difference is the diameter: 6 mm suits domestic boilers, pellet stoves and smaller systems; 8 mm suits larger boiler houses, industrial burners and high-volume consumption.',
@@ -1761,7 +1756,7 @@ const en: Dictionary = {
     'Only in diameter. Both are ENplus A1: calorific value {calorific}, ash content {ash}, moisture content {moisture}. The 8 mm size is for high-output boilers and boiler houses, the 6 mm size for home boilers and pellet stoves.',
   'pellet8.faq.q2': 'How much do 8 mm pellets cost and how are they packed?',
   'pellet8.faq.a2':
-    '8 mm pellets cost {price} {perTon}, the retail price from 1 pallet or Big Bag. {vatNote} A pallet of {bagKg} kg bags ({bags}, {palletKg} kg) costs {palletPrice}, a {bigBagKg} kg Big Bag {bigBagPrice}.',
+    '8 mm pellets cost {price} {perTon}. {vatNote} A pallet of {bagKg} kg bags ({bags}, {palletKg} kg) costs {palletPrice}, a {bigBagKg} kg Big Bag {bigBagPrice}.',
   'pellet8.faq.q3': 'How do I get 8 mm pellets: delivery or collection?',
   'pellet8.faq.a3':
     'Either way. Collect from our warehouse in Loo ({street}), a 3-minute drive from the Tallinn city limits and Lasnamäe, {hours}. We also deliver in Tallinn, Harju County and across Estonia and unload. To other countries we ship full trucks of {min} tonnes.',
@@ -1810,9 +1805,6 @@ const en: Dictionary = {
   'price.vatIncluded': 'Includes {vat}% Estonian VAT',
   'price.netLabel': 'excl. VAT',
   'price.wholesaleNote': 'Wholesale from {min} tonnes: price on request',
-  'price.retail.palletOrBigbag': 'Retail price from 1 pallet or Big Bag',
-  'price.retail.bigbag': 'Retail price from 1 Big Bag',
-  'price.retail.pallet': 'Retail price from 1 pallet',
 
   'packaging.eyebrow': 'Packaging',
   'packaging.title': 'Packaging and delivery',
@@ -1846,7 +1838,7 @@ const en: Dictionary = {
   'compare.eyebrow': 'Comparison',
   'compare.title': 'Compare the four fuels',
   'compare.lead':
-    'Pellets, lignin and peat briquettes in one table: price, packaging, heat and the right equipment. Prices are retail, from 1 pallet or Big Bag.',
+    'Pellets, lignin and peat briquettes in one table: price, packaging, heat and the right equipment.',
   'compare.col.fuel': 'Fuel',
   'compare.col.price': 'Price (incl. {vat}% VAT)',
   'compare.col.use': 'Suitable equipment',
@@ -1884,7 +1876,7 @@ const en: Dictionary = {
     'ENplus is the European quality certification for wood pellets, and A1 is its highest quality class. It means a consistent diameter, high density, low ash and minimal fines — pellets that burn cleanly and keep the boiler and chimney clean.',
   'faq.q3': 'How much do wood pellets cost?',
   'faq.a3':
-    'ENplus A1 wood pellets cost {price6} {perTon} in 6 mm and {price8} {perTon} in 8 mm, the retail price from 1 pallet or Big Bag. {vatNote} From {min} tonnes (a full truck) we quote a wholesale price. For an exact quote, tell us the quantity, the packaging and the delivery address.',
+    'ENplus A1 wood pellets cost {price6} {perTon} in 6 mm and {price8} {perTon} in 8 mm. {vatNote} From {min} tonnes (a full truck) we quote a wholesale price. For an exact quote, tell us the quantity, the packaging and the delivery address.',
   'faq.q4': 'Should I buy 15 kg bags or a Big Bag?',
   'faq.a4':
     '15 kg bags come on pallets: 65 bags, 975 kg per pallet, shrink-wrapped and weatherproof. They are easy to handle and store, which makes them ideal for private households. The 1000 kg Big Bag has lifting loops and a bottom discharge spout, and is the most economical way to store larger volumes.',
@@ -2129,7 +2121,7 @@ const en: Dictionary = {
     'Lignin pellets are supplied in 1000 kg big bags with lifting loops, which move by forklift or telehandler. From 1 Big Bag you can collect from our warehouse in Loo, at the Tallinn city limits, or order delivery in Tallinn, Harju County and across Estonia. Full trucks from {min} tonnes go to the Baltics and the rest of Europe.',
   'lignin.faq.q6': 'How much do lignin pellets cost?',
   'lignin.faq.a6':
-    'Lignin pellets cost {price} {perTon}, the retail price from 1 Big Bag. {vatNote} From {min} tonnes (a full truck) we quote a wholesale price. For an exact quote, tell us the quantity and the delivery address.',
+    'Lignin pellets cost {price} {perTon}. {vatNote} From {min} tonnes (a full truck) we quote a wholesale price. For an exact quote, tell us the quantity and the delivery address.',
   'lignin.faq.q7': 'Does each delivery come with a certificate of analysis?',
   'lignin.faq.a7':
     'Yes. The figures in the specification table are typical for this grade; the exact values for each batch are confirmed on the certificate of analysis that accompanies it.',
@@ -2278,7 +2270,7 @@ const en: Dictionary = {
     'Both suit manually loaded stoves and solid-fuel boilers. Wood briquettes give a little more heat per kilogram ({woodCalorific}, against {calorific} for peat), burn hotter and faster with a livelier flame, and leave little ash. Peat briquettes smoulder longer and more evenly, which makes them the better choice for the night, but they leave noticeably more ash. Many people combine the two: wood briquettes to heat up quickly, peat briquettes to hold the heat for hours.',
   'peat.faq.q5': 'How much do peat briquettes cost?',
   'peat.faq.a5':
-    'Peat briquettes cost {price} {perTon} (one pallet: {packaging}), the retail price from 1 pallet. {vatNote} From {min} tonnes (a full truck) we quote a wholesale price. The briquettes are in stock: collect in Loo or order delivery.',
+    'Peat briquettes cost {price} {perTon} (one pallet: {packaging}). {vatNote} From {min} tonnes (a full truck) we quote a wholesale price. The briquettes are in stock: collect in Loo or order delivery.',
   'peat.faq.q6': 'Can peat briquette ash be used in the garden?',
   'peat.faq.a6':
     'Yes, in moderation. The ash is rich in calcium ({calcium}) and strongly alkaline (pH {ph}), so in the garden it works mainly like lime; it holds little potassium or nitrogen. Spread cold ash thinly on acidic soil, but not under acid-loving plants or on potato beds. There is more of it than with wood briquettes, so the ash pan needs emptying more often.',
@@ -2435,7 +2427,7 @@ const pl: Dictionary = {
     'Średnica 6 mm to uniwersalny wybór do kotłów domowych, kominków na pellet i mniejszych instalacji. Odpowiednią średnicę określa producent urządzenia, dlatego przed zakupem sprawdź w instrukcji, jaki pellet zaleca.',
   'pellet6.faq.q2': 'Ile kosztuje pellet 6 mm?',
   'pellet6.faq.a2':
-    'Pellet 6 mm ENplus A1 kosztuje {price} {perTon}; to cena detaliczna od 1 palety lub big baga. {vatNote} Paleta worków po {bagKg} kg ({palletKg} kg) kosztuje {palletPrice}, big bag {bigBagKg} kg — {bigBagPrice}. Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową.',
+    'Pellet 6 mm ENplus A1 kosztuje {price} {perTon}. {vatNote} Paleta worków po {bagKg} kg ({palletKg} kg) kosztuje {palletPrice}, big bag {bigBagKg} kg — {bigBagPrice}. Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową.',
   'pellet6.faq.q3': 'Czym różni się pellet 6 mm od 8 mm?',
   'pellet6.faq.a3':
     'Jakość jest taka sama: ENplus A1, wartość opałowa {calorific}, zawartość popiołu {ash} i wilgotność {moisture}. Różni się średnica: 6 mm pasuje do kotłów domowych, kominków na pellet i mniejszych instalacji, a 8 mm do większych kotłowni, palników przemysłowych i dużego zużycia.',
@@ -2491,7 +2483,7 @@ const pl: Dictionary = {
     'Tylko średnicą. Oba mają klasę ENplus A1: wartość opałowa {calorific}, zawartość popiołu {ash}, wilgotność {moisture}. Pellet 8 mm jest do mocnych kotłów i kotłowni, 6 mm do kotłów domowych i kominków na pellet.',
   'pellet8.faq.q2': 'Ile kosztuje pellet 8 mm i w jakich opakowaniach go kupię?',
   'pellet8.faq.a2':
-    'Pellet 8 mm kosztuje {price} {perTon}; to cena detaliczna od 1 palety lub big baga. {vatNote} Paleta worków po {bagKg} kg ({bags}, {palletKg} kg) kosztuje {palletPrice}, big bag {bigBagKg} kg — {bigBagPrice}.',
+    'Pellet 8 mm kosztuje {price} {perTon}. {vatNote} Paleta worków po {bagKg} kg ({bags}, {palletKg} kg) kosztuje {palletPrice}, big bag {bigBagKg} kg — {bigBagPrice}.',
   'pellet8.faq.q3': 'Jak odebrać pellet 8 mm: dostawa czy odbiór własny?',
   'pellet8.faq.a3':
     'Do Polski dostarczamy pełne ciężarówki po {min} ton pod wskazany adres. Mniejsze ilości można odebrać w magazynie w Loo ({street}, przy granicy Tallinna), {hours}, albo zamówić z dostawą na terenie Estonii.',
@@ -2541,9 +2533,6 @@ const pl: Dictionary = {
   'price.vatIncluded': 'Zawiera {vat}% estońskiego VAT',
   'price.netLabel': 'netto (bez VAT)',
   'price.wholesaleNote': 'Hurt od {min} ton: cena na zapytanie',
-  'price.retail.palletOrBigbag': 'Cena detaliczna od 1 palety lub big baga',
-  'price.retail.bigbag': 'Cena detaliczna od 1 big baga',
-  'price.retail.pallet': 'Cena detaliczna od 1 palety',
 
   'packaging.eyebrow': 'Opakowania',
   'packaging.title': 'Opakowania i dostawa',
@@ -2577,7 +2566,7 @@ const pl: Dictionary = {
   'compare.eyebrow': 'Porównanie',
   'compare.title': 'Porównaj cztery paliwa',
   'compare.lead':
-    'Pellet, lignina i brykiet torfowy w jednej tabeli: cena, opakowanie, wartość opałowa i odpowiednie urządzenie. Ceny detaliczne, od 1 palety lub big baga.',
+    'Pellet, lignina i brykiet torfowy w jednej tabeli: cena, opakowanie, wartość opałowa i odpowiednie urządzenie.',
   'compare.col.fuel': 'Paliwo',
   'compare.col.price': 'Cena (z VAT {vat}%)',
   'compare.col.use': 'Do jakich urządzeń',
@@ -2616,7 +2605,7 @@ const pl: Dictionary = {
     'ENplus to europejski certyfikat jakości pelletu drzewnego, a A1 to jego najwyższa klasa jakości. Oznacza stałą średnicę, wysoką gęstość, niską zawartość popiołu i minimalną ilość frakcji drobnych — pellet spala się czysto, a kocioł i komin pozostają czyste.',
   'faq.q3': 'Ile kosztuje pellet drzewny?',
   'faq.a3':
-    'Pellet drzewny ENplus A1 kosztuje {price6} {perTon} w średnicy 6 mm i {price8} {perTon} w średnicy 8 mm; to cena detaliczna od 1 palety lub big baga. {vatNote} Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową. Aby otrzymać dokładną wycenę, podaj ilość, opakowanie i adres dostawy.',
+    'Pellet drzewny ENplus A1 kosztuje {price6} {perTon} w średnicy 6 mm i {price8} {perTon} w średnicy 8 mm. {vatNote} Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową. Aby otrzymać dokładną wycenę, podaj ilość, opakowanie i adres dostawy.',
   'faq.q4': 'Worki 15 kg czy big bag?',
   'faq.a4':
     'Worki 15 kg dostarczamy na paletach: 65 worków, 975 kg na palecie, zabezpieczonych folią termokurczliwą i odpornych na warunki atmosferyczne. Są łatwe w transporcie i przechowywaniu, dlatego idealnie sprawdzają się w gospodarstwach domowych. Big bag 1000 kg ma uchwyty do podnoszenia i wysyp dolny — to najbardziej ekonomiczny sposób magazynowania większych ilości.',
@@ -2861,7 +2850,7 @@ const pl: Dictionary = {
     'Pellet ligninowy dostarczamy w big bagach 1000 kg z uchwytami do podnoszenia, które przenosi się wózkiem widłowym lub ładowarką teleskopową. Do Polski jadą pełne tiry po {min} t, z dostawą pod wskazany adres w dowolnym regionie kraju. Pojedyncze big bagi można odebrać w magazynie w Loo pod Tallinnem.',
   'lignin.faq.q6': 'Ile kosztuje pellet ligninowy?',
   'lignin.faq.a6':
-    'Pellet ligninowy kosztuje {price} {perTon}; to cena detaliczna od 1 big baga. {vatNote} Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową. Aby otrzymać dokładną wycenę, podaj potrzebną ilość i adres dostawy.',
+    'Pellet ligninowy kosztuje {price} {perTon}. {vatNote} Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową. Aby otrzymać dokładną wycenę, podaj potrzebną ilość i adres dostawy.',
   'lignin.faq.q7': 'Czy do dostawy dołączany jest certyfikat analizy?',
   'lignin.faq.a7':
     'Tak. Wartości w tabeli danych technicznych są typowe dla tej klasy; dokładne dane dla każdej partii potwierdza dołączony do niej certyfikat analizy.',
@@ -3012,7 +3001,7 @@ const pl: Dictionary = {
     'Oba nadają się do ręcznie ładowanych pieców i kotłów na paliwo stałe. Brykiet drzewny daje nieco więcej ciepła z kilograma ({woodCalorific} wobec {calorific} dla torfowego), pali się goręcej i szybciej, żywszym płomieniem, i zostawia mało popiołu. Brykiet torfowy tli się dłużej i równiej, dlatego lepiej sprawdza się na noc, ale popiołu zostaje z niego wyraźnie więcej. Wiele osób łączy oba: drzewny, by szybko nagrzać dom, torfowy, by utrzymać ciepło przez wiele godzin.',
   'peat.faq.q5': 'Ile kosztuje brykiet torfowy?',
   'peat.faq.a5':
-    'Brykiet torfowy kosztuje {price} {perTon} (jedna paleta: {packaging}); to cena detaliczna od 1 palety. {vatNote} Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową. Brykiet jest dostępny od ręki: można go odebrać w Loo lub zamówić z dostawą.',
+    'Brykiet torfowy kosztuje {price} {perTon} (jedna paleta: {packaging}). {vatNote} Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową. Brykiet jest dostępny od ręki: można go odebrać w Loo lub zamówić z dostawą.',
   'peat.faq.q6': 'Czy popiół z brykietu torfowego można stosować w ogrodzie?',
   'peat.faq.a6':
     'Tak, z umiarem. Popiół jest bogaty w wapń ({calcium}) i silnie zasadowy (pH {ph}), więc w ogrodzie działa przede wszystkim jak wapno; potasu i azotu zawiera niewiele. Rozsypuj zimny popiół cienką warstwą na kwaśnej glebie, ale nie pod rośliny lubiące kwaśne podłoże i nie na grządki ziemniaków. Popiołu jest więcej niż z brykietu drzewnego, więc popielnik trzeba częściej opróżniać.',
@@ -3171,7 +3160,7 @@ const it: Dictionary = {
     'Il diametro da 6 mm è la scelta universale per caldaie domestiche, stufe a pellet e piccoli impianti. Il diametro giusto lo stabilisce il produttore dell’apparecchio: prima dell’acquisto controlla nel manuale quale pellet consiglia.',
   'pellet6.faq.q2': 'Quanto costa il pellet da 6 mm?',
   'pellet6.faq.a2':
-    'Il pellet ENplus A1 da 6 mm costa {price} {perTon}: è il prezzo al dettaglio da 1 bancale o big bag. {vatNote} Un bancale di sacchi da {bagKg} kg ({palletKg} kg) costa {palletPrice}, un big bag da {bigBagKg} kg {bigBagPrice}. Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso.',
+    'Il pellet ENplus A1 da 6 mm costa {price} {perTon}. {vatNote} Un bancale di sacchi da {bagKg} kg ({palletKg} kg) costa {palletPrice}, un big bag da {bigBagKg} kg {bigBagPrice}. Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso.',
   'pellet6.faq.q3': 'Che differenza c’è tra pellet da 6 mm e da 8 mm?',
   'pellet6.faq.a3':
     'La qualità è la stessa: ENplus A1, potere calorifico {calorific}, ceneri {ash} e umidità {moisture}. Cambia il diametro: il 6 mm è adatto a caldaie domestiche, stufe a pellet e piccoli impianti, l’8 mm a grandi centrali termiche, bruciatori industriali e consumi elevati.',
@@ -3227,7 +3216,7 @@ const it: Dictionary = {
     'Solo nel diametro. Entrambi sono di classe ENplus A1: potere calorifico {calorific}, ceneri {ash}, umidità {moisture}. L’8 mm è per caldaie potenti e centrali termiche, il 6 mm per caldaie domestiche e stufe a pellet.',
   'pellet8.faq.q2': 'Quanto costa il pellet da 8 mm e in quali confezioni si trova?',
   'pellet8.faq.a2':
-    'Il pellet da 8 mm costa {price} {perTon}: è il prezzo al dettaglio da 1 bancale o big bag. {vatNote} Un bancale di sacchi da {bagKg} kg ({bags}, {palletKg} kg) costa {palletPrice}, un big bag da {bigBagKg} kg {bigBagPrice}.',
+    'Il pellet da 8 mm costa {price} {perTon}. {vatNote} Un bancale di sacchi da {bagKg} kg ({bags}, {palletKg} kg) costa {palletPrice}, un big bag da {bigBagKg} kg {bigBagPrice}.',
   'pellet8.faq.q3': 'Come si riceve il pellet da 8 mm: consegna o ritiro?',
   'pellet8.faq.a3':
     'In Italia consegniamo a carico completo da {min} tonnellate all’indirizzo indicato. Quantità minori si ritirano nel magazzino di Loo ({street}, al confine di Tallinn), {hours}, oppure si ricevono in Estonia.',
@@ -3278,9 +3267,6 @@ const it: Dictionary = {
   'price.vatIncluded': 'IVA estone al {vat}% inclusa',
   'price.netLabel': 'IVA esclusa',
   'price.wholesaleNote': 'Ingrosso da {min} tonnellate: prezzo su richiesta',
-  'price.retail.palletOrBigbag': 'Prezzo al dettaglio da 1 bancale o big bag',
-  'price.retail.bigbag': 'Prezzo al dettaglio da 1 big bag',
-  'price.retail.pallet': 'Prezzo al dettaglio da 1 bancale',
 
   'packaging.eyebrow': 'Confezioni',
   'packaging.title': 'Confezioni e consegna',
@@ -3314,7 +3300,7 @@ const it: Dictionary = {
   'compare.eyebrow': 'Confronto',
   'compare.title': 'Confronta i quattro combustibili',
   'compare.lead':
-    'Pellet, lignina e bricchetti di torba in un’unica tabella: prezzo, confezione, potere calorifico e apparecchio adatto. Prezzi al dettaglio, da 1 bancale o big bag.',
+    'Pellet, lignina e bricchetti di torba in un’unica tabella: prezzo, confezione, potere calorifico e apparecchio adatto.',
   'compare.col.fuel': 'Combustibile',
   'compare.col.price': 'Prezzo (IVA {vat}% inclusa)',
   'compare.col.use': 'Per quali apparecchi',
@@ -3354,7 +3340,7 @@ const it: Dictionary = {
     'ENplus è la certificazione europea di qualità del pellet di legno e A1 è la sua classe più alta. Significa diametro uniforme, alta densità, basso contenuto di ceneri e minimo contenuto di fini: un pellet che brucia in modo pulito e mantiene puliti stufa, caldaia e canna fumaria.',
   'faq.q3': 'Quanto costa il pellet di legno?',
   'faq.a3':
-    'Il pellet di legno ENplus A1 costa {price6} {perTon} da 6 mm e {price8} {perTon} da 8 mm: è il prezzo al dettaglio da 1 bancale o big bag. {vatNote} Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso. Per un preventivo preciso, indicaci quantità, confezione e indirizzo di consegna.',
+    'Il pellet di legno ENplus A1 costa {price6} {perTon} da 6 mm e {price8} {perTon} da 8 mm. {vatNote} Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso. Per un preventivo preciso, indicaci quantità, confezione e indirizzo di consegna.',
   'faq.q4': 'Meglio i sacchi da 15 kg o il big bag?',
   'faq.a4':
     'I sacchi da 15 kg sono forniti su bancale: 65 sacchi, 975 kg per bancale, cellofanati e protetti dalle intemperie. Facili da movimentare e da stoccare, sono ideali per l’uso domestico. Il big bag da 1000 kg ha maniglie di sollevamento e scarico dal fondo: è la soluzione più conveniente per stoccare grandi quantità.',
@@ -3602,7 +3588,7 @@ const it: Dictionary = {
     'Il pellet di lignina è fornito in big bag da 1000 kg, che grazie alle maniglie di sollevamento si movimentano con carrello elevatore o sollevatore telescopico. In Italia e nel resto d’Europa consegniamo a carico completo da {min} tonnellate; singoli big bag si ritirano nel magazzino di Loo, alle porte di Tallinn, o si ricevono in Estonia.',
   'lignin.faq.q6': 'Quanto costa il pellet di lignina?',
   'lignin.faq.a6':
-    'Il pellet di lignina costa {price} {perTon}: è il prezzo al dettaglio da 1 big bag. {vatNote} Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso. Per un preventivo preciso, indicaci quantità e indirizzo di consegna.',
+    'Il pellet di lignina costa {price} {perTon}. {vatNote} Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso. Per un preventivo preciso, indicaci quantità e indirizzo di consegna.',
   'lignin.faq.q7': 'Ogni consegna è accompagnata da un certificato di analisi?',
   'lignin.faq.a7':
     'Sì. I valori riportati nella tabella dei dati tecnici sono quelli tipici di questa classe; i dati esatti di ogni lotto sono confermati nel certificato di analisi che lo accompagna.',
@@ -3752,7 +3738,7 @@ const it: Dictionary = {
     'Entrambi sono adatti a stufe e caldaie a combustibile solido caricate a mano. I bricchetti di legno danno un po’ più di calore per chilogrammo ({woodCalorific}, contro {calorific} della torba), bruciano più caldi e più in fretta, con una fiamma più viva, e lasciano poca cenere. I bricchetti di torba ardono più a lungo e in modo più uniforme, quindi sono la scelta migliore per la notte, ma lasciano sensibilmente più cenere. Molti li combinano: legno per scaldare in fretta, torba per mantenere il calore per ore.',
   'peat.faq.q5': 'Quanto costano i bricchetti di torba?',
   'peat.faq.a5':
-    'I bricchetti di torba costano {price} {perTon} (un bancale: {packaging}): è il prezzo al dettaglio da 1 bancale. {vatNote} Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso. Sono disponibili a magazzino: si ritirano a Loo o si ricevono con consegna.',
+    'I bricchetti di torba costano {price} {perTon} (un bancale: {packaging}). {vatNote} Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso. Sono disponibili a magazzino: si ritirano a Loo o si ricevono con consegna.',
   'peat.faq.q6': 'La cenere dei bricchetti di torba si può usare in giardino?',
   'peat.faq.a6':
     'Sì, con moderazione. La cenere è ricca di calcio ({calcium}) e fortemente alcalina (pH {ph}), quindi in giardino agisce soprattutto come la calce; contiene poco potassio e poco azoto. Spargi la cenere fredda in uno strato sottile sui terreni acidi, ma non sotto le piante acidofile né sulle aiuole di patate. È più abbondante di quella dei bricchetti di legno, quindi il cassetto della cenere va svuotato più spesso.',

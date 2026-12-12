@@ -9,8 +9,8 @@
  *      And each page marks up exactly the products it shows — see
  *      `expectedProducts()` below.
  *   2. Every product page in every locale renders a visible price, with the
- *      unit, the VAT note, the retail note (from 1 pallet / Big Bag) and the
- *      wholesale threshold (24 t).
+ *      unit, the VAT note and the wholesale threshold (24 t). The retail note
+ *      ("from 1 pallet") between them was removed on 12.12.2026, owner's call.
  *
  * Run after a build:
  *   npm run build && npm run check:pricing
@@ -108,9 +108,6 @@ const VAT_RATE = 24;
 
 /** "24%" in any locale's phrasing, without pinning the wording. */
 const VAT_PATTERN = /\b24\s*%/;
-
-/** The retail note: the price applies from one pallet or Big Bag. */
-const RETAIL_PATTERN = /\b1\b/;
 
 /** The 24-tonne wholesale threshold, as distinct from the 24% VAT rate. */
 const MIN_ORDER_PATTERN = /\b24\b(?!\s*%)/;
@@ -244,15 +241,14 @@ for (const [page, expected] of Object.entries(PRICED_PAGES)) {
     if (!PRICE_LABELS.includes(run)) return;
 
     // PriceTag renders: label, amount, unit, the net price on export pages,
-    // the VAT note, the retail note, then the wholesale note.
+    // the VAT note, then the wholesale note.
     const amount = runs[i + 1] ?? '';
     const unit = runs[i + 2] ?? '';
     const isExport = NET_PRICE_PREFIXES.some((prefix) => page.startsWith(prefix));
     const net = isExport ? (runs[i + 3] ?? '') : null;
     const offset = isExport ? 1 : 0;
     const vat = runs[i + 3 + offset] ?? '';
-    const retail = runs[i + 4 + offset] ?? '';
-    const wholesale = runs[i + 5 + offset] ?? '';
+    const wholesale = runs[i + 4 + offset] ?? '';
 
     // The net price must be exactly gross / (1 + VAT), to the cent.
     if (net !== null) {
@@ -276,9 +272,6 @@ for (const [page, expected] of Object.entries(PRICED_PAGES)) {
       fail(page, `price not followed by a VAT statement: ${JSON.stringify(vat)}`);
     }
 
-    if (!RETAIL_PATTERN.test(retail)) {
-      fail(page, `price not followed by the retail note: ${JSON.stringify(retail)}`);
-    }
     if (!MIN_ORDER_PATTERN.test(wholesale)) {
       fail(page, `price not followed by the wholesale threshold: ${JSON.stringify(wholesale)}`);
     }
@@ -288,7 +281,7 @@ for (const [page, expected] of Object.entries(PRICED_PAGES)) {
       unit,
       net,
       vat,
-      note: `${retail} · ${wholesale}`,
+      note: wholesale,
     });
   });
 
