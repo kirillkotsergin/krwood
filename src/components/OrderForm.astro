@@ -1,0 +1,453 @@
+---
+/**
+ * Order form with a cost estimate (owner's brief, 11.12.2026, block 3,
+ * item 9): product, pack, quantity, pickup in Loo or delivery to an address,
+ * name, and a phone number or an email — one of the two is enough. At the
+ * bottom of every product page, `#order`; the "Order" buttons in the hero's
+ * order card choose the product here before scrolling down.
+ *
+ * The estimate is the goods only, at the published retail price with VAT —
+ * the same amounts as the order card, from `orderFormats`. From the wholesale
+ * threshold (24 t) it says "wholesale price on request" instead, as the copy
+ * everywhere else does. Delivery is priced in the reply.
+ *
+ * Posts to /contact.php (form=order), which composes the email from the
+ * fields. Option values are the localised labels, so the email reads the
+ * same with or without JavaScript.
+ */
+import { getLangFromUrl, useTranslations, routePath } from '../i18n/utils';
+import { pricing, WHOLESALE_MIN_TONS, PRODUCT_KEYS, type ProductKey } from '../config/pricing';
+import { orderFormats } from '../config/copy';
+import { PRODUCT_NAME } from '../config/products';
+import { siteConfig } from '../config/site';
+
+interface Props {
+  /** Chosen when the page loads: the page's own product. */
+  product?: ProductKey;
+  class?: string;
+}
+
+const { product = 'pellet6mm', class: sectionClass = 'bg-forest-950' } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const products = PRODUCT_KEYS.map((key) => ({
+  key,
+  name: t(PRODUCT_NAME[key]),
+  amount: pricing[key].amount,
+  formats: orderFormats(lang, key, true).map(({ id, label, kg }) => ({ id, label, kg })),
+}));
+const chosen = products.find((entry) => entry.key === product) ?? products[0];
+
+const privacyHref = routePath('privacy', lang);
+
+const input =
+  'w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-500 transition-all duration-200 focus:border-wood-500 focus:outline-none focus:ring-4 focus:ring-wood-500/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15';
+const label = 'text-sm font-bold text-stone-800';
+const radioCard =
+  'flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm font-bold text-stone-800 transition-colors hover:border-forest-700 has-[:checked]:border-forest-700 has-[:checked]:bg-forest-50 has-[:checked]:text-forest-900 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wood-600';
+---
+
+<section id="order" class={`scroll-mt-20 py-20 lg:py-28 ${sectionClass}`}>
+  <div class="mx-auto max-w-3xl px-5 sm:px-8">
+    <div class="text-center">
+      <p
+        data-animate
+        class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-wood-100 ring-1 ring-inset ring-white/20"
+      >
+        {t('order.eyebrow')}
+      </p>
+      <h2 data-animate style="--animate-delay:60ms" class="mt-5 text-3xl text-white sm:text-4xl lg:text-5xl">
+        {t('order.title')}
+      </h2>
+      <p data-animate style="--animate-delay:120ms" class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-stone-300">
+        {t('order.subtitle')}
+      </p>
+    </div>
+
+    <form
+      id="order-form"
+      action="/contact.php"
+      method="post"
+      novalidate
+      data-animate
+      style="--animate-delay:160ms"
+      data-lang={lang}
+      data-products={JSON.stringify(products)}
+      data-wholesale-tons={String(WHOLESALE_MIN_TONS)}
+      data-msg-required={t('contact.form.errorRequired')}
+      data-msg-email={t('contact.form.errorEmail')}
+      data-msg-contact={t('order.contactHint')}
+      data-label-total={t('order.total')}
+      data-label-wholesale={t('order.wholesaleTotal')}
+      class="group/order mt-10 flex flex-col gap-6 rounded-3xl bg-white p-6 shadow-2xl shadow-black/30 sm:p-10"
+    >
+      <!-- Honeypot: hidden from humans, tempting to bots -->
+      <div class="absolute -left-[9999px] top-auto size-px overflow-hidden" aria-hidden="true">
+        <label for="order-website">Website</label>
+        <input type="text" id="order-website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="form" value="order" />
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="estimate" value="" />
+
+      <!-- The packaging labels are long ("Pallet 975 kg (65 bags × 15 kg)"), the quantity is four digits at most. -->
+      <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_9rem]">
+        <div class="flex flex-col gap-2 sm:col-span-2">
+          <label for="order-product" class={label}>{t('order.product')}</label>
+          <select id="order-product" name="product" class={input}>
+            {
+              products.map((entry) => (
+                <option value={entry.name} data-key={entry.key} selected={entry.key === chosen.key}>
+                  {entry.name}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="order-format" class={label}>{t('lignin.row.packaging')}</label>
+          <select id="order-format" name="format" class={input}>
+            {chosen.formats.map((format) => <option value={format.label} data-kg={String(format.kg)}>{format.label}</option>)}
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="order-quantity" class={label}>{t('order.quantity')}</label>
+          <input
+            type="number"
+            id="order-quantity"
+            name="quantity"
+            value="1"
+            min="1"
+            max="9999"
+            step="1"
+            inputmode="numeric"
+            required
+            aria-describedby="order-quantity-error"
+            class={input}
+          />
+          <p id="order-quantity-error" data-error-for="quantity" class="hidden text-sm font-medium text-red-600"></p>
+        </div>
+      </div>
+
+      <!-- Pickup or delivery -->
+      <fieldset class="flex flex-col gap-2">
+        <legend class={`${label} mb-2`}>{t('order.method')}</legend>
+        <div class="grid gap-2.5 sm:grid-cols-2">
+          <label class={radioCard}>
+            <input type="radio" name="method" value="pickup" checked class="size-4 shrink-0 accent-forest-700" />
+            {t('order.pickup').replace('{street}', siteConfig.address.street)}
+          </label>
+          <label class={radioCard}>
+            <input type="radio" id="order-method-delivery" name="method" value="delivery" class="size-4 shrink-0 accent-forest-700" />
+            {t('order.delivery')}
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Shown only for delivery (CSS, so it works without JavaScript too) -->
+      <div class="hidden flex-col gap-2 group-has-[#order-method-delivery:checked]/order:flex">
+        <label for="order-address" class={label}>{t('order.address')}</label>
+        <input
+          type="text"
+          id="order-address"
+          name="address"
+          autocomplete="street-address"
+          maxlength="300"
+          placeholder={t('order.addressPlaceholder')}
+          aria-describedby="order-address-error"
+          class={input}
+        />
+        <p id="order-address-error" data-error-for="address" class="hidden text-sm font-medium text-red-600"></p>
+      </div>
+
+      <!-- Estimate -->
+      <div class="rounded-2xl bg-wood-50 p-5 ring-1 ring-inset ring-wood-200">
+        <output id="order-estimate" for="order-product order-format order-quantity" aria-live="polite" class="block text-xl font-extrabold text-stone-900">
+          {t('order.total')}
+        </output>
+        <p class="mt-1 text-sm text-stone-600">{t('order.deliveryNote')}</p>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="flex flex-col gap-2 sm:col-span-2">
+          <label for="order-name" class={label}>
+            {t('contact.form.name')} <span class="text-wood-600" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="order-name"
+            name="name"
+            required
+            autocomplete="name"
+            maxlength="120"
+            placeholder={t('contact.form.namePlaceholder')}
+            aria-describedby="order-name-error"
+            class={input}
+          />
+          <p id="order-name-error" data-error-for="name" class="hidden text-sm font-medium text-red-600"></p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="order-phone" class={label}>{t('contact.form.phone')}</label>
+          <input
+            type="tel"
+            id="order-phone"
+            name="phone"
+            autocomplete="tel"
+            maxlength="40"
+            placeholder={t('contact.form.phonePlaceholder')}
+            aria-describedby="order-contact-hint order-phone-error"
+            class={input}
+          />
+          <p id="order-phone-error" data-error-for="phone" class="hidden text-sm font-medium text-red-600"></p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="order-email" class={label}>{t('contact.form.email')}</label>
+          <input
+            type="email"
+            id="order-email"
+            name="email"
+            autocomplete="email"
+            maxlength="180"
+            placeholder={t('contact.form.emailPlaceholder')}
+            aria-describedby="order-contact-hint order-email-error"
+            class={input}
+          />
+          <p id="order-email-error" data-error-for="email" class="hidden text-sm font-medium text-red-600"></p>
+        </div>
+
+        <p id="order-contact-hint" class="-mt-3 text-sm text-stone-600 sm:col-span-2">{t('order.contactHint')}</p>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="order-consent" class="flex cursor-pointer items-start gap-3 text-sm text-stone-600">
+          <input
+            type="checkbox"
+            id="order-consent"
+            name="consent"
+            required
+            value="1"
+            aria-describedby="order-consent-error"
+            class="mt-0.5 size-5 shrink-0 cursor-pointer rounded border-stone-300 text-wood-600 transition focus:ring-4 focus:ring-wood-500/20"
+          />
+          <span>
+            {t('contact.form.consent')}
+            <a href={privacyHref} class="ml-1 font-semibold text-forest-700 underline underline-offset-2 hover:text-wood-600">
+              {t('contact.form.privacyLink')}
+            </a>
+          </span>
+        </label>
+        <p id="order-consent-error" data-error-for="consent" class="hidden text-sm font-medium text-red-600"></p>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <button
+          type="submit"
+          data-label-idle={t('order.submit')}
+          data-label-sending={t('contact.form.sending')}
+          class="group inline-flex items-center justify-center gap-2 rounded-full bg-wood-600 px-8 py-4 text-base font-bold text-white shadow-lg shadow-wood-900/25 transition-all duration-300 hover:-translate-y-1 hover:bg-wood-700 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+        >
+          <span data-submit-label>{t('order.submit')}</span>
+          <svg
+            data-spinner
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            class="hidden size-5 animate-spin group-disabled:block"
+            aria-hidden="true"
+          >
+            <path d="M21 12a9 9 0 1 1-6.2-8.6"></path>
+          </svg>
+        </button>
+
+        <p
+          role="status"
+          aria-live="polite"
+          data-status
+          data-success={t('contact.form.success')}
+          data-error={t('contact.form.error')}
+          class="hidden rounded-xl px-4 py-3 text-sm font-semibold data-[state=ok]:block data-[state=ok]:bg-forest-50 data-[state=ok]:text-forest-800 data-[state=ok]:ring-1 data-[state=ok]:ring-forest-200 data-[state=fail]:block data-[state=fail]:bg-red-50 data-[state=fail]:text-red-700 data-[state=fail]:ring-1 data-[state=fail]:ring-red-200"
+        >
+        </p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  interface Format {
+    id: string;
+    label: string;
+    kg: number;
+  }
+  interface Product {
+    key: string;
+    name: string;
+    amount: number;
+    formats: Format[];
+  }
+
+  const form = document.getElementById('order-form') as HTMLFormElement | null;
+
+  if (form) {
+    const products = JSON.parse(form.dataset.products ?? '[]') as Product[];
+    const lang = form.dataset.lang ?? 'et';
+    const wholesaleTons = Number(form.dataset.wholesaleTons ?? '24');
+    const productSelect = form.querySelector<HTMLSelectElement>('#order-product')!;
+    const formatSelect = form.querySelector<HTMLSelectElement>('#order-format')!;
+    const quantity = form.querySelector<HTMLInputElement>('#order-quantity')!;
+    const output = form.querySelector<HTMLOutputElement>('#order-estimate')!;
+    const estimate = form.querySelector<HTMLInputElement>('input[name="estimate"]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const submitLabel = submit.querySelector<HTMLElement>('[data-submit-label]');
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+
+    const current = (): Product =>
+      products.find((p) => p.key === productSelect.selectedOptions[0]?.dataset.key) ?? products[0];
+
+    // The same format as formatPrice / formatPriceWithCents in src/config/pricing.ts.
+    const money = (amount: number): string => {
+      const text = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
+      return lang === 'en' ? `€${text}` : `${text.replace('.', ',')} €`;
+    };
+
+    const fillFormats = () => {
+      const product = current();
+      const previous = formatSelect.selectedOptions[0]?.dataset.id;
+      formatSelect.replaceChildren(
+        ...product.formats.map((format) => {
+          const option = new Option(format.label, format.label, false, format.id === previous);
+          option.dataset.kg = String(format.kg);
+          option.dataset.id = format.id;
+          return option;
+        }),
+      );
+    };
+
+    const update = () => {
+      const product = current();
+      const kg = Number(formatSelect.selectedOptions[0]?.dataset.kg ?? '0');
+      const count = Math.max(0, Math.floor(Number(quantity.value) || 0));
+      const tons = (kg * count) / 1000;
+      let text: string;
+      if (count < 1) {
+        text = form.dataset.labelTotal ?? '';
+        estimate.value = '';
+      } else if (tons >= wholesaleTons) {
+        text = form.dataset.labelWholesale ?? '';
+        estimate.value = `${tons} t — wholesale, on request`;
+      } else {
+        const amount = Math.round(product.amount * kg * count / 10) / 100;
+        text = `${form.dataset.labelTotal ?? ''}: ${money(amount)}`;
+        estimate.value = `${money(amount)} (${tons} t)`;
+      }
+      output.textContent = text;
+    };
+
+    // Give the server-rendered format options their ids, then compute once.
+    const initial = current();
+    Array.from(formatSelect.options).forEach((option, index) => {
+      option.dataset.id = initial.formats[index]?.id ?? '';
+    });
+    update();
+
+    productSelect.addEventListener('change', () => {
+      fillFormats();
+      update();
+    });
+    formatSelect.addEventListener('change', update);
+    quantity.addEventListener('input', update);
+
+    // "Order" buttons in the order card choose their product here.
+    document.querySelectorAll<HTMLElement>('[data-order-product]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const option = Array.from(productSelect.options).find((o) => o.dataset.key === button.dataset.orderProduct);
+        if (option && !option.selected) {
+          option.selected = true;
+          fillFormats();
+          update();
+        }
+      });
+    });
+
+    // ---- Validation and sending -------------------------------------------
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | null;
+
+    const showError = (name: string, message: string) => {
+      const target = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      field(name)?.setAttribute('aria-invalid', message === '' ? 'false' : 'true');
+      if (target) {
+        target.textContent = message;
+        target.classList.toggle('hidden', message === '');
+      }
+    };
+
+    const validate = (): boolean => {
+      const required = form.dataset.msgRequired ?? '';
+      const errors: Record<string, string> = { name: '', quantity: '', address: '', phone: '', email: '', consent: '' };
+      const delivery = (form.querySelector<HTMLInputElement>('input[name="method"]:checked')?.value ?? '') === 'delivery';
+
+      if (field('name')!.value.trim() === '') errors.name = required;
+      if (!(Number(quantity.value) >= 1)) errors.quantity = required;
+      if (delivery && field('address')!.value.trim() === '') errors.address = required;
+
+      const phone = field('phone')!.value.trim();
+      const email = field('email')!.value.trim();
+      if (phone === '' && email === '') errors.phone = form.dataset.msgContact ?? required;
+      if (email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = form.dataset.msgEmail ?? required;
+      if (!field('consent')!.checked) errors.consent = required;
+
+      Object.entries(errors).forEach(([name, message]) => showError(name, message));
+      const first = Object.keys(errors).find((name) => errors[name] !== '');
+      if (first) field(first)?.focus();
+      return first === undefined;
+    };
+
+    const setStatus = (state: 'ok' | 'fail' | null) => {
+      if (state === null) {
+        status.removeAttribute('data-state');
+        status.textContent = '';
+        return;
+      }
+      status.setAttribute('data-state', state);
+      status.textContent = (state === 'ok' ? status.dataset.success : status.dataset.error) ?? '';
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      setStatus(null);
+      if (!validate()) return;
+
+      submit.disabled = true;
+      if (submitLabel) submitLabel.textContent = submit.dataset.labelSending ?? '';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+        const result = (await response.json()) as { ok?: boolean };
+        if (result.ok !== true) throw new Error('Mail handler reported a failure');
+        setStatus('ok');
+        form.reset();
+        fillFormats();
+        update();
+      } catch {
+        setStatus('fail');
+      } finally {
+        submit.disabled = false;
+        if (submitLabel) submitLabel.textContent = submit.dataset.labelIdle ?? '';
+      }
+    });
+  }
+</script>

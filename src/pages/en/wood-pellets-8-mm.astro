@@ -1,0 +1,12 @@
+---
+// English — /en/wood-pellets-8-mm/
+import Layout from '../../layouts/Layout.astro';
+import WoodPellets from '../../components/WoodPellets.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<Layout title={t('pellet8.meta.title')} description={t('pellet8.meta.description')}>
+  <WoodPellets size={8} />
+</Layout>

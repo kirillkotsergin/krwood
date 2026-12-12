@@ -1,82 +1,122 @@
 {
   "/": {
-    "hash": "db4f755dbea08f9c",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "0ff48a1231d7dd0d",
+    "lastmod": "2026-12-12T11:32:40.672Z"
   },
   "/en/": {
-    "hash": "dd3141038e46886f",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "6591cafc8be00bbc",
+    "lastmod": "2026-12-12T11:32:40.672Z"
   },
   "/en/lignin-pellets/": {
-    "hash": "5f2d88c39d0c1492",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "5fc0e373a0bde418",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/en/peat-briquettes/": {
-    "hash": "3e69190ffcc5624b",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "9f780170dd1861de",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/en/privacy/": {
-    "hash": "d742877986658ca1",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "4030433ea8c0d060",
+    "lastmod": "2026-12-12T11:32:40.672Z"
   },
   "/en/wood-pellets-6-mm/": {
-    "hash": "d9e7d7fc5395a8e1",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "5c21dc9726451058",
+    "lastmod": "2026-12-12T11:34:16.098Z"
+  },
+  "/en/wood-pellets-8-mm/": {
+    "hash": "b2fcd60a3c79bd43",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/it/": {
-    "hash": "058b058b57300210",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "ac8467766b868859",
+    "lastmod": "2026-12-12T11:32:40.672Z"
   },
   "/it/bricchetti-di-torba/": {
-    "hash": "a9659438ef49203c",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "4761c8b10105fde7",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/it/pellet-di-legno-6-mm/": {
-    "hash": "9f326a2d420f0f57",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "79a8bf1dd815ec3a",
+    "lastmod": "2026-12-12T11:34:16.098Z"
+  },
+  "/it/pellet-di-legno-8-mm/": {
+    "hash": "f6a55bd2f03c12e4",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/it/pellet-di-lignina/": {
-    "hash": "ca3d27f5d55c3d11",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "90ba5620cee13928",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/it/privacy/": {
-    "hash": "7d35895de090b21f",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "d764d21c371dc826",
+    "lastmod": "2026-12-12T11:32:40.672Z"
   },
   "/ligniin-pelletid/": {
-    "hash": "9d63f4837288afb8",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "fa31cd5ff0f2137d",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/pelletid-6-mm/": {
-    "hash": "9a32788fcc9e17b3",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "ff248e9654c3d02b",
+    "lastmod": "2026-12-12T11:34:16.098Z"
+  },
+  "/pelletid-8-mm/": {
+    "hash": "089fbc8ec03f701a",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/pl/": {
-    "hash": "93a383c23d1c873b",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "0d0e41d3c6100b71",
+    "lastmod": "2026-12-12T11:32:40.672Z"
   },
   "/pl/brykiet-torfowy/": {
-    "hash": "f11fa034e5fad72b",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "c37cca1a851e2ebc",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/pl/pellet-drzewny-6-mm/": {
-    "hash": "eb665e387a43004e",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "b82e1bfb7b0acbd2",
+    "lastmod": "2026-12-12T11:34:16.098Z"
+  },
+  "/pl/pellet-drzewny-8-mm/": {
+    "hash": "2f2ec7014f0fbd72",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/pl/pellet-ligninowy/": {
-    "hash": "7c6e08ff935eb4d1",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "5b4292c637308d5b",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/pl/privacy/": {
-    "hash": "eb1c14f4477e19c6",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "48e591fd0a508fa1",
+    "lastmod": "2026-12-12T11:32:40.672Z"
   },
   "/privacy/": {
-    "hash": "e670ba0df6dd1ac6",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "c21c3dd89b696408",
+    "lastmod": "2026-12-12T11:32:40.672Z"
+  },
+  "/ru/": {
+    "hash": "c03c5778252e3030",
+    "lastmod": "2026-12-12T11:32:40.672Z"
+  },
+  "/ru/ligninovye-pellety/": {
+    "hash": "e19e247160e99ec5",
+    "lastmod": "2026-12-12T11:34:16.098Z"
+  },
+  "/ru/pellety-6-mm/": {
+    "hash": "4fcf4c114718ed02",
+    "lastmod": "2026-12-12T11:34:16.098Z"
+  },
+  "/ru/pellety-8-mm/": {
+    "hash": "21ac3bf10e70f10d",
+    "lastmod": "2026-12-12T11:34:16.098Z"
+  },
+  "/ru/privacy/": {
+    "hash": "9c8aeb2145d53055",
+    "lastmod": "2026-12-12T11:32:40.672Z"
+  },
+  "/ru/torfyanoy-briket/": {
+    "hash": "66f1b2322d5d701d",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   },
   "/turbabrikett/": {
-    "hash": "8bfb58f9aee10fd6",
-    "lastmod": "2026-12-11T12:41:25.037Z"
+    "hash": "0f4b707622a581a7",
+    "lastmod": "2026-12-12T11:34:16.098Z"
   }
 }

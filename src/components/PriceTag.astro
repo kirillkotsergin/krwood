@@ -1,9 +1,10 @@
 ---
 /**
- * Price block, shared by the landing-page product cards and the lignin
- * pellets page so every price on the site is laid out identically.
+ * Price block, shared by the landing-page product cards and the order card
+ * on every product page, so every price on the site is laid out identically.
  *
- * The amount, the unit and the minimum order quantity all come from
+ * The amount is the retail price per tonne, from one pallet or Big Bag; the
+ * wholesale threshold below it is the same for every product. Both come from
  * `src/config/pricing.ts` — the same file the Schema.org `Offer` is built
  * from, so the visible price and the structured data cannot disagree.
  */
@@ -18,6 +19,8 @@ import {
   showsNetPrice,
   PRICES_INCLUDE_VAT,
   VAT_PERCENT,
+  WHOLESALE_MIN_TONS,
+  RETAIL_NOTE,
   type ProductKey,
 } from '../config/pricing';
 
@@ -44,7 +47,7 @@ const {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const { amount, minOrderTons } = pricing[product];
+const { amount } = pricing[product];
 const price = formatPrice(amount, lang);
 
 // Stated next to every price, and mirrored by `valueAddedTaxIncluded` in the
@@ -60,10 +63,10 @@ const netNote = showsNetPrice(lang)
   ? `${formatPriceWithCents(netAmount(amount), lang)} ${t('price.netLabel')}`
   : null;
 
-const wholesaleNote =
-  minOrderTons === null
-    ? null
-    : t('price.wholesaleNote').replace('{min}', String(minOrderTons));
+// What the price applies from (one pallet, one Big Bag), and where the
+// wholesale price starts — the brief's retail/wholesale split, 11.12.2026.
+const retailNote = t(RETAIL_NOTE[product]);
+const wholesaleNote = t('price.wholesaleNote').replace('{min}', String(WHOLESALE_MIN_TONS));
 
 const surface =
   tone === 'wood'
@@ -97,6 +100,8 @@ const radius = size === 'lg' ? 'rounded-3xl' : 'rounded-2xl';
   {netNote && <p class="mt-1.5 text-sm font-semibold text-stone-500">{netNote}</p>}
 
   {vatNote && <p class="mt-2 text-[0.8125rem] font-medium text-stone-500">{vatNote}</p>}
+
+  <p class={`mt-3 text-[0.8125rem] font-bold ${accent}`}>{retailNote}</p>
 
   {
     wholesaleNote && (

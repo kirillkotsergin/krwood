@@ -1,0 +1,93 @@
+---
+/**
+ * Specification table of a product page — a real <table> (owner's brief,
+ * 11.12.2026, block 3, item 4), which search and AI engines read as data.
+ *
+ * Rows start from `productSpecRows` (src/config/products.ts), the same rows
+ * the Product node's `additionalProperty` carries; the page adds rows that are
+ * for people only — the retail and wholesale price, availability.
+ */
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+export interface SpecTableRow {
+  label: string;
+  value: string;
+  /** Picked out in the accent colour: the figure the page is about. */
+  highlight?: boolean;
+  /** Shown with a green "in stock" dot. */
+  inStock?: boolean;
+}
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  rows: SpecTableRow[];
+  /** Small print under the table. */
+  note?: string;
+  class?: string;
+}
+
+const { id, title, subtitle = '', rows, note = '', class: sectionClass = 'bg-white' } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section id={id} class={`scroll-mt-20 py-20 lg:py-28 ${sectionClass}`}>
+  <div class="mx-auto max-w-3xl px-5 sm:px-8">
+    <h2 data-animate class="text-3xl sm:text-4xl lg:text-5xl">{title}</h2>
+    {
+      subtitle !== '' && (
+        <p data-animate style="--animate-delay:60ms" class="mt-5 text-lg leading-relaxed text-stone-600">
+          {subtitle}
+        </p>
+      )
+    }
+
+    <div
+      data-animate
+      style="--animate-delay:120ms"
+      class="mt-8 overflow-x-auto rounded-3xl border border-stone-200 bg-white shadow-sm"
+    >
+      <!-- Labels get two fifths: values such as the packaging line need the rest. -->
+      <table class="w-full border-collapse text-left">
+        <caption class="sr-only">{title}</caption>
+        <thead class="bg-stone-100">
+          <tr>
+            <th scope="col" class="w-2/5 px-4 py-3 text-xs sm:px-6 font-bold uppercase tracking-wider text-stone-600">
+              {t('specs.table.param')}
+            </th>
+            <th scope="col" class="px-4 py-3 text-right sm:px-6 text-xs font-bold uppercase tracking-wider text-stone-600">
+              {t('specs.table.value')}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr class="border-t border-stone-100 align-top">
+                <th scope="row" class="px-4 py-4 font-medium sm:px-6 text-stone-600">
+                  {row.label}
+                </th>
+                <td class={`px-4 py-4 text-right sm:px-6 font-bold ${row.highlight ? 'text-lg text-wood-700' : 'text-stone-900'}`}>
+                  {row.inStock ? (
+                    <span class="inline-flex items-center gap-2 text-forest-700">
+                      <span class="size-2.5 rounded-full bg-forest-600" aria-hidden="true" />
+                      {row.value}
+                    </span>
+                  ) : (
+                    row.value
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    {note !== '' && <p data-animate class="mt-4 text-sm leading-relaxed text-stone-600">{note}</p>}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,145 @@
+---
+/**
+ * "Where it fits and where it must not be used" (owner's brief, 11.12.2026,
+ * block 3, item 5). Two columns: what the product is for, in one or more
+ * groups, and what it is not for — a limit stated as plainly as a use, so a
+ * buyer with the wrong boiler learns it before ordering. Links lead to the
+ * product that fits instead.
+ */
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+interface Group {
+  title?: string;
+  lead?: string;
+  items: string[];
+}
+
+interface Props {
+  id: string;
+  title: string;
+  eyebrow?: string;
+  subtitle?: string;
+  groups: Group[];
+  limits: string[];
+  links?: { href: string; label: string }[];
+  class?: string;
+}
+
+const {
+  id,
+  title,
+  eyebrow = '',
+  subtitle = '',
+  groups,
+  limits,
+  links = [],
+  class: sectionClass = 'bg-stone-100/70',
+} = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section id={id} class={`scroll-mt-20 py-20 lg:py-28 ${sectionClass}`}>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="max-w-3xl">
+      {
+        eyebrow !== '' && (
+          <p
+            data-animate
+            class="mb-5 inline-flex items-center gap-2 rounded-full bg-forest-100 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-forest-700"
+          >
+            <span class="size-1.5 rounded-full bg-forest-500" />
+            {eyebrow}
+          </p>
+        )
+      }
+      <h2 data-animate class="text-3xl sm:text-4xl lg:text-5xl">{title}</h2>
+      {
+        subtitle !== '' && (
+          <p data-animate style="--animate-delay:60ms" class="mt-5 text-lg leading-relaxed text-stone-600">
+            {subtitle}
+          </p>
+        )
+      }
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-[3fr_2fr]">
+      <!-- Fits -->
+      <div data-animate class="rounded-3xl border border-forest-200 bg-white p-7 shadow-sm sm:p-9">
+        <h3 class="flex items-center gap-3 text-xl text-forest-800">
+          <span class="grid size-9 place-items-center rounded-full bg-forest-100 text-forest-700" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="size-5">
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+          </span>
+          {t('fit.yes')}
+        </h3>
+        <div class="mt-6 grid gap-7 sm:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
+          {
+            groups.map((group) => (
+              <div>
+                {group.title && <h4 class="text-base font-bold text-stone-900">{group.title}</h4>}
+                {group.lead && <p class="mt-1.5 text-sm leading-relaxed text-stone-600">{group.lead}</p>}
+                <ul class={`${group.title || group.lead ? 'mt-3' : ''} flex flex-col gap-2.5`}>
+                  {group.items.map((item) => (
+                    <li class="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-stone-700">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="mt-1 size-4 shrink-0 text-forest-600" aria-hidden="true">
+                        <path d="m5 12.5 4.5 4.5L19 7.5" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Does not fit -->
+      <div data-animate style="--animate-delay:80ms" class="rounded-3xl border border-red-200 bg-white p-7 shadow-sm sm:p-9">
+        <h3 class="flex items-center gap-3 text-xl text-red-800">
+          <span class="grid size-9 place-items-center rounded-full bg-red-50 text-red-700" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="size-5">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </span>
+          {t('fit.no')}
+        </h3>
+        <ul class="mt-6 flex flex-col gap-2.5">
+          {
+            limits.map((item) => (
+              <li class="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-stone-700">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="mt-1 size-4 shrink-0 text-red-600" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+
+        {
+          links.length > 0 && (
+            <ul class="mt-7 flex flex-wrap gap-2.5 border-t border-stone-100 pt-6">
+              {links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-forest-700 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-forest-600"
+                  >
+                    {link.label}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -2,21 +2,23 @@
  * Centralised translation dictionary for krwood.ee
  *
  * Estonian (`et`) is the single source of truth: its keys define the
- * `TranslationKey` union, and the `en` / `pl` / `it` dictionaries are typed as
- * `Dictionary`. If a translation is missing or misspelled in any language,
- * `npm run check` fails at build time instead of silently rendering a raw key.
+ * `TranslationKey` union, and the other dictionaries are typed as `Dictionary`.
+ * If a translation is missing or misspelled in any language, `npm run check`
+ * fails at build time instead of silently rendering a raw key.
  */
 
 export const languages = {
   et: 'Eesti',
+  ru: 'Русский',
   en: 'English',
   pl: 'Polski',
   it: 'Italiano',
 } as const;
 
-/** Short labels used by the header language switcher (EE | EN | PL | IT). */
+/** Short labels used by the language switcher (ET | RU | EN | PL | IT). */
 export const languageLabels = {
-  et: 'EE',
+  et: 'ET',
+  ru: 'RU',
   en: 'EN',
   pl: 'PL',
   it: 'IT',
@@ -33,6 +35,7 @@ export const languageLabels = {
  */
 export const languageTags = {
   et: 'et',
+  ru: 'ru',
   en: 'en',
   pl: 'pl',
   it: 'it',
@@ -44,6 +47,7 @@ export const languageTags = {
  */
 export const ogLocales = {
   et: 'et_EE',
+  ru: 'ru_RU',
   en: 'en_GB',
   pl: 'pl_PL',
   it: 'it_IT',
@@ -53,11 +57,11 @@ export const defaultLang = 'et' as const;
 
 /**
  * The locale `hreflang="x-default"` points at — the version for a visitor
- * whose language the site does not have. English, not the default locale:
- * a buyer in Latvia, Lithuania, Finland or Germany reads English, not
- * Estonian. Read by Layout.astro and the sitemap in astro.config.ts.
+ * whose language the site does not have. Estonian, the default locale, since
+ * 11.12.2026 (owner's brief); it was English before that. Read by
+ * Layout.astro and the sitemap in astro.config.ts.
  */
-export const xDefaultLang = 'en' as const;
+export const xDefaultLang = 'et' as const;
 
 export type Lang = keyof typeof languages;
 
@@ -69,7 +73,7 @@ const et = {
   // --- SEO / document meta -------------------------------------------------
   'meta.title': 'Pelletid (puidugraanulid) ENplus A1 | KR Wood Eesti',
   'meta.description':
-    'ENplus A1 pelletid ehk puidugraanulid 6 mm ja 8 mm. Kõrge kütteväärtus, madal tuhasisaldus, 100% okaspuit. Tarne üle Eesti või pealevõtt Loo laost.',
+    'ENplus A1 pelletid ehk puidugraanulid 6 ja 8 mm, ligniini pelletid ja turbabrikett alates 1 alusest. Ladu Loos, Tallinna piiril; tarne Harjumaal ja üle Eesti.',
   'meta.ogAlt': 'KR Wood premium pelletid',
 
   // --- Accessibility -------------------------------------------------------
@@ -79,6 +83,15 @@ const et = {
   'a11y.chooseLanguage': 'Vali keel',
   'a11y.backToTop': 'Tagasi üles',
   'a11y.homepage': 'KR Wood — avaleht',
+
+  // --- Shared labels and units ---------------------------------------------
+  'breadcrumb.home': 'Avaleht',
+  'answer.title': 'Lühidalt tootest',
+  'unit.mm': 'mm',
+  'unit.kg': 'kg',
+  'unit.t': 't',
+  'unit.kwh': 'kWh',
+  'unit.mgkg': 'mg/kg',
 
   // --- Navigation ----------------------------------------------------------
   'nav.features': 'Eelised',
@@ -92,7 +105,7 @@ const et = {
   'hero.title': 'Premium pelletid',
   'hero.titleAccent': 'Teie kodu soojaks',
   'hero.subtitle':
-    '100% looduslik okaspuit ilma liimide ja keemiliste lisaaineteta. Kõrge kütteväärtus, madal tuhasisaldus ja ühtlane kvaliteet — soojus, mis hoiab kokku nii Teie raha kui ka loodust.',
+    '100% looduslik okaspuit ilma liimide ja keemiliste lisaaineteta. Müüme jaemüügis alates 1 alusest ja hulgi täisautokoormaga alates {min} tonnist: ladu on Loos, Tallinna piiril, ja toome kauba kohale Tallinnas, Harjumaal ja üle Eesti.',
   'hero.ctaPrimary': 'Telli kohe',
   'hero.ctaSecondary': 'Vaata tooteid',
   'hero.ctaB2b': 'Hulgimüük ettevõtetele',
@@ -134,18 +147,16 @@ const et = {
   'specs.d6.desc': 'Universaalne valik kodukateldele, pelletikaminatele ja väiksematele süsteemidele.',
   'specs.d6.badge': 'Populaarseim',
   'nav.pellet6': 'Pelletid 6 mm',
+  'nav.pellet8': 'Pelletid 8 mm',
+  'category.woodPellets': 'Puidupelletid',
   'specs.more': 'Vaata lähemalt',
   'pellet6.meta.title': 'Pelletid 6 mm ENplus A1 — tarne üle Eesti | KR Wood',
   'pellet6.meta.description':
-    'ENplus A1 pelletid 6 mm kodukateldele, pelletikaminatele ja väiksematele süsteemidele. Kütteväärtus ≥ 4,9 kWh/kg, tuhk ≤ 0,5 %. Tarne üle Eesti või Loo laost.',
+    'ENplus A1 pelletid 6 mm kodukateldele ja pelletikaminatele, {price} tonn alates 1 alusest. Kütteväärtus {calorific}. Tarne Tallinnas ja Harjumaal või Loo laost.',
+  'pellet6.hero.title': 'Pelletid 6 mm',
   'pellet6.hero.titleAccent': 'Kodukateldele ja pelletikaminatele',
-  'pellet6.hero.lead':
-    '100% looduslik okaspuit ilma liimide ja keemiliste lisaaineteta. ENplus A1 kvaliteet, kõrge kütteväärtus ja madal tuhasisaldus — universaalne pellet kodukateldele, pelletikaminatele ja väiksematele süsteemidele.',
-  'pellet6.hero.ctaPrimary': 'Küsi pakkumist',
-  'pellet6.hero.ctaSecondary': 'Vaata tehnilisi andmeid',
-  'pellet6.answer.title': 'Lühike vastus',
   'pellet6.answer.text':
-    '6 mm ENplus A1 pelletid on universaalne valik kodukateldele, pelletikaminatele ja väiksematele süsteemidele. Hind on {price} {perTon} (hulgihind tellimustele alates {min} tonnist). {vatNote} Kütteväärtus {calorific}, tuhasisaldus {ash}. Tarnime üle Eesti ja Baltikumis, kauba saab ka ise peale võtta meie laost Loos.',
+    'KR-Wood OÜ müüb sertifitseeritud ENplus® A1 puidupelleteid 6 mm hinnaga {price} tonn (sisaldab {vat}% käibemaksu): {bagKg} kg kottides alusel ({bags}, {palletKg} kg) või Big Bagis ({bigBagKg} kg). Kütteväärtus on {calorific} ja tuhasisaldus {ash}. Kauba saab ise peale võtta Loo laost ({street}, Tallinna piiril) või tellida kohale Tallinnas, Harjumaal ja üle Eesti.',
   'pellet6.overview.eyebrow': 'Toode',
   'pellet6.overview.title': '6 mm pelletid ENplus A1 kvaliteediga',
   'pellet6.overview.p1':
@@ -155,6 +166,12 @@ const et = {
   'pellet6.benefits.title': 'Miks valida 6 mm pelletid',
   'pellet6.specs.title': '6 mm pelletite tehnilised näitajad',
   'pellet6.specs.subtitle': 'ENplus A1 klassi näitajad, pakendid ja hind tonni kohta.',
+  'pellet6.fit.title': 'Kus 6 mm pelleteid kasutada',
+  'pellet6.fit.i1': 'Kodustele pelletikateldele',
+  'pellet6.fit.i2': 'Pelletikaminatele',
+  'pellet6.fit.i3': 'Automaatsetele pelletipõletitele',
+  'pellet6.fit.i4': 'Eramajade küttesüsteemidele',
+  'pellet6.limit.i1': 'Kateldele, mille tootja näeb ette 8 mm pelleti',
   'pellet6.compare.title': '6 mm või 8 mm pelletid?',
   'pellet6.compare.lead':
     'Mõlemad on sama ENplus A1 kvaliteediga — kütteväärtus, tuhasisaldus ja niiskusesisaldus on samad. Erinevus on läbimõõdus ja kasutuses.',
@@ -169,7 +186,7 @@ const et = {
     'Läbimõõt 6 mm on universaalne valik kodukateldele, pelletikaminatele ja väiksematele süsteemidele. Sobiva läbimõõdu määrab Teie seadme tootja, seega vaadake enne ostu kasutusjuhendist, millist pelletit ta soovitab.',
   'pellet6.faq.q2': 'Kui palju 6 mm pelletid maksavad?',
   'pellet6.faq.a2':
-    '6 mm ENplus A1 pelletid maksavad {price} {perTon} (hulgihind tellimustele alates {min} tonnist). {vatNote} Täpse pakkumise saamiseks andke teada soovitud kogus, pakend ja tarneaadress.',
+    '6 mm ENplus A1 pelletid maksavad {price} {perTon}; see on jaehind alates 1 alusest või Big Bagist. {vatNote} Alus {bagKg} kg kottidega ({palletKg} kg) maksab {palletPrice}, Big Bag ({bigBagKg} kg) {bigBagPrice}. Alates {min} tonnist (täisautokoorem) teeme eraldi hulgipakkumise.',
   'pellet6.faq.q3': 'Mis vahe on 6 mm ja 8 mm pelletitel?',
   'pellet6.faq.a3':
     'Kvaliteet on sama: ENplus A1, kütteväärtus {calorific}, tuhasisaldus {ash} ja niiskusesisaldus {moisture}. Erinevus on läbimõõdus: 6 mm sobib kodukateldele, pelletikaminatele ja väiksematele süsteemidele, 8 mm suurematele katlamajadele, tööstuslikele põletitele ja mahukale tarbimisele.',
@@ -178,14 +195,63 @@ const et = {
     '15 kg kotid alustel (65 kotti, kokku 975 kg alusel, termokile all ja ilmastikukindlalt) või 1000 kg Big Bag tõstesangade ja põhjaluugiga. Kotid sobivad eramajadele, Big Bag on parim valik suurema koguse soodsaks ladustamiseks.',
   'pellet6.faq.q5': 'Kuhu te 6 mm pelleteid tarnite?',
   'pellet6.faq.a5':
-    'Toimetame pelletid kohale üle Eesti, sealhulgas Tallinnasse ja kogu Harjumaale, ning Baltikumis. Kauba saab ka ise peale võtta meie laost Loos, Tallinna külje all. Ekspordime ka konteinerite ja täisautokoormustega (24 t) mis tahes riiki.',
+    'Toome pelletid koos mahalaadimisega kohale Tallinnas (sh Lasnamäel), Maardus, Viimsis, Rae ja Jõelähtme vallas, kogu Harjumaal ja üle Eesti, alates 1 alusest. Kauba saab ka ise peale võtta Loo laost ({street}), 3 minuti sõidu kaugusel Tallinna piirist. Täisautokoormad (24 t) ja konteinerid saadame Baltikumi ja mis tahes muusse riiki.',
   'pellet6.faq.q6': 'Kas pelletid sisaldavad lisaaineid?',
   'pellet6.faq.a6':
     'Ei. Pelletid pressitakse värskest okaspuidu saepurust (mänd, kuusk) ilma liimide, sideainete ja keemiliste lisaaineteta — see on 100% looduslik ja taastuv kütus.',
-  'pellet6.cta.title': 'Vajate 6 mm pelleteid?',
-  'pellet6.cta.text':
-    'Kirjutage soovitud kogus, pakend ja tarneaadress ning vastame hinnapakkumisega ühe tööpäeva jooksul.',
-  'pellet6.cta.button': 'Küsi pakkumist',
+
+  // --- 8 mm pellets page (shares the 6 mm page’s component) -----------------
+  'pellet8.meta.title': 'Pelletid 8 mm ENplus A1 kateldele ja katlamajadele | KR Wood',
+  'pellet8.meta.description':
+    'ENplus A1 pelletid 8 mm võimsatele kateldele ja katlamajadele: {price} tonn koos käibemaksuga. Kotid {bagKg} kg või Big Bag. Ladu Loos, tarne Tallinnas ja üle Eesti.',
+  'pellet8.hero.title': 'Pelletid 8 mm',
+  'pellet8.hero.titleAccent': 'Võimsatele kateldele ja katlamajadele',
+  'pellet8.answer.text':
+    'KR-Wood OÜ tarnib 8 mm ENplus® A1 puidupelleteid Tallinnas ja üle Eesti hinnaga {price} tonn (sisaldab {vat}% käibemaksu): {bagKg} kg kottides alusel ({palletKg} kg) või Big Bagis ({bigBagKg} kg). 100% okaspuidust graanulite kütteväärtus on {calorific} ja tuhasisaldus {ash}. Väljastame alates 1 alusest Loo laost ({street}) ja toome kauba koos mahalaadimisega kohale.',
+  'pellet8.overview.title': '8 mm pelletid ENplus A1 kvaliteediga',
+  'pellet8.overview.p1':
+    'See on sama puit suuremas mõõdus: värske okaspuidu (mänd, kuusk) saepuru, pressitud ilma liimide, sideainete ja keemiliste lisaaineteta. Klass on ENplus A1, Euroopa puidugraanulite kvaliteedisertifikaadi kõrgeim tase.',
+  'pellet8.overview.p2':
+    'Jämedamat graanulit vajavad seadmed, mille tigu ja põleti on selle järgi ehitatud: võimsad katlad, moodulkatlamajad ja tööstuslikud põletid. Enne ostu vaadake põleti passi, lubatud läbimõõt on seal kirjas.',
+  'pellet8.benefits.title': 'Miks katlamajad valivad 8 mm',
+  'pellet8.benefits.b1.title': 'Sama palju soojust kui 6 mm',
+  'pellet8.benefits.b1.text':
+    'Kütteväärtus {calorific}. Läbimõõt seda ei muuda, nii et kütusekulu ei pea ümber arvutama.',
+  'pellet8.benefits.b2.title': 'Vähem puhastuspause',
+  'pellet8.benefits.b2.text':
+    'Tuhasisaldus {ash}: põleti ja soojusvaheti püsivad kauem puhtad ning ära vedada on vähe.',
+  'pellet8.benefits.b3.title': 'Lihtne laadida suurtes kogustes',
+  'pellet8.benefits.b3.text':
+    'Big Bag {bigBagKg} kg liigub tõstesangadest tõstukiga ja tühjeneb põhjaluugi kaudu otse punkrisse.',
+  'pellet8.benefits.b4.title': 'Ühtlane etteanne',
+  'pellet8.benefits.b4.text':
+    'ENplus A1 tähendab ühtlast läbimõõtu, suurt tihedust ja vähe puru, nii et tigu annab kütust ühtlaselt ette.',
+  'pellet8.specs.title': '8 mm pelletite tehnilised näitajad',
+  'pellet8.fit.title': 'Kus 8 mm pelleteid kasutada',
+  'pellet8.fit.i1': 'Võimsatele kodu- ja ärihoonete pelletikateldele',
+  'pellet8.fit.i2': 'Moodulkatlamajadele',
+  'pellet8.fit.i3': 'Tööstuslikele katlamajadele, mille põletid on mõeldud 8 mm pelletile',
+  'pellet8.limit.i1': 'Pelletikaminatele ja põletitele, mis on mõeldud 6 mm pelletile',
+  'pellet8.compare.title': '8 mm või 6 mm pelletid?',
+  'pellet8.compare.lead':
+    'Kütteväärtus, tuhk ja niiskus on samad. Valiku teeb seade: teo mõõt ja põleti passis lubatud läbimõõt.',
+  'pellet8.compare.link': 'Vaata 6 mm pelleteid',
+  'pellet8.faq.title': '8 mm pelletid: korduma kippuvad küsimused',
+  'pellet8.faq.q1': 'Mille poolest erinevad 8 mm pelletid 6 mm pelletitest?',
+  'pellet8.faq.a1':
+    'Ainult läbimõõdu poolest. Mõlemad on ENplus A1 klassist: kütteväärtus {calorific}, tuhasisaldus {ash} ja niiskusesisaldus {moisture}. 8 mm on mõeldud võimsatele kateldele ja katlamajadele, 6 mm kodukateldele ja pelletikaminatele.',
+  'pellet8.faq.q2': 'Kui palju 8 mm pelletid maksavad ja millises pakendis neid saab?',
+  'pellet8.faq.a2':
+    '8 mm pelletid maksavad {price} {perTon}; see on jaehind alates 1 alusest või Big Bagist. {vatNote} Alus {bagKg} kg kottidega ({bags}, {palletKg} kg) maksab {palletPrice}, Big Bag ({bigBagKg} kg) {bigBagPrice}.',
+  'pellet8.faq.q3': 'Kuidas 8 mm pelletid kätte saab?',
+  'pellet8.faq.a3':
+    'Kauba saab ise peale võtta Loo laost ({street}), 3 minuti sõidu kaugusel Tallinna piirist ja Lasnamäelt, {hours}. Toome pelletid ka kohale Tallinnas, Harjumaal ja üle Eesti ning laadime maha.',
+  'pellet8.faq.q4': 'Kas 8 mm pelleteid saab osta hulgi?',
+  'pellet8.faq.a4':
+    'Jah, täisautokoormana alates {min} tonnist: Eestisse, Baltikumi ja mujale EL-i, iga partiiga on kaasas kvaliteedipass. Hulgihinna ütleme päringu peale.',
+  'pellet8.faq.q5': 'Kuidas teada saada, kas minu katel vajab 8 mm pelleteid?',
+  'pellet8.faq.a5':
+    'Vaadake katla või põleti passi: tootja märgib seal lubatud läbimõõdu. Kui kirjas on 6 mm, siis 8 mm ei sobi — tigu võib kinni kiiluda. Kui passi pole, küsige läbimõõtu katla tootjalt või müüjalt.',
   'specs.d8.title': 'Pelletid 8 mm',
   'specs.d8.desc': 'Sobib suurematele katlamajadele, tööstuslikele põletitele ja mahukale tarbimisele.',
   'specs.d8.badge': 'Tööstuslik',
@@ -215,16 +281,24 @@ const et = {
   'specs.value.moisture': '≤ 8 %',
   'specs.value.density': '≥ 650 kg/m³',
   'specs.value.fines': '≤ 1 %',
+  'specs.row.retailPrice': 'Jaehind',
+  'specs.row.wholesalePrice': 'Hulgihind',
+  'specs.value.retail': '{price} {perTon}, sisaldab {vat}% käibemaksu',
+  'specs.value.wholesale': 'Päringu alusel, alates {min} tonnist (täisautokoorem)',
 
   // --- Pricing -------------------------------------------------------------
-  // Amounts live in src/config/pricing.ts, not here. `{min}` is replaced with
-  // the minimum order quantity from that file.
+  // Amounts live in src/config/pricing.ts, not here. The published price is the
+  // retail price from 1 pallet or Big Bag; from {min} tonnes (a full truck) the
+  // wholesale price is quoted on request (owner, 11.12.2026).
   'price.label': 'Hind',
   'price.perTon': 'tonni kohta',
   'price.vatIncluded': 'Sisaldab {vat}% käibemaksu',
   // Shown only in the export locales (NET_PRICE_LOCALES); required here by type.
   'price.netLabel': 'ilma käibemaksuta',
-  'price.wholesaleNote': 'Hulgihind kehtib tellimustele alates {min} tonnist',
+  'price.wholesaleNote': 'Hulgihind alates {min} tonnist: küsige pakkumist',
+  'price.retail.palletOrBigbag': 'Jaehind alates 1 alusest või Big Bagist',
+  'price.retail.bigbag': 'Jaehind alates 1 Big Bagist',
+  'price.retail.pallet': 'Jaehind alates 1 alusest',
 
   // --- Packaging -----------------------------------------------------------
   'packaging.eyebrow': 'Pakendid',
@@ -245,16 +319,44 @@ const et = {
   'packaging.bigbag.spec3': 'Põhjaluuk tühjendamiseks',
   'packaging.delivery.title': 'Tarne ja eksport',
   'packaging.delivery.desc':
-    'Kohaletoimetamine kogu Eestis, sh Tallinnas ja Harjumaal, ning Baltikumis. Kauba saab ka ise peale võtta meie laost Loos, Tallinna külje all. Ekspordime konteinerite ja täisautokoormustega ka mis tahes muusse riiki.',
-  'packaging.delivery.spec1': 'Tarne üle Eesti',
+    'Toome kauba koos mahalaadimisega kohale Tallinnas (sh Lasnamäel), Harjumaal ja üle Eesti, alates 1 alusest. Ise saab kauba peale võtta meie laost Loos, 3 minuti sõidu kaugusel Tallinna piirist. Täisautokoormad ja konteinerid saadame Baltikumi ja mis tahes muusse riiki.',
+  'packaging.delivery.spec1': 'Tallinn, Harjumaa ja kogu Eesti',
   'packaging.delivery.spec2': 'Baltikum ja EL',
   'packaging.delivery.spec3': 'Täisautokoormused 24 t',
   'packaging.cta': 'Küsi hinnapakkumist',
 
+  // --- Where a product fits, fuel comparison, pickup and delivery -----------
+  'fit.yes': 'Sobib',
+  'fit.no': 'Ei sobi',
+  'fit.limit.woodStoves':
+    'Puuküttega ahjudele ja kaminatele, millel pole pelletipõletit: neile sobib turbabrikett',
+  'compare.eyebrow': 'Võrdlus',
+  'compare.title': 'Võrrelge nelja kütust',
+  'compare.lead':
+    'Pelletid, ligniin ja turbabrikett ühes tabelis: hind, pakend, kütteväärtus ja sobiv seade. Hinnad on jaehinnad alates 1 alusest või Big Bagist.',
+  'compare.col.fuel': 'Kütus',
+  'compare.col.price': 'Hind (koos KM-iga {vat}%)',
+  'compare.col.use': 'Millisele seadmele sobib',
+  'compare.peatAsh': 'Kõrgem kui pelletitel',
+  'compare.use.pellet6': 'Kodused pelletikatlad, pelletikaminad, automaatsed põletid',
+  'compare.use.pellet8': 'Võimsad pelletikatlad, moodul- ja tööstuskatlamajad',
+  'compare.use.lignin': 'Tööstuslikud tahkekütuse- ja pelletikatlad, koostootmisjaamad',
+  'compare.use.peat': 'Puuküttega ahjud ja pliidid, suletud kaminasüdamikud, tahkekütusekatlad',
+  'local.eyebrow': 'Ladu ja tarne',
+  'local.title': 'Pealevõtt Tallinna piiril (Loo) ja tarne üle Harjumaa',
+  'local.pickup.title': 'Tulge ise järele',
+  'local.pickup.text':
+    '{street}, Loo — 3 minuti sõidu kaugusel Tallinna piirist ja Lasnamäelt. Väljastame alates 1 alusest või Big Bagist, {hours}.',
+  'local.delivery.title': 'Tarne koos mahalaadimisega',
+  'local.delivery.text':
+    'Toome kauba kohale Tallinnas, Maardus, Viimsis, Rae ja Jõelähtme vallas, kogu Harjumaal ja mujal Eestis. Laadime maha tagaluuktõstuki ja alusekäruga või kraanaga autolt.',
+  'local.wholesale.title': 'Hulgi täisautokoormaga',
+  'local.wholesale.text':
+    'Alates {min} tonnist Eestisse, Baltikumi ja mujale EL-i, iga partiiga kvaliteedipass. Hulgihinna ütleme päringu peale.',
+
   // --- Wood pellet FAQ (landing page) --------------------------------------
   // {price6}, {price8}, {perTon}, {min}, {vatNote} and the spec placeholders
-  // are filled in by LandingFaq.astro from src/config/pricing.ts and the
-  // values above.
+  // are filled in by src/config/copy.ts from pricing.ts and the values above.
   'faq.eyebrow': 'KKK',
   'faq.title': 'Korduma kippuvad küsimused pelletite kohta',
   'faq.search': 'Otsi küsimuste seast',
@@ -272,7 +374,7 @@ const et = {
     'ENplus on Euroopa puidugraanulite kvaliteedisertifikaat ja A1 on selle kõrgeim kvaliteediklass. See tähendab ühtlast läbimõõtu, kõrget tihedust, madalat tuhasisaldust ja minimaalset peenosakeste sisaldust — pelletid põlevad puhtalt ning katel ja korsten püsivad puhtana.',
   'faq.q3': 'Mis on pelletite hind?',
   'faq.a3':
-    '6 mm ENplus A1 pelletid maksavad {price6} {perTon} (hulgihind tellimustele alates {min} tonnist) ja 8 mm pelletid {price8} {perTon}. {vatNote} Täpse pakkumise saamiseks andke teada soovitud kogus, pakend ja tarneaadress.',
+    '6 mm ENplus A1 pelletid maksavad {price6} ja 8 mm pelletid {price8} {perTon}; see on jaehind alates 1 alusest või Big Bagist. {vatNote} Alates {min} tonnist (täisautokoorem) teeme eraldi hulgipakkumise. Täpse pakkumise saamiseks andke teada kogus, pakend ja tarneaadress.',
   'faq.q4': 'Kas osta 15 kg kotid või Big Bag?',
   'faq.a4':
     '15 kg kotid tarnitakse alustel: 65 kotti, kokku 975 kg alusel, termokile all ja ilmastikukindlalt. Neid on mugav käsitseda ja ladustada, mistõttu sobivad need ideaalselt eramajadele. 1000 kg Big Bag on tõstesangade ja põhjaluugiga suurkott ning parim valik suurema koguse soodsaks ladustamiseks.',
@@ -281,7 +383,7 @@ const et = {
     'Hoidke pelleteid kuivas: niiskus kahjustab pelleteid ja vähendab nende kütteväärtust. Meie alused on kile all ja ilmastikukindlad, kuid avatud kotte ja Big Bage tasub hoida siseruumis või katuse all.',
   'faq.q6': 'Kuhu te pelleteid tarnite?',
   'faq.a6':
-    'Toimetame pelletid kohale üle Eesti, sealhulgas Tallinnasse ja kogu Harjumaale, ning Baltikumis. Kauba saab ka ise peale võtta meie laost Loos, Tallinna külje all. Ekspordime ka konteinerite ja täisautokoormustega (24 t) mis tahes riiki.',
+    'Toome pelletid koos mahalaadimisega kohale Tallinnas (sh Lasnamäel), kogu Harjumaal ja üle Eesti, alates 1 alusest. Kauba saab ka ise peale võtta Loo laost ({street}), 3 minuti sõidu kaugusel Tallinna piirist. Täisautokoormad (24 t) ja konteinerid saadame Baltikumi ja mis tahes muusse riiki.',
   'faq.q7': 'Kas pelletid sisaldavad lisaaineid?',
   'faq.a7':
     'Ei. Pelletid pressitakse värskest okaspuidu saepurust (mänd, kuusk) ilma liimide, sideainete ja keemiliste lisaaineteta — see on 100% looduslik ja taastuv kütus.',
@@ -325,12 +427,38 @@ const et = {
   'contact.role.legend': 'Kes te olete?',
   'contact.role.private': 'Eraklient',
   'contact.role.company': 'Ettevõte (KMKR)',
-  'contact.warehouse.title': 'Ladu Loos',
-  'contact.warehouse.text': 'Tellimuse saab ise peale võtta meie laost Loos, Tallinna külje all.',
+  'contact.warehouse.title': 'Ladu Loos, Tallinna piiril',
+  'contact.warehouse.text':
+    'Tellimuse saab ise peale võtta alates 1 alusest: ladu on 3 minuti sõidu kaugusel Tallinna piirist ja Lasnamäelt. Toome kauba ka kohale Tallinnas ja kogu Harjumaal.',
   'contact.warehouse.map': 'Ava kaardil',
   'bar.call': 'Helista',
   'contact.whatsappMessage':
     'Tere! Sooviksin küsida pakkumist pelletite kohta.',
+
+  // --- Order card and order form -------------------------------------------
+  'order.stock': 'Laos Loos',
+  'order.quick': 'Esita tellimus',
+  'order.whatsappMessage': 'Tere! Soovin tellida: {product}.',
+  'order.eyebrow': 'Tellimus',
+  'order.title': 'Arvutage hind ja tellige',
+  'order.subtitle':
+    'Valige toode ja kogus ning näete kohe kauba hinda. Kinnitame tellimuse ja tarne ühe tööpäeva jooksul.',
+  'order.product': 'Toode',
+  'order.quantity': 'Kogus',
+  'order.format.bags': 'Alus {palletKg} kg ({bags} × {bagKg} kg)',
+  'order.format.bigbag': 'Big Bag {bigBagKg} kg',
+  'order.format.pallet': 'Alus {peatPalletKg} kg ({packs})',
+  'order.format.tons': 'Tonnides',
+  'order.method': 'Kättesaamine',
+  'order.pickup': 'Tulen ise järele: {street}, Loo',
+  'order.delivery': 'Tarne aadressile',
+  'order.address': 'Tarneaadress',
+  'order.addressPlaceholder': 'Tänav, maja, linn või vald',
+  'order.contactHint': 'Telefon või e-post, ühest piisab.',
+  'order.total': 'Kauba hind',
+  'order.deliveryNote': 'Tarne hinna ütleme vastuses.',
+  'order.wholesaleTotal': 'Hulgihind päringu alusel',
+  'order.submit': 'Saada tellimus',
 
   // --- Footer --------------------------------------------------------------
   'footer.tagline':
@@ -355,7 +483,7 @@ const et = {
     'KR Wood austab Teie privaatsust ja töötleb isikuandmeid kooskõlas Euroopa Liidu isikuandmete kaitse üldmäärusega (GDPR). Käesolev poliitika selgitab, milliseid andmeid me kogume ja kuidas neid kasutame.',
   'privacy.s1.title': 'Milliseid andmeid me kogume',
   'privacy.s1.body':
-    'Kui täidate meie kontaktvormi, kogume Teie nime, e-posti aadressi, telefoninumbri ja sõnumi sisu. Neid andmeid esitate Te vabatahtlikult päringu saatmisel.',
+    'Kui täidate kontakti- või tellimisvormi, kogume Teie nime, e-posti aadressi, telefoninumbri, sõnumi sisu ja tellimuse andmed, sealhulgas tarneaadressi. Neid andmeid esitate Te vabatahtlikult.',
   'privacy.s2.title': 'Kuidas me andmeid kasutame',
   'privacy.s2.body':
     'Kasutame Teie andmeid ainult selleks, et vastata Teie päringule, koostada hinnapakkumine ja täita võimalikku tellimust. Me ei kasuta Teie andmeid turunduseks ilma Teie eraldi nõusolekuta.',
@@ -393,10 +521,8 @@ const et = {
   'lignin.hero.badge': '8 mm · Big Bag 1000 kg',
   'lignin.hero.title': 'Ligniini pelletid',
   'lignin.hero.titleAccent': 'Energiarikas kütus ja tööstuslik tooraine',
-  'lignin.hero.lead':
-    'Ligniin on looduslik polümeer, mis annab puidule tugevuse — ja üks energiarikkamaid biomassi fraktsioone. 8 mm pelletiks pressitult ja 1000 kg suurkottides tarnituna põleb see kuumemalt kui tavalised puidugraanulid ning leiab kasutust paljudes tööstusharudes väljaspool katlamaja.',
-  'lignin.hero.ctaPrimary': 'Küsi pakkumist',
-  'lignin.hero.ctaSecondary': 'Vaata tehnilisi andmeid',
+  'lignin.answer.text':
+    'KR-Wood OÜ müüb kõrge kütteväärtusega 8 mm ligniini pelleteid hinnaga {price} tonn (sisaldab {vat}% käibemaksu) tööstuslikes Big Bag kottides, {bigBagKg} kg. Kütteväärtus on {calorific}, tuhasisaldus {ash} ja niiskusesisaldus {moisture}. Väljastame alates 1 Big Bagist Loo laost ({street}, Tallinna piiril), hulgi tarnime {min}-tonniste täisautokoormatena.',
 
   'lignin.overview.eyebrow': 'Toote ülevaade',
   'lignin.overview.title': 'Mis on ligniini pelletid',
@@ -424,6 +550,9 @@ const et = {
   'lignin.audience.a2': 'Asfalditehased ja betoonitootjad, kes kasutavad ligniini modifikaatori või plastifikaatorina',
   'lignin.audience.a3': 'Keemia- ja biorafineerimisettevõtted, kes hangivad ligniini toorainena',
   'lignin.audience.a4': 'Põllumajandus- ja söödatootjad, kes valmistavad sorbente ja mullaparandajaid',
+  'lignin.limit.i1': 'Kodustele kaminatele ja ahjudele',
+  'lignin.limit.i2':
+    'Kodustele pelletikateldele: tuhasisaldus {ash} vajab mehaanilise puhastusega põletit',
 
   'lignin.specs.title': 'Tehnilised andmed',
   'lignin.specs.subtitle':
@@ -478,7 +607,7 @@ const et = {
     'Naftareostuse likvideerimine — ligniin toimib hüdrofoobse sorbendina, sidudes süsivesinikke nii vees kui pinnases',
 
   // {price}, {perTon}, {vatNote} and the spec placeholders are filled in by
-  // LigninPellets.astro from src/config/pricing.ts and the values above.
+  // src/config/copy.ts from pricing.ts and the values above.
   'lignin.faq.eyebrow': 'KKK',
   'lignin.faq.title': 'Korduma kippuvad küsimused ligniini pelletite kohta',
   'lignin.faq.q1': 'Mis on ligniini pelletid?',
@@ -495,25 +624,20 @@ const et = {
     'Bituumenile ja asfaldile lisatuna pikendab ligniin teekatte eluiga ja aeglustab bituumeni vananemist. Lignosulfonaadid toimivad betoonis plastifikaatorina. Ligniinist valmistatakse ka loomadele mõeldud enterosorbente, mullaparandajaid, vanilliini, vaike, süsinikkiudu ja aktiivsütt; seda kasutatakse puurimisvedelikes, valuvormisegudes ja naftareostuse likvideerimisel.',
   'lignin.faq.q5': 'Kuidas ligniini pelleteid tarnitakse?',
   'lignin.faq.a5':
-    'Ligniini pelleteid tarnitakse 1000 kg suurkottides (Big Bag), millel on tõstesangad — neid liigutatakse tõstuki või teleskooplaaduriga. Toimetame kauba kohale üle Eesti ja Baltikumi ning ekspordime täisautokoormustega ka mujale Euroopasse.',
+    'Ligniini pelleteid tarnitakse 1000 kg suurkottides (Big Bag), millel on tõstesangad: neid liigutatakse tõstuki või teleskooplaaduriga. Alates 1 Big Bagist saab kauba ise peale võtta Loo laost Tallinna piiril või tellida kohale Tallinnas, Harjumaal ja üle Eesti. Täisautokoormad alates {min} tonnist saadame ka Baltikumi ja mujale Euroopasse.',
   'lignin.faq.q6': 'Kui palju ligniini pelletid maksavad?',
   'lignin.faq.a6':
-    'Ligniini pelletite hind on {price} {perTon}. {vatNote} Täpse pakkumise saamiseks andke teada soovitud kogus ja tarneaadress.',
+    'Ligniini pelletite jaehind on {price} {perTon}, alates 1 Big Bagist. {vatNote} Alates {min} tonnist (täisautokoorem) teeme hulgipakkumise. Täpse pakkumise saamiseks andke teada soovitud kogus ja tarneaadress.',
   'lignin.faq.q7': 'Kas tarnega on kaasas analüüsisertifikaat?',
   'lignin.faq.a7':
     'Jah. Tehnilises tabelis toodud väärtused on selle klassi tüüpilised näitajad; täpsed andmed kinnitatakse iga partii kohta kaasasolevas analüüsisertifikaadis.',
 
-  'lignin.cta.title': 'Vajate ligniini pelleteid suuremas koguses?',
-  'lignin.cta.text':
-    'Andke teada aastane kogus, tarnekoht ja kavandatav kasutusala ning saadame pakkumise koos analüüsisertifikaadiga.',
-  'lignin.cta.button': 'Küsi pakkumist',
 
   // --- Peat briquettes landing page ----------------------------------------
   // {calorific}, {moisture}, {gas}, {equiv}, {burn}, {woodCalorific}, {packaging},
-  // {calcium} and {ph} are filled in by PeatBriquettes.astro from the values
+  // {calcium} and {ph} are filled in by src/config/copy.ts from the values
   // below and src/config/peatAsh.ts, so an answer cannot contradict the tables.
-  // {price}, {perTon} and {vatNote} come from src/config/pricing.ts — in the
-  // FAQ via PeatBriquettes.astro, in the teaser via Specs.astro.
+  // {price}, {perTon} and {vatNote} come from src/config/pricing.ts.
   //
   // Reference figures (net calorific value), Estonian methodology for the
   // energy performance of buildings, annex 4 "Kütuste tarbimisaine alumised
@@ -526,21 +650,18 @@ const et = {
 
   'peat.meta.title': 'Turbabrikett laos — pikk ja ühtlane põlemine | KR Wood',
   'peat.meta.description':
-    'Turbabrikett koju ja tööstusele: pikk ja ühtlane põlemine, kütteväärtus ligikaudu 4,2 kWh/kg, madal väävlisisaldus. Laos, kaubaalusel 1000 kg.',
+    'Turbabrikett alates 1 alusest ({peatPalletKg} kg, {price}): pikk ja ühtlane põlemine, {calorific}. Laos Loos, Tallinna piiril; tarne Tallinnas, Harjumaal ja üle Eesti.',
 
-  'peat.stock': 'Laos',
   'peat.hero.title': 'Turbabrikett',
   'peat.hero.titleAccent': 'Pikk ja ühtlane soojus kodule ja tööstusele',
-  'peat.hero.lead':
-    'Turbabrikett on kuivatatud ja suure rõhu all kokku pressitud turvas — tihe, ühtlase kujuga kütus, mis süttib alustatud tulelt kergesti ja hõõgub tunde. Üks täitmine hoiab ahju või katla soojana kogu öö.',
-  'peat.hero.ctaPrimary': 'Küsi pakkumist',
-  'peat.hero.ctaWhatsapp': 'Küsi WhatsAppis',
-  'peat.whatsappMessage': 'Tere! Sooviksin tellida turbabriketti.',
+  'peat.answer.text':
+    'KR-Wood OÜ müüb pressitud turbabriketti Tallinnas ja üle Eesti hinnaga {price} tonn (sisaldab {vat}% käibemaksu), alusel {peatPalletKg} kg ({packs}). Kütteväärtus on {calorific} ja hõõgumisaeg {burn}. Briketi saab ise peale võtta Loo laost ({street}, Tallinna piiril) või tellida koos mahalaadimisega Tallinnasse, Harjumaale ja üle Eesti.',
 
   'peat.row.form': 'Kuju',
   'peat.row.burn': 'Põlemisaeg',
   'peat.row.availability': 'Saadavus',
   'peat.row.pallet': 'Alus',
+  'peat.row.equiv': '1 tonni energia',
   'peat.value.material': 'Freesturvas',
   'peat.value.form': 'Pressitud brikett, sideaineteta',
   'peat.value.calorific': '≈ 4,2 kWh/kg',
@@ -609,6 +730,8 @@ const et = {
   'peat.uses.industry.i5': 'Ujulad ja veekeskused',
   'peat.uses.industry.i6': 'Tööstuslikud ja kohalikud katlamajad',
   'peat.uses.industry.i7': 'Soojuselektrijaamad',
+  'peat.limit.i1':
+    'Automaatsetele pelletipõletitele ja pelletikaminatele: need vajavad 6 või 8 mm pelleteid',
 
   'peat.specs.title': 'Tehnilised andmed',
   'peat.specs.subtitle':
@@ -672,7 +795,7 @@ const et = {
     'Mõlemad sobivad käsitsi köetavatele ahjudele ja tahkekütusekateldele. Puitbrikett annab kilogrammi kohta veidi rohkem soojust ({woodCalorific}, turbabrikett {calorific}), põleb kuumema ja kiirema leegiga ning sellest jääb vähe tuhka. Turbabrikett hõõgub kauem ja ühtlasemalt, nii et see sobib eriti ööseks; tuhka jääb sellest märgatavalt rohkem. Paljud kombineerivad: puitbrikett kiireks soojenemiseks, turbabrikett pika ja ühtlase soojuse hoidmiseks.',
   'peat.faq.q5': 'Kui palju turbabrikett maksab?',
   'peat.faq.a5':
-    'Turbabrikett maksab {price} {perTon} (üks kaubaalus: {packaging}). {wholesale}{vatNote} Täpse pakkumise saamiseks andke teada soovitud kogus ja tarneaadress. Turbabrikett on laos.',
+    'Turbabrikett maksab {price} {perTon} (üks kaubaalus: {packaging}); see on jaehind alates 1 alusest. {vatNote} Alates {min} tonnist (täisautokoorem) teeme hulgipakkumise. Turbabrikett on laos, kauba saab ise peale võtta Loo laost või tellida kohale.',
   'peat.faq.q6': 'Kas turbabriketi tuhka võib aias kasutada?',
   'peat.faq.a6':
     'Jah, mõõdukalt. Tuhk on kaltsiumirikas ({calcium}) ja tugevalt aluseline (pH {ph}), nii et aias toimib see eelkõige lubjana; kaaliumi ja lämmastikku on selles vähe. Puistake jahtunud tuhka õhukese kihina happelisele mullale, kuid mitte happelist mulda armastavate taimede ega kartulite alla. Tuhka tekib rohkem kui puitbrikettidest, seega tuleb tuhasahtlit sagedamini tühjendada.',
@@ -684,14 +807,7 @@ const et = {
   'peat.faq.a8':
     'Turbabrikett tarnitakse pakkidena kaubaalustel: ühel alusel on {packaging}. Pakkumise saamiseks andke teada vajalik kogus ja tarneaadress.',
 
-  'peat.cta.title': 'Vajate turbabriketti?',
-  'peat.cta.text':
-    'Andke teada vajalik kogus ja tarneaadress ning saadame hinna ja tarnetingimused. Turbabrikett on laos, kauba saab ka ise peale võtta meie laost Loos, Tallinna külje all.',
 
-  'peat.teaser.title': 'Laos ka turbabrikett',
-  'peat.teaser.text':
-    'Ahjudele ja tahkekütusekateldele: pikk ja ühtlane põlemine kogu ööks. Hind {price} {perTon}. {vatNote}',
-  'peat.teaser.link': 'Vaata turbabriketti',
 
   // Peat briquette card in the home page's product grid (02.12.2026).
   'specs.peat.desc':
@@ -731,13 +847,757 @@ export type TranslationKey = keyof typeof et;
 type Dictionary = Record<TranslationKey, string>;
 
 /* -------------------------------------------------------------------------- */
+/* Russian — /ru/                                                             */
+/* -------------------------------------------------------------------------- */
+
+// An empty FAQ question is a slot the Russian page does not use: faqEntries()
+// in src/config/faq.ts skips it. The brief asks for four or five per product.
+const ru: Dictionary = {
+  // --- SEO / document meta -------------------------------------------------
+  'meta.title': 'Пеллеты и торфяной брикет в Таллинне от 1 поддона | KR Wood',
+  'meta.description':
+    'Древесные пеллеты 6 и 8 мм ENplus A1, торфяной брикет и лигниновые пеллеты в Таллинне. Самовывоз в Лоо от 1 поддона, доставка по Эстонии, опт от {min} т.',
+  'meta.ogAlt': 'Древесные пеллеты KR Wood',
+
+  // --- Accessibility -------------------------------------------------------
+  'a11y.skipToContent': 'Перейти к содержанию',
+  'a11y.openMenu': 'Открыть меню',
+  'a11y.closeMenu': 'Закрыть меню',
+  'a11y.chooseLanguage': 'Выбрать язык',
+  'a11y.backToTop': 'Наверх',
+  'a11y.homepage': 'KR Wood — главная страница',
+
+  // --- Shared labels and units ---------------------------------------------
+  'breadcrumb.home': 'Главная',
+  'answer.title': 'Кратко о товаре',
+  'unit.mm': 'мм',
+  'unit.kg': 'кг',
+  'unit.t': 'т',
+  'unit.kwh': 'кВт·ч',
+  'unit.mgkg': 'мг/кг',
+
+  // --- Navigation ----------------------------------------------------------
+  'nav.features': 'Преимущества',
+  'nav.specs': 'Товары',
+  'nav.packaging': 'Фасовка',
+  'nav.contact': 'Контакты',
+  'nav.cta': 'Запросить цену',
+
+  // --- Hero ----------------------------------------------------------------
+  'hero.badge': 'Пеллеты с сертификатом ENplus® A1',
+  'hero.title': 'Пеллеты и торфяной брикет',
+  'hero.titleAccent': 'в Таллинне — от 1 поддона',
+  'hero.subtitle':
+    'Древесные пеллеты 6 и 8 мм ENplus® A1, торфяной брикет и лигниновые пеллеты со склада в Лоо, в 3 минутах от Ласнамяэ. Продаём в розницу от 1 поддона и оптом полными фурами от {min} тонн, доставляем по Таллинну, Харьюмаа и всей Эстонии.',
+  'hero.ctaPrimary': 'Рассчитать заказ',
+  'hero.ctaSecondary': 'Смотреть товары',
+  'hero.ctaB2b': 'Опт для предприятий',
+  'hero.trustCertified': 'Сертификат',
+  'hero.stat1Value': '4,9+',
+  'hero.stat1Unit': 'кВт·ч/кг',
+  'hero.stat1Label': 'Теплотворность',
+  'hero.stat2Value': '< 0,5',
+  'hero.stat2Unit': '%',
+  'hero.stat2Label': 'Зольность',
+  'hero.stat3Value': '< 8',
+  'hero.stat3Unit': '%',
+  'hero.stat3Label': 'Влажность',
+
+  // --- Features ------------------------------------------------------------
+  'features.eyebrow': 'Почему KR Wood',
+  'features.title': 'Чистое тепло, на которое можно рассчитывать',
+  'features.subtitle':
+    'Пеллеты прессуют из свежих опилок хвойных пород без связующих. Каждая партия проходит контроль качества, чтобы ваш котёл работал без сбоев весь отопительный сезон.',
+  'features.heat.title': 'Высокая теплотворность',
+  'features.heat.text':
+    'Больше 4,9 кВт·ч с каждого килограмма: мешок даёт больше тепла, а топлива за сезон уходит заметно меньше.',
+  'features.ash.title': 'Мало золы',
+  'features.ash.text':
+    'Золы меньше 0,5 %: теплообменник и дымоход остаются чистыми, а чистить котёл и выносить золу приходится редко.',
+  'features.eco.title': '100% древесина',
+  'features.eco.text':
+    'Только чистое дерево: без клея, красок и химических добавок. Возобновляемое и CO₂-нейтральное топливо.',
+  'features.quality.title': 'Качество ENplus® A1',
+  'features.quality.text':
+    'Каждая партия отвечает строгому европейскому стандарту: ровный диаметр, высокая плотность и мало мелкой фракции. Шнек подаёт такое топливо равномерно.',
+
+  // --- Specifications ------------------------------------------------------
+  'specs.eyebrow': 'Товары',
+  'specs.title': 'Цены и характеристики топлива',
+  'specs.subtitle':
+    'Древесные пеллеты ENplus A1 диаметром 6 и 8 мм, лигниновые пеллеты 8 мм и торфяной брикет. Цены розничные, от 1 поддона или Big Bag; от {min} тонн считаем оптовую цену.',
+  'specs.d6.title': 'Древесные пеллеты 6 мм',
+  'specs.d6.desc': 'Для бытовых пеллетных котлов, пеллетных каминов и автоматических горелок.',
+  'specs.d6.badge': 'Берут чаще всего',
+  'nav.pellet6': 'Пеллеты 6 мм',
+  'nav.pellet8': 'Пеллеты 8 мм',
+  'category.woodPellets': 'Древесные пеллеты',
+  'specs.more': 'Подробнее',
+  'pellet6.meta.title':
+    'Древесные пеллеты 6 мм ENplus A1 в Таллинне — {price}/т (мешки 15 кг и Big Bag) | KR Wood',
+  'pellet6.meta.description':
+    'Купить древесные пеллеты 6 мм ENplus A1 в Таллинне и Эстонии: {price}/т (с НСО {vat}%). Мешки по {bagKg} кг (поддон {palletKg} кг) или Big Bag {bigBagKg} кг. Зольность {ash}. Самовывоз в Лоо и доставка.',
+  'pellet6.hero.title': 'Древесные пеллеты 6 мм ENplus® A1',
+  'pellet6.hero.titleAccent': 'в Таллинне и Эстонии',
+  'pellet6.answer.text':
+    'KR-Wood OÜ предлагает сертифицированные светлые древесные пеллеты 6 мм класса ENplus® A1 по цене {price} за тонну (включая НСО {vat}%) в мешках по {bagKg} кг на поддоне ({bags} = {palletKg} кг) или в Big Bag {bigBagKg} кг. Теплотворность гранул составляет {calorific} при сверхнизкой зольности {ash}. Доступен самовывоз со склада в Лоо ({street}, у границы Таллинна) и доставка по Таллинну, Харьюмаа и всей Эстонии.',
+  'pellet6.overview.eyebrow': 'О товаре',
+  'pellet6.overview.title': 'Пеллеты 6 мм класса ENplus A1',
+  'pellet6.overview.p1':
+    'Пеллеты 6 мм прессуют из свежих опилок хвойных пород (сосна, ель) без коры, клея, связующих и химических добавок. ENplus A1 — высший класс европейского сертификата качества древесных пеллет.',
+  'pellet6.overview.p2':
+    'Диаметр 6 мм — универсальный выбор для бытовых котлов, пеллетных каминов и небольших систем. Если сомневаетесь, посмотрите, какой диаметр рекомендует производитель вашего котла.',
+  'pellet6.benefits.title': 'Почему выбирают пеллеты 6 мм',
+  'pellet6.specs.title': 'Характеристики пеллет 6 мм',
+  'pellet6.specs.subtitle': 'Показатели класса ENplus A1, фасовка и цена за тонну.',
+  'pellet6.fit.title': 'Где использовать пеллеты 6 мм',
+  'pellet6.fit.i1': 'бытовых пеллетных котлов',
+  'pellet6.fit.i2': 'пеллетных каминов',
+  'pellet6.fit.i3': 'автоматических пеллетных горелок',
+  'pellet6.fit.i4': 'систем отопления частных домов',
+  'pellet6.limit.i1': 'котлов, для которых производитель указал пеллеты 8 мм',
+  'pellet6.compare.title': 'Пеллеты 6 или 8 мм?',
+  'pellet6.compare.lead':
+    'Качество одинаковое, ENplus A1: та же теплотворность, зольность и влажность. Различаются диаметр и назначение.',
+  'pellet6.compare.use': 'Назначение',
+  'pellet6.compare.price': 'Цена за тонну',
+  'pellet6.compare.grade': 'Класс качества',
+  'pellet6.compare.link': 'Смотреть пеллеты 8 мм',
+  'pellet6.faq.eyebrow': 'Вопросы и ответы',
+  'pellet6.faq.title': 'Пеллеты 6 мм: частые вопросы',
+  'pellet6.faq.q1': 'Сколько стоят пеллеты 6 мм в Таллинне и какая бывает фасовка?',
+  'pellet6.faq.a1':
+    'Пеллеты 6 мм ENplus® A1 стоят {price} {perTon}. {vatNote} Поддон с мешками по {bagKg} кг ({bags}, {palletKg} кг) — {palletPrice}, Big Bag {bigBagKg} кг — {bigBagPrice}. Мешки удобно носить и хранить дома, Big Bag поднимают погрузчиком или манипулятором.',
+  'pellet6.faq.q2': 'Чем хороши пеллеты класса ENplus® A1?',
+  'pellet6.faq.a2':
+    'Золы в них {ash}, поэтому на горелке не спекается шлак, теплообменник дольше остаётся чистым, а выносить золу приходится редко. Диаметр ровный, мелкой фракции мало — шнек подаёт топливо без заторов.',
+  'pellet6.faq.q3': 'Доставляете ли вы пеллеты по Таллинну и можно ли забрать их самому?',
+  'pellet6.faq.a3':
+    'Да. Привозим по Таллинну, Харьюмаа и всей Эстонии и разгружаем гидробортом с рохлей или манипулятором. Забрать самому можно со склада в Лоо ({street}): он в 3 минутах от границы Таллинна и Ласнамяэ, {hours}, отпускаем от 1 поддона.',
+  'pellet6.faq.q4': 'Можно ли купить пеллеты 6 мм оптом?',
+  'pellet6.faq.a4':
+    'Да, полными фурами от {min} тонн: по Эстонии, странам Балтии и ЕС, с паспортом качества на каждую партию. Оптовую цену называем по запросу.',
+  'pellet6.faq.q5': 'Для каких котлов и каминов подходят пеллеты 6 мм?',
+  'pellet6.faq.a5':
+    'Для бытовых пеллетных котлов, пеллетных каминов и автоматических горелок. Диаметр задаёт производитель оборудования, поэтому перед покупкой проверьте его в инструкции. Если там указано 8 мм, выбирайте пеллеты 8 мм.',
+  'pellet6.faq.q6': '',
+  'pellet6.faq.a6': '',
+
+  // --- 8 mm pellets page (shares the 6 mm page’s component) -----------------
+  'pellet8.meta.title':
+    'Древесные пеллеты 8 мм ENplus A1 — купить в Таллинне и Эстонии ({price}/т) | KR Wood',
+  'pellet8.meta.description':
+    'Древесные пеллеты 8 мм ENplus A1 от KR-Wood OÜ: {price}/т (с НСО {vat}%). Фасовка: мешки {bagKg} кг ({palletKg} кг) или Big Bag {bigBagKg} кг. Для котлов и котельных. Склад в Лоо (Таллинн) и доставка по Эстонии.',
+  'pellet8.hero.title': 'Древесные пеллеты 8 мм ENplus® A1 —',
+  'pellet8.hero.titleAccent': 'для котлов и котельных',
+  'pellet8.answer.text':
+    'KR-Wood OÜ поставляет древесные пеллеты 8 мм стандарта ENplus® A1 в Таллинне и по всей Эстонии по цене {price} за тонну (с учётом НСО {vat}%) в мешках по {bagKg} кг (поддон {palletKg} кг) и в Big Bag {bigBagKg} кг. Гранулы из 100% хвойной древесины обеспечивают теплотворность {calorific} и зольность {ash}. Отгрузка от 1 поддона со склада в Лоо ({street}) и доставка с разгрузкой.',
+  'pellet8.overview.title': 'Пеллеты 8 мм класса ENplus A1',
+  'pellet8.overview.p1':
+    'Это та же древесина, только гранула крупнее: свежие опилки сосны и ели, спрессованные без клея, связующих и химических добавок. Класс — ENplus A1, высший в европейском сертификате.',
+  'pellet8.overview.p2':
+    'Толстая гранула нужна оборудованию, у которого под неё рассчитаны шнек и горелка: мощным котлам, модульным котельным, промышленным горелкам. Перед покупкой загляните в паспорт горелки: допустимый диаметр указан там.',
+  'pellet8.benefits.title': 'Почему котельные берут 8 мм',
+  'pellet8.benefits.b1.title': 'Столько же тепла, сколько у 6 мм',
+  'pellet8.benefits.b1.text':
+    'Теплотворность {calorific}. Диаметр на неё не влияет, поэтому расход топлива пересчитывать не нужно.',
+  'pellet8.benefits.b2.title': 'Реже останавливать на чистку',
+  'pellet8.benefits.b2.text':
+    'Зольность {ash}: горелка и теплообменник дольше остаются чистыми, а золы на вывоз мало.',
+  'pellet8.benefits.b3.title': 'Легко грузить большими объёмами',
+  'pellet8.benefits.b3.text':
+    'Big Bag {bigBagKg} кг со стропами поднимает погрузчик, а через нижний клапан пеллеты высыпают прямо в бункер.',
+  'pellet8.benefits.b4.title': 'Ровная подача',
+  'pellet8.benefits.b4.text':
+    'ENplus A1 — это одинаковый диаметр, высокая плотность и мало мелкой фракции, поэтому шнек подаёт топливо без рывков.',
+  'pellet8.specs.title': 'Характеристики пеллет 8 мм',
+  'pellet8.fit.title': 'Где использовать пеллеты 8 мм',
+  'pellet8.fit.i1': 'мощных бытовых и коммерческих пеллетных котлов',
+  'pellet8.fit.i2': 'модульных котельных',
+  'pellet8.fit.i3': 'промышленных котельных с горелками под 8 мм',
+  'pellet8.limit.i1': 'пеллетных каминов и горелок, рассчитанных на 6 мм',
+  'pellet8.compare.title': 'Пеллеты 8 или 6 мм?',
+  'pellet8.compare.lead':
+    'Теплотворность, зольность и влажность одинаковые. Выбор зависит от шнека и паспорта горелки: какой диаметр там указан, такой и берите.',
+  'pellet8.compare.link': 'Смотреть пеллеты 6 мм',
+  'pellet8.faq.title': 'Пеллеты 8 мм: частые вопросы',
+  'pellet8.faq.q1': 'Чем пеллеты 8 мм отличаются от 6 мм?',
+  'pellet8.faq.a1':
+    'Только диаметром. Обе гранулы класса ENplus® A1: теплотворность {calorific}, зольность {ash}, влажность {moisture}. 8 мм берут для мощных котлов и котельных, 6 мм — для бытовых котлов и пеллетных каминов.',
+  'pellet8.faq.q2': 'Сколько стоят пеллеты 8 мм в Big Bag и в мешках по {bagKg} кг?',
+  'pellet8.faq.a2':
+    'Цена одинаковая в обеих фасовках: {price} {perTon}. {vatNote} Big Bag {bigBagKg} кг стоит {bigBagPrice}, поддон с мешками по {bagKg} кг ({bags}, {palletKg} кг) — {palletPrice}. Цена розничная, от 1 поддона или Big Bag.',
+  'pellet8.faq.q3': 'Как получить пеллеты 8 мм: доставка или самовывоз?',
+  'pellet8.faq.a3':
+    'Возможны оба варианта. Забрать пеллеты можно со склада в Лоо ({street}), в 3 минутах от границы Таллинна и Ласнамяэ, {hours}. Доставляем по Таллинну, Харьюмаа и всей Эстонии, разгружаем гидробортом с рохлей или манипулятором.',
+  'pellet8.faq.q4': 'Продаёте ли вы пеллеты 8 мм оптом?',
+  'pellet8.faq.a4':
+    'Да, полными фурами от {min} тонн: по Эстонии, странам Балтии и ЕС, с паспортом качества на каждую партию. Оптовую цену называем по запросу.',
+  'pellet8.faq.q5': 'Как понять, что моему котлу нужны 8 мм?',
+  'pellet8.faq.a5':
+    'Посмотрите паспорт котла или горелки: производитель указывает там допустимый диаметр гранул. Если написано 6 мм, пеллеты 8 мм не подойдут — шнек может заклинить. Если паспорта нет, уточните диаметр у производителя или продавца котла.',
+  'specs.d8.title': 'Древесные пеллеты 8 мм',
+  'specs.d8.desc': 'Для мощных котлов, модульных и промышленных котельных с горелками под 8 мм.',
+  'specs.d8.badge': 'Для котельных',
+  'specs.lignin.title': 'Лигниновые пеллеты 8 мм',
+  'specs.lignin.desc':
+    'Лигнин — природный полимер, который придаёт древесине прочность, и одна из самых энергоёмких частей биомассы. Пеллеты в Big Bag 1000 кг дают больше тепла, чем обычные древесные, и служат сырьём для многих отраслей.',
+  'specs.lignin.badge': 'Энергоёмкое топливо и сырьё',
+  'specs.table.param': 'Параметр',
+  'specs.table.value': 'Значение',
+  'specs.tabs.label': 'Выберите назначение',
+  'specs.tabs.all': 'Все товары',
+  'specs.tabs.home': 'Для дома',
+  'specs.tabs.boiler': 'Для котельных',
+  'specs.tabs.industrial': 'Для промышленности',
+  'specs.row.diameter': 'Диаметр',
+  'specs.row.length': 'Длина',
+  'specs.row.calorific': 'Теплотворность',
+  'specs.row.ash': 'Зольность',
+  'specs.row.moisture': 'Влажность',
+  'specs.row.density': 'Насыпная плотность',
+  'specs.row.fines': 'Мелкая фракция',
+  'specs.row.material': 'Сырьё',
+  'specs.value.material': '100% хвойная древесина (сосна, ель)',
+  'specs.value.length': '10–40 мм',
+  'specs.value.calorific': '≥ 4,9 кВт·ч/кг',
+  'specs.value.ash': '≤ 0,5 %',
+  'specs.value.moisture': '≤ 8 %',
+  'specs.value.density': '≥ 650 кг/м³',
+  'specs.value.fines': '≤ 1 %',
+  'specs.row.retailPrice': 'Цена (розница)',
+  'specs.row.wholesalePrice': 'Цена (опт)',
+  'specs.value.retail': '{price} {perTon}, включая НСО {vat}%',
+  'specs.value.wholesale': 'По запросу, от {min} тонн (полная фура)',
+
+  // --- Pricing -------------------------------------------------------------
+  'price.label': 'Цена',
+  'price.perTon': 'за тонну',
+  'price.vatIncluded': 'Включая НСО {vat}%',
+  'price.netLabel': 'без НСО',
+  'price.wholesaleNote': 'Опт от {min} тонн: цена по запросу',
+  'price.retail.palletOrBigbag': 'Розничная цена от 1 поддона или Big Bag',
+  'price.retail.bigbag': 'Розничная цена от 1 Big Bag',
+  'price.retail.pallet': 'Розничная цена от 1 поддона',
+
+  // --- Packaging -----------------------------------------------------------
+  'packaging.eyebrow': 'Фасовка',
+  'packaging.title': 'Фасовка и доставка',
+  'packaging.subtitle':
+    'Выберите фасовку под своё место хранения. Все поддоны обёрнуты плёнкой и выдерживают непогоду.',
+  'packaging.bags.title': 'Мешки по 15 кг на поддоне',
+  'packaging.bags.desc':
+    '65 мешков на поддоне, всего 975 кг. Их легко переносить и хранить — удобно для частного дома.',
+  'packaging.bags.spec1': '65 мешков × 15 кг',
+  'packaging.bags.spec2': '975 кг на поддоне',
+  'packaging.bags.spec3': 'Защита термоплёнкой',
+  'packaging.bigbag.title': 'Big Bag 1000 кг',
+  'packaging.bigbag.desc':
+    'Мягкий контейнер с грузоподъёмными стропами и нижним разгрузочным клапаном. Удобен, когда нужен большой запас.',
+  'packaging.bigbag.spec1': 'Мягкий контейнер на 1000 кг',
+  'packaging.bigbag.spec2': 'Грузоподъёмные стропы',
+  'packaging.bigbag.spec3': 'Нижний разгрузочный клапан',
+  'packaging.delivery.title': 'Доставка и экспорт',
+  'packaging.delivery.desc':
+    'Привозим по Таллинну (включая Ласнамяэ), Харьюмаа и всей Эстонии от 1 поддона, с разгрузкой. Забрать самому можно со склада в Лоо, в 3 минутах от границы Таллинна. Полные фуры и контейнеры отправляем в страны Балтии, ЕС и дальше.',
+  'packaging.delivery.spec1': 'Таллинн, Харьюмаа и вся Эстония',
+  'packaging.delivery.spec2': 'Страны Балтии и ЕС',
+  'packaging.delivery.spec3': 'Полные фуры от 24 тонн',
+  'packaging.cta': 'Запросить цену',
+
+  // --- Where a product fits, fuel comparison, pickup and delivery -----------
+  'fit.yes': 'Подходит для',
+  'fit.no': 'Не подходит для',
+  'fit.limit.woodStoves':
+    'дровяных печей и каминов без пеллетной горелки — для них есть торфяной брикет',
+  'compare.eyebrow': 'Сравнение',
+  'compare.title': 'Сравнение четырёх видов топлива',
+  'compare.lead':
+    'Пеллеты, лигнин и торфяной брикет в одной таблице: цена, фасовка, теплотворность и подходящее оборудование. Цены розничные, от 1 поддона или Big Bag.',
+  'compare.col.fuel': 'Вид топлива',
+  'compare.col.price': 'Цена (с НСО {vat}%)',
+  'compare.col.use': 'Для какого оборудования подходит',
+  'compare.peatAsh': 'Выше, чем у пеллет',
+  'compare.use.pellet6': 'Бытовые пеллетные котлы, пеллетные камины, автоматические горелки',
+  'compare.use.pellet8': 'Мощные пеллетные котлы, модульные и промышленные котельные',
+  'compare.use.lignin': 'Промышленные твердотопливные и пеллетные котлы, ТЭЦ',
+  'compare.use.peat':
+    'Дровяные печи и плиты, закрытые каминные топки, банные печи, твердотопливные котлы',
+  'local.eyebrow': 'Склад и доставка',
+  'local.title': 'Самовывоз у границы Таллинна (Лоо) и доставка по Харьюмаа',
+  'local.pickup.title': 'Самовывоз со склада',
+  'local.pickup.text':
+    '{street}, Лоо — 3 минуты от границы Таллинна и Ласнамяэ. Отпускаем от 1 поддона или Big Bag, {hours}.',
+  'local.delivery.title': 'Доставка с разгрузкой',
+  'local.delivery.text':
+    'Привозим в Таллинн, Маарду, Виймси, волости Раэ и Йыэляхтме, по всему Харьюмаа и всей Эстонии. Разгружаем гидробортом с рохлей или манипулятором.',
+  'local.wholesale.title': 'Опт полными фурами',
+  'local.wholesale.text':
+    'От {min} тонн по Эстонии, странам Балтии и ЕС, с паспортом качества на каждую партию. Оптовая цена по запросу.',
+
+  // --- Wood pellet FAQ (landing page) --------------------------------------
+  'faq.eyebrow': 'Вопросы и ответы',
+  'faq.title': 'Что чаще всего спрашивают о пеллетах',
+  'faq.search': 'Поиск по вопросам',
+  'faq.noResults': 'Ничего не нашлось. Попробуйте другое слово или спросите нас напрямую.',
+  'faq.topic.all': 'Все',
+  'faq.topic.products': 'Товары и техника',
+  'faq.topic.price': 'Цена и фасовка',
+  'faq.topic.storage': 'Хранение',
+  'faq.topic.delivery': 'Доставка',
+  'faq.q1': 'Какие пеллеты выбрать: 6 или 8 мм?',
+  'faq.a1':
+    'Качество одинаковое, ENplus® A1: теплотворность {calorific}, зольность {ash}, влажность {moisture}. Разница в диаметре: 6 мм подходят бытовым котлам и пеллетным каминам, 8 мм — мощным котлам и котельным. Нужный диаметр указан в паспорте котла или горелки.',
+  'faq.q2': 'Что означает ENplus A1?',
+  'faq.a2':
+    'ENplus — европейский сертификат качества древесных пеллет, A1 — его высший класс. Он означает ровный диаметр, высокую плотность, мало золы и мелкой фракции: пеллеты горят чисто, а котёл и дымоход дольше остаются чистыми.',
+  'faq.q3': 'Сколько стоят пеллеты?',
+  'faq.a3':
+    'Пеллеты ENplus A1 диаметром 6 мм стоят {price6}, 8 мм — {price8} {perTon}. Это розничная цена от 1 поддона или Big Bag. {vatNote} От {min} тонн (полная фура) считаем оптовую цену по запросу.',
+  'faq.q4': 'Что взять: мешки по 15 кг или Big Bag?',
+  'faq.a4':
+    'Мешки по {bagKg} кг приходят на поддоне: {bags}, {palletKg} кг, под термоплёнкой. Их легко переносить и хранить, поэтому для частного дома они удобнее. Big Bag {bigBagKg} кг со стропами и нижним клапаном подходит, если есть чем его поднять и где хранить большой запас.',
+  'faq.q5': 'Как хранить пеллеты?',
+  'faq.a5':
+    'В сухом месте: влага разрушает гранулы и снижает теплотворность. Поддоны обёрнуты плёнкой и выдерживают непогоду, но открытые мешки и Big Bag держите в помещении или под крышей.',
+  'faq.q6': 'Куда вы доставляете пеллеты?',
+  'faq.a6':
+    'По Таллинну (включая Ласнамяэ), в Маарду, Виймси, Раэ и Йыэляхтме, по всему Харьюмаа и всей Эстонии: от 1 поддона, с разгрузкой. Забрать самому можно в Лоо ({street}), в 3 минутах от границы Таллинна. Полные фуры от {min} тонн отправляем в страны Балтии и ЕС.',
+  'faq.q7': 'Есть ли в пеллетах добавки?',
+  'faq.a7':
+    'Нет. Пеллеты спрессованы из свежих опилок хвойных пород (сосна, ель) без клея, связующих и химических добавок. Это на 100% природное и возобновляемое топливо.',
+
+  // --- Contact -------------------------------------------------------------
+  'contact.eyebrow': 'Контакты',
+  'contact.title': 'Запросите персональное предложение',
+  'contact.subtitle':
+    'Напишите, сколько топлива нужно и куда его привезти, — ответим с ценой в течение одного рабочего дня.',
+  'contact.form.legend': 'Форма запроса',
+  'contact.form.name': 'Имя',
+  'contact.form.namePlaceholder': 'Ваше имя или название фирмы',
+  'contact.form.email': 'E-mail',
+  'contact.form.emailPlaceholder': 'vash@email.ee',
+  'contact.form.phone': 'Телефон',
+  'contact.form.phonePlaceholder': '+372 5123 4567',
+  'contact.form.message': 'Сообщение',
+  'contact.form.messagePlaceholder':
+    'Сколько нужно, фасовка (мешки 15 кг / Big Bag) и адрес доставки…',
+  'contact.form.optional': 'необязательно',
+  'contact.form.submit': 'Отправить запрос',
+  'contact.form.sending': 'Отправляем…',
+  'contact.form.success':
+    'Спасибо! Запрос отправлен. Свяжемся с вами в течение одного рабочего дня.',
+  'contact.form.error': 'Не удалось отправить. Попробуйте ещё раз или позвоните нам.',
+  'contact.form.errorRequired': 'Заполните это поле',
+  'contact.form.errorEmail': 'Проверьте адрес e-mail',
+  'contact.form.consent': 'Даю согласие на обработку моих данных для ответа на запрос.',
+  'contact.form.privacyLink': 'Политика конфиденциальности',
+  'contact.info.title': 'Контактные данные',
+  'contact.info.phone': 'Телефон',
+  'contact.info.email': 'E-mail',
+  'contact.info.address': 'Адрес',
+  'contact.info.hours': 'Часы работы',
+  'contact.info.hoursValue': 'Пн–Пт 9:00–17:00',
+  'contact.info.company': 'Предприятие',
+  'contact.info.regCode': 'Рег. код',
+  'contact.info.vat': 'Номер KMKR',
+  'contact.info.country': 'Эстония',
+  'contact.whatsapp': 'Написать в WhatsApp',
+  'contact.quick.call': 'Позвонить',
+  'contact.quick.email': 'Написать e-mail',
+  'contact.role.legend': 'Кто вы?',
+  'contact.role.private': 'Частный клиент',
+  'contact.role.company': 'Предприятие (KMKR)',
+  'contact.warehouse.title': 'Склад в Лоо, у границы Таллинна',
+  'contact.warehouse.text':
+    'Заказ можно забрать самому от 1 поддона: склад в 3 минутах от границы Таллинна и Ласнамяэ. Доставляем по Таллинну и всему Харьюмаа.',
+  'contact.warehouse.map': 'Открыть на карте',
+  'bar.call': 'Позвонить',
+  'contact.whatsappMessage': 'Здравствуйте! Хочу узнать цену на пеллеты.',
+
+  // --- Order card and order form -------------------------------------------
+  'order.stock': 'В наличии на складе в Лоо',
+  'order.quick': 'Оформить заказ',
+  'order.whatsappMessage': 'Здравствуйте! Хочу заказать: {product}.',
+  'order.eyebrow': 'Заказ',
+  'order.title': 'Рассчитать стоимость и заказать',
+  'order.subtitle':
+    'Выберите товар и количество — сразу увидите стоимость. Заказ и доставку подтвердим в течение одного рабочего дня.',
+  'order.product': 'Товар',
+  'order.quantity': 'Количество',
+  'order.format.bags': 'Поддон {palletKg} кг ({bags} × {bagKg} кг)',
+  'order.format.bigbag': 'Big Bag {bigBagKg} кг',
+  'order.format.pallet': 'Поддон {peatPalletKg} кг ({packs})',
+  'order.format.tons': 'В тоннах',
+  'order.method': 'Способ получения',
+  'order.pickup': 'Самовывоз: Лоо, {street}',
+  'order.delivery': 'Доставка по адресу',
+  'order.address': 'Адрес доставки',
+  'order.addressPlaceholder': 'Улица, дом, город или волость',
+  'order.contactHint': 'Телефон или e-mail — достаточно одного.',
+  'order.total': 'Стоимость товара',
+  'order.deliveryNote': 'Стоимость доставки сообщим в ответе.',
+  'order.wholesaleTotal': 'Оптовая цена по запросу',
+  'order.submit': 'Отправить заказ',
+
+  // --- Footer --------------------------------------------------------------
+  'footer.tagline':
+    'Пеллеты ENplus A1, лигниновые пеллеты и торфяной брикет из Эстонии. Надёжная доставка и честные цены.',
+  'footer.navTitle': 'Разделы',
+  'footer.contactTitle': 'Контакты',
+  'footer.legalTitle': 'Правовая информация',
+  'footer.privacy': 'Политика конфиденциальности',
+  'footer.rights': 'Все права защищены.',
+  'footer.visitsTotal': 'Всего посещений',
+  'footer.visitsToday': 'Сегодня',
+  'footer.socialTitle': 'Мы в соцсетях',
+  'footer.registry': 'Данные предприятия в регистре',
+
+  // --- Privacy policy page -------------------------------------------------
+  'privacy.meta.title': 'Политика конфиденциальности | KR Wood',
+  'privacy.meta.description':
+    'Какие персональные данные собирает KR Wood, как их использует и защищает по требованиям GDPR.',
+  'privacy.title': 'Политика конфиденциальности',
+  'privacy.updated': 'Обновлено',
+  'privacy.intro':
+    'KR Wood уважает вашу частную жизнь и обрабатывает персональные данные по Общему регламенту ЕС о защите данных (GDPR). Здесь описано, какие данные мы собираем и как их используем.',
+  'privacy.s1.title': 'Какие данные мы собираем',
+  'privacy.s1.body':
+    'Когда вы заполняете форму запроса или заказа, мы получаем ваше имя, адрес e-mail, номер телефона, текст сообщения и данные заказа, включая адрес доставки. Вы передаёте их добровольно.',
+  'privacy.s2.title': 'Как мы используем данные',
+  'privacy.s2.body':
+    'Только чтобы ответить на запрос, подготовить цену и выполнить заказ. Для рекламы мы ваши данные без отдельного согласия не используем.',
+  'privacy.s3.title': 'Кому мы передаём данные',
+  'privacy.s3.body':
+    'Мы не продаём и не сдаём в аренду ваши персональные данные. Передать их можем только партнёрам по доставке для выполнения заказа или государственным органам, если этого требует закон.',
+  'privacy.s4.title': 'Сколько мы храним данные',
+  'privacy.s4.body':
+    'Данные запросов храним до 24 месяцев с последнего контакта, затем удаляем. Бухгалтерские документы храним столько, сколько требует закон.',
+  'privacy.s5.title': 'Cookie',
+  'privacy.s5.body':
+    'Этот сайт статический и не использует ни cookie для слежения, ни стороннюю аналитику. Шрифты загружаются с нашего сервера, поэтому ваши данные внешним службам не передаются. Счётчик посещений внизу страницы работает на нашем сервере и хранит только общие числа; чтобы не посчитать один визит дважды, он использует память сессии браузера и не сохраняет персональных данных.',
+  'privacy.s5.titleAnalytics': 'Cookie и аналитика',
+  'privacy.s5.bodyAnalytics':
+    'Этот сайт не использует cookie для слежения. Посещаемость мы измеряем через Cloudflare Web Analytics: служба не ставит cookie, не составляет профилей и не следит за вами на других сайтах — собираются только общие показатели, например число просмотров и страна посетителя. Обработчик данных — Cloudflare, Inc. (США). Шрифты загружаются с нашего сервера. Счётчик посещений внизу страницы работает на нашем сервере и хранит только общие числа.',
+  'privacy.s6.title': 'Ваши права',
+  'privacy.s6.body':
+    'Вы можете запросить доступ к своим данным, их исправление или удаление, а также ограничение обработки и перенос данных. Для этого напишите нам на адрес, указанный ниже.',
+  'privacy.s7.title': 'Контакты',
+  'privacy.s7.body': 'По вопросам конфиденциальности пишите на адрес:',
+  'privacy.back': 'На главную',
+
+  // --- Lignin pellets landing page ----------------------------------------
+  'nav.lignin': 'Лигниновые пеллеты',
+
+  'lignin.meta.title':
+    'Лигниновые пеллеты 8 мм (Big Bag {bigBagKg} кг) — {price}/т, высококалорийное биотопливо | KR Wood',
+  'lignin.meta.description':
+    'Купить лигниновые пеллеты 8 мм в Big Bag {bigBagKg} кг: {price}/т (с НСО {vat}%). Теплотворность {calorific}, зольность {ash}. Для промышленных котлов, ТЭЦ и производства. Поставки по Эстонии и ЕС.',
+  'lignin.meta.imageAlt':
+    'Горка лигниновых пеллет 8 мм на тёмном деревянном столе, рядом стеклянная банка с образцом',
+
+  'lignin.hero.badge': '8 мм · Big Bag 1000 кг',
+  'lignin.hero.title': 'Лигниновые пеллеты 8 мм (Big Bag 1000 кг) —',
+  'lignin.hero.titleAccent': 'биотопливо и промышленное сырьё',
+  'lignin.answer.text':
+    'KR-Wood OÜ продаёт высококалорийные лигниновые пеллеты диаметром 8 мм по цене {price} за тонну (включая НСО {vat}%) в промышленных мешках Big Bag по {bigBagKg} кг. Теплотворность гранул достигает {calorific} при зольности {ash} и влажности {moisture}. Отгрузка со склада в Лоо ({street}, у границы Таллинна) от 1 биг-бэга и оптовые поставки фурами по {min} тонны.',
+
+  'lignin.overview.eyebrow': 'О товаре',
+  'lignin.overview.title': 'Что такое лигниновые пеллеты',
+  'lignin.overview.p1':
+    'Лигнин — второй по распространённости органический полимер на Земле после целлюлозы. Он связывает растительные волокна и делает древесину жёсткой. Это возобновляемый продукт глубокой переработки древесины: его выделяют в целлюлозной промышленности и при биопереработке. Энергии в лигнине заметно больше, чем в целлюлозе, поэтому он ценен как топливо.',
+  'lignin.overview.p2':
+    'Возможно, вы уже пользуетесь лигнином, сами того не зная. В обычных древесных пеллетах он часто служит природным связующим вместо крахмала: от тепла и давления лигнин самой древесины размягчается, затем застывает и скрепляет гранулу. Синтетический клей не нужен. Здесь то же вещество собрано в отдельные пеллеты.',
+
+  'lignin.benefits.title': 'Главные преимущества',
+  'lignin.benefits.b1.title': 'Выше теплотворность',
+  'lignin.benefits.b1.text':
+    'В килограмме лигнина больше энергии, чем в целлюлозе, поэтому тонна даёт больше тепла, чем обычные древесные пеллеты.',
+  'lignin.benefits.b2.title': 'Готовы к большим объёмам',
+  'lignin.benefits.b2.text':
+    'Big Bag 1000 кг со стропами перевозит вилочный или телескопический погрузчик: не нужно поднимать мешки вручную и разбирать поддоны.',
+  'lignin.benefits.b3.title': 'Два назначения',
+  'lignin.benefits.b3.text':
+    'Один и тот же товар служит и твёрдым биотопливом, и сырьём для строительной, химической и сельскохозяйственной отраслей.',
+  'lignin.benefits.b4.title': 'Возобновляемый побочный продукт',
+  'lignin.benefits.b4.text':
+    'Лигнин получают из уже существующих промышленных потоков, а не из древесины, выращенной на топливо, поэтому нагрузка на леса не растёт.',
+
+  'lignin.audience.title': 'Кому подходят лигниновые пеллеты',
+  'lignin.audience.a1':
+    'промышленных твердотопливных и пеллетных котлов, ТЭЦ и котельных предприятий: больше энергии на тонну',
+  'lignin.audience.a2': 'асфальтовых и бетонных заводов: модификатор битума и пластификатор бетона',
+  'lignin.audience.a3': 'химических производств и биопереработки: исходное сырьё',
+  'lignin.audience.a4': 'сельского хозяйства и производителей кормов: сорбенты и улучшители почвы',
+  'lignin.limit.i1': 'бытовых каминов и печей',
+  'lignin.limit.i2':
+    'домашних пеллетных котлов: при зольности {ash} нужна горелка с механической очисткой',
+
+  'lignin.specs.title': 'Характеристики лигниновых пеллет',
+  'lignin.specs.subtitle':
+    'Один стандартный формат: мягкий контейнер Big Bag с грузоподъёмными стропами и нижним разгрузочным клапаном. К каждой партии можно запросить полный сертификат анализа.',
+  'lignin.row.packaging': 'Фасовка',
+  'lignin.row.origin': 'Сырьё',
+  'lignin.value.diameter': '8 мм',
+  'lignin.value.length': '10–40 мм',
+  'lignin.value.packaging': 'Big Bag 1000 кг',
+  'lignin.value.calorific': '≥ 5,0 кВт·ч/кг',
+  'lignin.value.moisture': '≤ 10 %',
+  'lignin.value.ash': '≤ 3 %',
+  'lignin.value.density': '≥ 600 кг/м³',
+  'lignin.value.origin': 'Древесный лигнин',
+  'lignin.specs.note':
+    'Значения типичны для этого класса. Точные данные подтверждает сертификат анализа, приложенный к партии.',
+
+  'lignin.apps.eyebrow': 'Не только отопление',
+  'lignin.apps.title': 'Где ещё применяют лигнин',
+  'lignin.apps.subtitle':
+    'Фенольная структура, способность связывать и водоотталкивающие свойства делают лигнин полезным сырьём далеко за пределами энергетики.',
+
+  'lignin.apps.roads.title': 'Дороги, асфальт и битум',
+  'lignin.apps.roads.lead':
+    'Самое быстрорастущее применение. В битуме и дорожных покрытиях лигнин частично заменяет нефтяное связующее и работает как антиоксидант.',
+  'lignin.apps.roads.i1': 'Повышает прочность и срок службы покрытия',
+  'lignin.apps.roads.i2': 'Защищает от трещин и замедляет старение битума',
+  'lignin.apps.roads.i3': 'Повышает стойкость к перепадам температуры и термическим нагрузкам',
+
+  'lignin.apps.concrete.title': 'Бетон и стройматериалы',
+  'lignin.apps.concrete.i1':
+    'Лигносульфонаты работают как пластификатор и повышают прочность бетона',
+  'lignin.apps.concrete.i2': 'Снижают потребность смеси в воде, сохраняя удобоукладываемость',
+  'lignin.apps.concrete.i3': 'Служат связующим при производстве плит и композитов',
+
+  'lignin.apps.agri.title': 'Сельское хозяйство и животноводство',
+  'lignin.apps.agri.i1': 'Энтеросорбенты для животных: связывают и выводят микотоксины из корма',
+  'lignin.apps.agri.i2':
+    'Удобрения и улучшители почвы: улучшают структуру, воздухообмен и удержание влаги',
+  'lignin.apps.agri.i3': 'Агрохимия: диспергатор в составе пестицидов',
+
+  'lignin.apps.chem.title': 'Химическая промышленность',
+  'lignin.apps.chem.i1': 'Производство ванилина',
+  'lignin.apps.chem.i2': 'Пластики и смолы: замена токсичного фенола',
+  'lignin.apps.chem.i3': 'Сырьё для углеродного волокна',
+  'lignin.apps.chem.i4': 'Активированный уголь',
+
+  'lignin.apps.oil.title': 'Нефтедобыча и металлургия',
+  'lignin.apps.oil.i1': 'Добавка в буровые растворы',
+  'lignin.apps.oil.i2': 'Связующее в формовочных смесях',
+
+  'lignin.apps.eco.title': 'Экология и ликвидация разливов',
+  'lignin.apps.eco.i1':
+    'Ликвидация разливов нефти: лигнин работает как гидрофобный сорбент и связывает углеводороды в воде и почве',
+
+  'lignin.faq.eyebrow': 'Вопросы и ответы',
+  'lignin.faq.title': 'Лигниновые пеллеты: частые вопросы',
+  'lignin.faq.q1': 'Чем лигниновые пеллеты отличаются от обычных древесных?',
+  'lignin.faq.a1':
+    'Они калорийнее: {calorific} против {pelletCalorific} у древесных пеллет ENplus A1. Зато золы больше: {ash} против {pelletAsh}. Лигниновые пеллеты продаются только в Big Bag {bigBagKg} кг и служат не только топливом, но и промышленным сырьём.',
+  'lignin.faq.q2': 'Подойдут ли лигниновые пеллеты для частного дома?',
+  'lignin.faq.a2':
+    'Обычно нет. При зольности {ash} горелке нужна механическая очистка, а она бывает у промышленного оборудования. Для дома берите древесные пеллеты 6 мм, для дровяной печи — торфяной брикет.',
+  'lignin.faq.q3': 'Как устроен Big Bag {bigBagKg} кг?',
+  'lignin.faq.a3':
+    'Это мягкий контейнер с грузоподъёмными стропами и нижним разгрузочным клапаном. Его поднимают погрузчиком или манипулятором, а пеллеты высыпают через клапан прямо в бункер.',
+  'lignin.faq.q4': 'Можно ли купить лигниновые пеллеты оптом?',
+  'lignin.faq.a4':
+    'Да, полными фурами от {min} тонн: по Эстонии, странам Балтии и ЕС, с сертификатом анализа на каждую партию. Оптовая цена по запросу. В розницу отпускаем от 1 Big Bag: {price} {perTon}. {vatNote}',
+  'lignin.faq.q5': 'Где применяют лигнин, кроме отопления?',
+  'lignin.faq.a5':
+    'В дорожном битуме он работает как модификатор и замедляет старение, в бетоне — как пластификатор. Из лигнина делают сорбенты, ванилин, смолы, углеродное волокно и улучшители почвы, его добавляют в буровые растворы и применяют при ликвидации разливов нефти.',
+  'lignin.faq.q6': '',
+  'lignin.faq.a6': '',
+  'lignin.faq.q7': '',
+  'lignin.faq.a7': '',
+
+  // --- Peat briquettes landing page ----------------------------------------
+  'nav.peat': 'Торфяной брикет',
+
+  'peat.meta.title':
+    'Торфяной брикет в Таллинне — купить поддон {peatPalletKg} кг ({price}) с доставкой | KR Wood',
+  'peat.meta.description':
+    'Купить торфяной брикет в Таллинне и Эстонии: {price}/т (с НСО {vat}%), поддон {peatPalletKg} кг ({packs}). Теплотворность {calorific}, тление {burn}. Самовывоз в Лоо ({street}) и доставка.',
+
+  'peat.hero.title': 'Торфяной брикет в Таллинне и Эстонии —',
+  'peat.hero.titleAccent': 'поддон 1000 кг',
+  'peat.answer.text':
+    'KR-Wood OÜ продаёт прессованный торфяной брикет в Таллинне и по всей Эстонии по цене {price} за тонну (включая НСО {vat}%) на поддоне {peatPalletKg} кг ({packs}). Теплотворность топлива — {calorific}, а время длительного тления — {burn}. Забрать брикет можно самовывозом со склада в Лоо ({street}, у границы Таллинна) или заказать доставку с разгрузкой по Таллинну, Харьюмаа и всей Эстонии.',
+
+  'peat.row.form': 'Форма',
+  'peat.row.burn': 'Время горения',
+  'peat.row.availability': 'Наличие',
+  'peat.row.pallet': 'Поддон',
+  'peat.row.equiv': 'Энергия 1 тонны',
+  'peat.value.material': '100% фрезерный торф',
+  'peat.value.form': 'Прессованный брикет без клея и химических добавок',
+  'peat.value.calorific': '≈ 4,2 кВт·ч/кг',
+  'peat.value.moisture': '≤ 20 %',
+  'peat.value.burn': 'до 8 часов',
+  'peat.value.woodCalorific': '≈ 4,6 кВт·ч/кг',
+  'peat.value.packaging': '96 упаковок, всего 1000 кг',
+  'peat.value.palletWeight': '1000 кг',
+  'peat.fact.pallet': '96 упаковок на поддоне',
+  'peat.value.gas': '9,3 кВт·ч/м³',
+  'peat.value.equiv': '450–500 м³',
+
+  'peat.equiv.eyebrow': 'Содержание энергии',
+  'peat.equiv.from': '1 тонна торфяного брикета',
+  'peat.equiv.to': 'природного газа',
+  'peat.equiv.note':
+    'По низшей теплоте сгорания: торфяной брикет {calorific} (влажность {moisture}), природный газ {gas}. Чем суше брикет, тем ближе к верхней границе.',
+
+  'peat.about.eyebrow': 'О товаре',
+  'peat.about.title': 'Что такое торфяной брикет и как он горит?',
+  'peat.about.lead':
+    'Торфяной брикет — твёрдое топливо из фрезерного торфа: торф сушат до низкой влажности и прессуют под высоким давлением без клея и других связующих. Сначала он горит коротким пламенем, затем часами тлеет и ровно отдаёт тепло.',
+  'peat.about.made.title': 'Как делают торфяной брикет',
+  'peat.about.made.text':
+    'Торф — частично разложившиеся растения, которые тысячелетиями накапливались в болотах. Для брикета верхний слой осушенного болота фрезеруют в мелкую крошку, сушат сначала в поле, потом на заводе и прессуют. Под давлением и нагревом частицы связывают природные вещества самого торфа, поэтому брикет держит форму без добавок. Он намного плотнее рассыпного торфа и дров: в каждой упаковке и в каждом кубометре склада больше энергии.',
+  'peat.about.burn.title': 'Как горит торфяной брикет',
+  'peat.about.burn.text':
+    'Сначала из брикета выходят летучие газы и сгорают коротким ярким пламенем. Потом остаётся слой углей, который медленно прогорает снаружи внутрь: это и есть долгая фаза, ровно греющая печь или котёл. Брикет плотный и однородный, поэтому долго держит форму, а тепло идёт без скачков. Если после пламени прикрыть подачу воздуха, полная топка тлеет несколько часов: по данным производителей, до 8 часов, в зависимости от печи и тяги.',
+  'peat.about.use.title': 'Как топить торфяным брикетом',
+  'peat.about.use.text':
+    'Разожгите огонь щепой или парой поленьев и добавляйте брикеты, когда в топке появятся угли. Укладывайте их неплотно, чтобы проходил воздух, а когда пламя утихнет, прикройте заслонку: чем меньше воздуха, тем дольше горение. Брикет подходит для печей, плит, закрытых каминных топок и твердотопливных котлов, рассчитанных на дрова или уголь. Для пеллетной горелки он не годится.',
+
+  'peat.benefits.title': 'Преимущества торфяного брикета',
+  'peat.benefits.b1.title': 'Горит долго',
+  'peat.benefits.b1.text':
+    'Одна закладка тлеет часами (по данным производителей, до 8 часов): печь можно заполнить вечером, и дом останется тёплым до утра.',
+  'peat.benefits.b2.title': 'Без резкого запаха угля',
+  'peat.benefits.b2.text':
+    'В отличие от каменного угля, торфяной брикет горит без тяжёлого и едкого запаха дыма.',
+  'peat.benefits.b3.title': 'Мало серы',
+  'peat.benefits.b3.text':
+    'Серы в торфе намного меньше, чем в большинстве сортов каменного угля. Меньше серы — меньше едких отложений, а это щадит котёл, печь и дымоход.',
+  'peat.benefits.b4.title': 'Зола пригодится в саду',
+  'peat.benefits.b4.text':
+    'Зола богата минералами и щелочная. Остывшую золу можно тонким слоем рассыпать на грядках и газоне как удобрение и улучшитель почвы, если вместе с брикетом не сжигали ничего другого.',
+  'peat.benefits.b5.title': 'Много тепла в малом объёме',
+  'peat.benefits.b5.text':
+    'Тонна торфяного брикета даёт примерно столько же тепла, сколько {equiv} природного газа. При том же тепле плотный брикет занимает на складе меньше места, чем дрова.',
+
+  'peat.uses.eyebrow': 'Применение',
+  'peat.uses.title': 'Где использовать торфяной брикет',
+  'peat.uses.subtitle':
+    'Везде, где топка рассчитана на дрова или уголь: от частного дома до промышленной котельной.',
+  'peat.uses.home.title': 'Дом, дача и баня',
+  'peat.uses.home.lead':
+    'Хорошее топливо для частных домов и дач, особенно на ночь, когда важно долгое и ровное горение, а не быстрое пламя.',
+  'peat.uses.home.i1': 'Дровяные печи и кухонные плиты',
+  'peat.uses.home.i2': 'Закрытые каминные топки',
+  'peat.uses.home.i3': 'Банные печи и твердотопливные котлы',
+  'peat.uses.industry.title': 'Предприятия',
+  'peat.uses.industry.lead': 'Распространённое твёрдое топливо там, где есть своя котельная:',
+  'peat.uses.industry.i1': 'Птицефабрики',
+  'peat.uses.industry.i2': 'Теплицы',
+  'peat.uses.industry.i3': 'Кирпичные и цементные заводы',
+  'peat.uses.industry.i4': 'Молочные и консервные заводы',
+  'peat.uses.industry.i5': 'Бассейны и аквацентры',
+  'peat.uses.industry.i6': 'Промышленные и районные котельные',
+  'peat.uses.industry.i7': 'Тепловые электростанции',
+  'peat.limit.i1':
+    'автоматических пеллетных горелок и пеллетных каминов: им нужны пеллеты 6 или 8 мм',
+
+  'peat.specs.title': 'Характеристики торфяного брикета',
+  'peat.specs.subtitle':
+    'Типичные значения для торфяного брикета. Данные конкретной партии запросите вместе с ценой.',
+  'peat.specs.note':
+    'Теплотворность и влажность — справочные значения для торфяного брикета из эстонской методики расчёта энергоэффективности зданий. Время горения зависит от печи и тяги.',
+
+  'peat.ash.eyebrow': 'После топки',
+  'peat.ash.title': 'Что делать с золой?',
+  'peat.ash.lead':
+    'Торфяной брикет оставляет больше золы, чем древесный, и это стоит учитывать. Остывшая зола богата кальцием и сильнощелочная: в саду она работает прежде всего как известь, а в меру — и как удобрение.',
+  'peat.ash.s1.title': 'Дайте золе безопасно остыть',
+  'peat.ash.s1.text':
+    'Соберите золу в металлическое ведро с крышкой и вынесите на улицу, на негорючую поверхность, подальше от стен и поленницы. Зола может тлеть ещё несколько дней: пока она не остыла полностью, не пересыпайте её в пластик, в мусорный мешок или к бумаге.',
+  'peat.ash.s2.title': 'Используйте в саду',
+  'peat.ash.s2.text':
+    'Рассыпьте остывшую золу тонким слоем на кислую почву: на газон, под плодовые деревья, на капустную грядку и клумбы. Или добавляйте тонкими слоями в компост. Лучшее время — весна. До этого держите золу сухой: дождь вымывает питательные вещества. Зола едкая, поэтому работайте в перчатках и не рассыпайте её на ветру.',
+  'peat.ash.s3.title': 'Куда не сыпать',
+  'peat.ash.s3.text':
+    'Под растения, которые любят кислую почву (черника, клюква, рододендроны, вереск), на картофельную грядку перед посадкой (зола способствует парше) и на почву с pH 7 и выше. Не смешивайте золу со свежим навозом и азотными удобрениями. Не используйте её вовсе, если в топке горели уголь, крашеное дерево, пластик или глянцевая бумага.',
+  'peat.ash.s4.title': 'Если зола осталась',
+  'peat.ash.s4.text':
+    'Зимой холодной золой можно посыпать скользкую дорожку. Остальное сдайте по правилам обращения с отходами вашего самоуправления.',
+  'peat.ash.table.title': 'Состав золы',
+  'peat.ash.table.lead':
+    'Лабораторный анализ производителя: зола после сжигания торфяного брикета. Выделяются кальций ({calcium}) и высокий pH ({ph}); калия и азота мало.',
+  'peat.ash.table.note': 'Это данные производителя, от партии к партии они могут отличаться.',
+  'peat.ash.row.ash': 'Зольность',
+  'peat.ash.row.organic': 'Органическое вещество',
+  'peat.ash.row.carbon': 'Общий углерод (C)',
+  'peat.ash.row.nitrogen': 'Общий азот (N)',
+  'peat.ash.row.phosphorus': 'Общий фосфор (P₂O₅)',
+  'peat.ash.row.potassium': 'Общий калий (K₂O)',
+  'peat.ash.row.calcium': 'Кальций (Ca)',
+  'peat.ash.row.magnesium': 'Магний (Mg)',
+  'peat.ash.row.copper': 'Медь (Cu)',
+  'peat.ash.row.zinc': 'Цинк (Zn)',
+  'peat.ash.row.cobalt': 'Кобальт (Co)',
+  'peat.ash.row.nickel': 'Никель (Ni)',
+  'peat.ash.row.manganese': 'Марганец (Mn)',
+  'peat.ash.row.ph': 'pH',
+
+  'peat.faq.eyebrow': 'Вопросы и ответы',
+  'peat.faq.title': 'Торфяной брикет: частые вопросы',
+  'peat.faq.q1': 'Где купить торфяной брикет в Таллинне и сколько стоит 1 поддон?',
+  'peat.faq.a1':
+    'У KR-Wood OÜ: склад в Лоо ({street}), в 3 минутах от границы Таллинна и Ласнамяэ. Поддон {peatPalletKg} кг ({packs}) стоит {peatPalletPrice}. {vatNote} Его можно забрать самому ({hours}) или заказать с доставкой по Таллинну, Харьюмаа и всей Эстонии.',
+  'peat.faq.q2': 'Сколько часов горит и тлеет торфяной брикет?',
+  'peat.faq.a2':
+    'Если прикрыть подачу воздуха, полная топка тлеет {burn} — удобно заложить на ночь. Теплотворность — {calorific}. Точное время зависит от печи, тяги и количества брикета.',
+  'peat.faq.q3': 'Подходит ли торфяной брикет для пеллетного котла?',
+  'peat.faq.a3':
+    'Нет. Автоматическая горелка подаёт топливо шнеком и рассчитана на гранулы. Торфяной брикет закладывают вручную: в печь, плиту, закрытую каминную топку или твердотопливный котёл. Для автоматических котлов берите пеллеты 6 или 8 мм.',
+  'peat.faq.q4': 'Можно ли купить торфяной брикет оптом полной фурой?',
+  'peat.faq.a4':
+    'Да, от {min} тонн: доставляем по Эстонии и странам Балтии. Цену на полную фуру называем по запросу.',
+  'peat.faq.q5': 'Торфяной брикет, древесный брикет или дрова: что выбрать?',
+  'peat.faq.a5':
+    'Торфяной брикет тлеет дольше и ровнее, поэтому его закладывают на ночь. Древесный брикет чуть калорийнее ({woodCalorific} против {calorific}), горит быстрее и жарче, и золы от него меньше. Дрова при том же тепле занимают больше места. Остывшую золу торфяного брикета можно в меру использовать в саду: она раскисляет почву.',
+  'peat.faq.q6': '',
+  'peat.faq.a6': '',
+  'peat.faq.q7': '',
+  'peat.faq.a7': '',
+
+  'peat.faq.q8': '',
+  'peat.faq.a8': '',
+
+  'specs.peat.desc':
+    'Для печей и твердотопливных котлов: высушенный и спрессованный под высоким давлением торф горит долго и ровно, всю ночь.',
+  'specs.peat.badge': 'Долгое тепло',
+  'contact.quote.prefill': 'Прошу прислать цену: {product}.',
+  'calc.eyebrow': 'Калькулятор заказа',
+  'calc.title': 'Рассчитайте свой заказ',
+  'calc.subtitle':
+    'Выберите топливо, фасовку и количество — сразу увидите общий вес, число упаковок и примерное количество тепла.',
+  'calc.fuel': 'Топливо',
+  'calc.quantity': 'Количество (поддоны / Big Bag)',
+  'calc.less': 'Меньше',
+  'calc.more': 'Больше',
+  'calc.result.title': 'Ваш заказ',
+  'calc.result.weight': 'Общий вес',
+  'calc.result.packs': 'Упаковок',
+  'calc.result.energy': 'Тепловая энергия',
+  'calc.result.energyNote': 'Примерно, по теплотворности',
+  'calc.truck': 'Полная фура (24 т)',
+  'calc.unit.bags': '{n} мешков',
+  'calc.unit.bigbags': '{n} Big Bag',
+  'calc.unit.packs': '{n} уп.',
+  'calc.cta': 'Запросить цену на это количество',
+  'calc.summary': '{quantity} {format}: всего {weight} кг ({packs}).',
+  'calc.noscript': 'Калькулятору нужен JavaScript. Напишите нам — посчитаем.',
+};
+
+/* -------------------------------------------------------------------------- */
 /* English — /en/                                                             */
 /* -------------------------------------------------------------------------- */
 
 const en: Dictionary = {
   'meta.title': 'Premium Wood Pellets ENplus A1 | KR Wood Estonia',
   'meta.description':
-    'ENplus A1 certified wood pellets, 6 mm and 8 mm. High heat output, low ash, 100% natural softwood. Delivery across Estonia and export to any country.',
+    'ENplus A1 wood pellets, 6 and 8 mm, lignin pellets and peat briquettes from 1 pallet. Warehouse in Loo by Tallinn, delivery across Estonia, export by the truck.',
   'meta.ogAlt': 'KR Wood premium wood pellets',
 
   'a11y.skipToContent': 'Skip to main content',
@@ -746,6 +1606,15 @@ const en: Dictionary = {
   'a11y.chooseLanguage': 'Choose language',
   'a11y.backToTop': 'Back to top',
   'a11y.homepage': 'KR Wood — homepage',
+
+  // --- Shared labels and units ---------------------------------------------
+  'breadcrumb.home': 'Home',
+  'answer.title': 'In short',
+  'unit.mm': 'mm',
+  'unit.kg': 'kg',
+  'unit.t': 't',
+  'unit.kwh': 'kWh',
+  'unit.mgkg': 'mg/kg',
 
   'nav.features': 'Benefits',
   'nav.specs': 'Products',
@@ -757,7 +1626,7 @@ const en: Dictionary = {
   'hero.title': 'Premium Wood Pellets',
   'hero.titleAccent': 'For Your Home',
   'hero.subtitle':
-    '100% natural softwood with no glues or chemical additives. High heat output, low ash content and consistent quality — warmth that saves both your money and the environment.',
+    '100% natural softwood with no glues or chemical additives. We sell retail from 1 pallet and wholesale by the full truck from {min} tonnes: collect in Loo, at the Tallinn city limits, or get delivery anywhere in Estonia and beyond.',
   'hero.ctaPrimary': 'Order now',
   'hero.ctaSecondary': 'View products',
   'hero.ctaB2b': 'Wholesale for businesses',
@@ -797,18 +1666,16 @@ const en: Dictionary = {
   'specs.d6.desc': 'The universal choice for domestic boilers, pellet stoves and smaller systems.',
   'specs.d6.badge': 'Most popular',
   'nav.pellet6': '6 mm pellets',
+  'nav.pellet8': '8 mm pellets',
+  'category.woodPellets': 'Wood pellets',
   'specs.more': 'See details',
   'pellet6.meta.title': '6 mm Wood Pellets ENplus A1 — Delivery in Estonia | KR Wood',
   'pellet6.meta.description':
-    'ENplus A1 wood pellets, 6 mm, for domestic boilers, pellet stoves and smaller systems. ≥ 4.9 kWh/kg, ash ≤ 0.5 %. Delivery across Estonia or collect in Loo.',
+    '6 mm ENplus A1 wood pellets for home boilers and pellet stoves: {price} per tonne from 1 pallet, ash {ash}. Delivery in Tallinn and Estonia or collect in Loo.',
+  'pellet6.hero.title': '6 mm pellets',
   'pellet6.hero.titleAccent': 'For home boilers and pellet stoves',
-  'pellet6.hero.lead':
-    '100% natural softwood with no glues or chemical additives. ENplus A1 quality, high heat output and low ash content — the universal pellet for domestic boilers, pellet stoves and smaller systems.',
-  'pellet6.hero.ctaPrimary': 'Request a quote',
-  'pellet6.hero.ctaSecondary': 'See specifications',
-  'pellet6.answer.title': 'The short answer',
   'pellet6.answer.text':
-    '6 mm ENplus A1 pellets are the universal choice for domestic boilers, pellet stoves and smaller systems. The price is {price} {perTon} (wholesale price, for orders from {min} tonnes). {vatNote} Calorific value {calorific}, ash content {ash}. We deliver across Estonia and the Baltics, or you can collect from our warehouse in Loo.',
+    'KR-Wood OÜ sells certified ENplus® A1 wood pellets, 6 mm, at {price} per tonne including {vat}% VAT: in {bagKg} kg bags on a pallet ({bags}, {palletKg} kg) or in a {bigBagKg} kg Big Bag. The calorific value is {calorific} and the ash content {ash}. Collect from our warehouse in Loo ({street}, at the Tallinn city limits) or order delivery in Tallinn, Harju County and across Estonia; full trucks of {min} tonnes go to the Baltics and the rest of Europe.',
   'pellet6.overview.eyebrow': 'The product',
   'pellet6.overview.title': '6 mm pellets in ENplus A1 quality',
   'pellet6.overview.p1':
@@ -818,6 +1685,12 @@ const en: Dictionary = {
   'pellet6.benefits.title': 'Why choose 6 mm pellets',
   'pellet6.specs.title': '6 mm pellet specifications',
   'pellet6.specs.subtitle': 'ENplus A1 class figures, packaging and the price per tonne.',
+  'pellet6.fit.title': 'Where to use 6 mm pellets',
+  'pellet6.fit.i1': 'Domestic pellet boilers',
+  'pellet6.fit.i2': 'Pellet stoves',
+  'pellet6.fit.i3': 'Automatic pellet burners',
+  'pellet6.fit.i4': 'Heating systems in private houses',
+  'pellet6.limit.i1': 'Boilers whose manufacturer specifies 8 mm pellets',
   'pellet6.compare.title': '6 mm or 8 mm pellets?',
   'pellet6.compare.lead':
     'Both are the same ENplus A1 quality — the same calorific value, ash and moisture content. The difference is the diameter and what it is used for.',
@@ -832,7 +1705,7 @@ const en: Dictionary = {
     'The 6 mm diameter is the universal choice for domestic boilers, pellet stoves and smaller systems. The right diameter is set by your appliance manufacturer, so check the manual for the pellet it recommends before you buy.',
   'pellet6.faq.q2': 'How much do 6 mm pellets cost?',
   'pellet6.faq.a2':
-    '6 mm ENplus A1 pellets cost {price} {perTon} (wholesale price, for orders from {min} tonnes). {vatNote} For an exact quote, tell us the quantity, the packaging and the delivery address.',
+    '6 mm ENplus A1 pellets cost {price} {perTon}, the retail price from 1 pallet or Big Bag. {vatNote} A pallet of {bagKg} kg bags ({palletKg} kg) costs {palletPrice}, a {bigBagKg} kg Big Bag {bigBagPrice}. From {min} tonnes (a full truck) we quote a wholesale price.',
   'pellet6.faq.q3': 'What is the difference between 6 mm and 8 mm pellets?',
   'pellet6.faq.a3':
     'The quality is the same: ENplus A1, a calorific value of {calorific}, ash content of {ash} and moisture content of {moisture}. The difference is the diameter: 6 mm suits domestic boilers, pellet stoves and smaller systems; 8 mm suits larger boiler houses, industrial burners and high-volume consumption.',
@@ -841,14 +1714,63 @@ const en: Dictionary = {
     '15 kg bags on pallets (65 bags, 975 kg per pallet, shrink-wrapped and weatherproof) or a 1000 kg Big Bag with lifting loops and a bottom discharge spout. The bags suit private households; the Big Bag is the most economical way to store larger volumes.',
   'pellet6.faq.q5': 'Where do you deliver 6 mm pellets?',
   'pellet6.faq.a5':
-    'We deliver throughout Estonia, Tallinn and Harju County included, and the Baltics, and export by container and full truckload (24 t) to any country. You can also collect from our warehouse in Loo, just outside Tallinn.',
+    'We deliver with unloading in Tallinn (Lasnamäe included), Maardu, Viimsi, the Rae and Jõelähtme municipalities, all of Harju County and the rest of Estonia, from 1 pallet. You can also collect from our warehouse in Loo ({street}), 3 minutes from the Tallinn city limits. Full trucks (24 t) and containers go to the Baltics and any other country.',
   'pellet6.faq.q6': 'Do the pellets contain additives?',
   'pellet6.faq.a6':
     'No. The pellets are pressed from fresh softwood sawdust (pine, spruce) with no glues, binding agents or chemical additives — a 100% natural, renewable fuel.',
-  'pellet6.cta.title': 'Need 6 mm pellets?',
-  'pellet6.cta.text':
-    'Tell us the quantity, packaging and delivery address you need, and we will come back to you with a price quote within one business day.',
-  'pellet6.cta.button': 'Request a quote',
+
+  // --- 8 mm pellets page (shares the 6 mm page’s component) -----------------
+  'pellet8.meta.title': '8 mm Wood Pellets ENplus A1 for Boiler Houses | KR Wood',
+  'pellet8.meta.description':
+    'ENplus A1 wood pellets, 8 mm, for high-output boilers and boiler houses: {price} per tonne incl. VAT, in {bagKg} kg bags or Big Bags. Warehouse in Loo, by Tallinn.',
+  'pellet8.hero.title': '8 mm pellets',
+  'pellet8.hero.titleAccent': 'For high-output boilers and boiler houses',
+  'pellet8.answer.text':
+    'KR-Wood OÜ supplies 8 mm ENplus® A1 wood pellets in Tallinn and across Estonia at {price} per tonne including {vat}% VAT, in {bagKg} kg bags ({palletKg} kg per pallet) or a {bigBagKg} kg Big Bag. Pressed from 100% softwood, they give {calorific} with {ash} ash. We sell from 1 pallet at our warehouse in Loo ({street}) and deliver with unloading; full trucks of {min} tonnes go to the Baltics and the rest of Europe.',
+  'pellet8.overview.title': '8 mm pellets in ENplus A1 quality',
+  'pellet8.overview.p1':
+    'It is the same wood in a larger size: fresh softwood sawdust (pine, spruce) pressed with no glues, binding agents or chemical additives. The class is ENplus A1, the highest level of the European wood pellet quality certificate.',
+  'pellet8.overview.p2':
+    'The thicker pellet is for equipment whose auger and burner are built around it: high-output boilers, modular boiler houses and industrial burners. Check the burner’s data sheet before you buy; it states the permitted diameter.',
+  'pellet8.benefits.title': 'Why boiler houses choose 8 mm',
+  'pellet8.benefits.b1.title': 'The same heat as 6 mm',
+  'pellet8.benefits.b1.text':
+    'A calorific value of {calorific}. The diameter does not change it, so there is no fuel use to recalculate.',
+  'pellet8.benefits.b2.title': 'Fewer stops for cleaning',
+  'pellet8.benefits.b2.text':
+    'Ash content of {ash}: the burner and heat exchanger stay clean for longer and there is little ash to take away.',
+  'pellet8.benefits.b3.title': 'Easy to load in volume',
+  'pellet8.benefits.b3.text':
+    'A {bigBagKg} kg Big Bag travels by its lifting loops on a forklift and empties through the bottom spout straight into the hopper.',
+  'pellet8.benefits.b4.title': 'An even feed',
+  'pellet8.benefits.b4.text':
+    'ENplus A1 means an even diameter, high density and few fines, so the auger feeds the fuel smoothly.',
+  'pellet8.specs.title': '8 mm pellet specifications',
+  'pellet8.fit.title': 'Where to use 8 mm pellets',
+  'pellet8.fit.i1': 'High-output domestic and commercial pellet boilers',
+  'pellet8.fit.i2': 'Modular boiler houses',
+  'pellet8.fit.i3': 'Industrial boiler houses with burners built for 8 mm',
+  'pellet8.limit.i1': 'Pellet stoves and burners built for 6 mm',
+  'pellet8.compare.title': '8 mm or 6 mm pellets?',
+  'pellet8.compare.lead':
+    'Calorific value, ash and moisture are the same. The equipment decides: the size of the auger and the diameter the burner’s data sheet permits.',
+  'pellet8.compare.link': 'See 6 mm pellets',
+  'pellet8.faq.title': '8 mm pellets: frequently asked questions',
+  'pellet8.faq.q1': 'How do 8 mm pellets differ from 6 mm?',
+  'pellet8.faq.a1':
+    'Only in diameter. Both are ENplus A1: calorific value {calorific}, ash content {ash}, moisture content {moisture}. The 8 mm size is for high-output boilers and boiler houses, the 6 mm size for home boilers and pellet stoves.',
+  'pellet8.faq.q2': 'How much do 8 mm pellets cost and how are they packed?',
+  'pellet8.faq.a2':
+    '8 mm pellets cost {price} {perTon}, the retail price from 1 pallet or Big Bag. {vatNote} A pallet of {bagKg} kg bags ({bags}, {palletKg} kg) costs {palletPrice}, a {bigBagKg} kg Big Bag {bigBagPrice}.',
+  'pellet8.faq.q3': 'How do I get 8 mm pellets: delivery or collection?',
+  'pellet8.faq.a3':
+    'Either way. Collect from our warehouse in Loo ({street}), a 3-minute drive from the Tallinn city limits and Lasnamäe, {hours}. We also deliver in Tallinn, Harju County and across Estonia and unload. To other countries we ship full trucks of {min} tonnes.',
+  'pellet8.faq.q4': 'Do you sell 8 mm pellets wholesale?',
+  'pellet8.faq.a4':
+    'Yes, by the full truck from {min} tonnes: to Estonia, the Baltics and the rest of the EU, with a quality certificate for every batch. The wholesale price is on request.',
+  'pellet8.faq.q5': 'How do I know whether my boiler needs 8 mm?',
+  'pellet8.faq.a5':
+    'Look in the data sheet of the boiler or burner: the manufacturer states the permitted diameter there. If it says 6 mm, 8 mm pellets will not do, as the auger may jam. If you have no data sheet, ask the boiler’s manufacturer or seller.',
   'specs.d8.title': '8 mm pellets',
   'specs.d8.desc': 'Suited to larger boiler houses, industrial burners and high-volume consumption.',
   'specs.d8.badge': 'Industrial',
@@ -878,12 +1800,19 @@ const en: Dictionary = {
   'specs.value.moisture': '≤ 8 %',
   'specs.value.density': '≥ 650 kg/m³',
   'specs.value.fines': '≤ 1 %',
+  'specs.row.retailPrice': 'Retail price',
+  'specs.row.wholesalePrice': 'Wholesale price',
+  'specs.value.retail': '{price} {perTon}, incl. {vat}% VAT',
+  'specs.value.wholesale': 'On request, from {min} tonnes (a full truck)',
 
   'price.label': 'Price',
   'price.perTon': 'per tonne',
   'price.vatIncluded': 'Includes {vat}% Estonian VAT',
   'price.netLabel': 'excl. VAT',
-  'price.wholesaleNote': 'Wholesale price valid for orders from {min} tonnes',
+  'price.wholesaleNote': 'Wholesale from {min} tonnes: price on request',
+  'price.retail.palletOrBigbag': 'Retail price from 1 pallet or Big Bag',
+  'price.retail.bigbag': 'Retail price from 1 Big Bag',
+  'price.retail.pallet': 'Retail price from 1 pallet',
 
   'packaging.eyebrow': 'Packaging',
   'packaging.title': 'Packaging and delivery',
@@ -903,11 +1832,40 @@ const en: Dictionary = {
   'packaging.bigbag.spec3': 'Bottom discharge spout',
   'packaging.delivery.title': 'Delivery and export',
   'packaging.delivery.desc':
-    'Delivery throughout Estonia, including Tallinn and Harju County, and the Baltics — or collect from our warehouse in Loo, just outside Tallinn. We also export by container and full truckload to any country.',
-  'packaging.delivery.spec1': 'Estonia-wide delivery',
+    'Delivery with unloading in Tallinn (Lasnamäe included), Harju County and across Estonia, from 1 pallet. Or collect from our warehouse in Loo, 3 minutes from the Tallinn city limits. Full trucks and containers go to the Baltics and any other country.',
+  'packaging.delivery.spec1': 'Tallinn, Harju County and all of Estonia',
   'packaging.delivery.spec2': 'Export worldwide',
   'packaging.delivery.spec3': 'Full truckloads, 24 t',
   'packaging.cta': 'Request a price quote',
+
+  // --- Where a product fits, fuel comparison, pickup and delivery -----------
+  'fit.yes': 'Suitable for',
+  'fit.no': 'Not suitable for',
+  'fit.limit.woodStoves':
+    'Wood stoves and fireplaces without a pellet burner: peat briquettes suit those',
+  'compare.eyebrow': 'Comparison',
+  'compare.title': 'Compare the four fuels',
+  'compare.lead':
+    'Pellets, lignin and peat briquettes in one table: price, packaging, heat and the right equipment. Prices are retail, from 1 pallet or Big Bag.',
+  'compare.col.fuel': 'Fuel',
+  'compare.col.price': 'Price (incl. {vat}% VAT)',
+  'compare.col.use': 'Suitable equipment',
+  'compare.peatAsh': 'Higher than pellets',
+  'compare.use.pellet6': 'Domestic pellet boilers, pellet stoves, automatic burners',
+  'compare.use.pellet8': 'High-output pellet boilers, modular and industrial boiler houses',
+  'compare.use.lignin': 'Industrial solid-fuel and pellet boilers, CHP plants',
+  'compare.use.peat': 'Wood stoves and cookers, closed fireplace inserts, solid-fuel boilers',
+  'local.eyebrow': 'Warehouse and delivery',
+  'local.title': 'Collect at the Tallinn city limits (Loo) or get delivery across Harju County',
+  'local.pickup.title': 'Collect it yourself',
+  'local.pickup.text':
+    '{street}, Loo: a 3-minute drive from the Tallinn city limits and the Lasnamäe district. From 1 pallet or Big Bag, {hours}.',
+  'local.delivery.title': 'Delivery with unloading',
+  'local.delivery.text':
+    'We deliver in Tallinn, Maardu, Viimsi, the Rae and Jõelähtme municipalities, all of Harju County and the rest of Estonia, and unload with a tail lift and pallet jack or from a crane truck.',
+  'local.wholesale.title': 'Wholesale by the truck',
+  'local.wholesale.text':
+    'From {min} tonnes to Estonia, the Baltics and the rest of the EU, with a quality certificate for every batch. Wholesale price on request.',
 
   'faq.eyebrow': 'FAQ',
   'faq.title': 'Frequently asked questions about wood pellets',
@@ -926,7 +1884,7 @@ const en: Dictionary = {
     'ENplus is the European quality certification for wood pellets, and A1 is its highest quality class. It means a consistent diameter, high density, low ash and minimal fines — pellets that burn cleanly and keep the boiler and chimney clean.',
   'faq.q3': 'How much do wood pellets cost?',
   'faq.a3':
-    'ENplus A1 wood pellets cost {price6} {perTon} in 6 mm (wholesale price, for orders from {min} tonnes) and {price8} {perTon} in 8 mm. {vatNote} For an exact quote, tell us the quantity, the packaging and the delivery address.',
+    'ENplus A1 wood pellets cost {price6} {perTon} in 6 mm and {price8} {perTon} in 8 mm, the retail price from 1 pallet or Big Bag. {vatNote} From {min} tonnes (a full truck) we quote a wholesale price. For an exact quote, tell us the quantity, the packaging and the delivery address.',
   'faq.q4': 'Should I buy 15 kg bags or a Big Bag?',
   'faq.a4':
     '15 kg bags come on pallets: 65 bags, 975 kg per pallet, shrink-wrapped and weatherproof. They are easy to handle and store, which makes them ideal for private households. The 1000 kg Big Bag has lifting loops and a bottom discharge spout, and is the most economical way to store larger volumes.',
@@ -935,7 +1893,7 @@ const en: Dictionary = {
     'Keep pellets dry: moisture damages pellets and lowers their calorific value. Our pallets are shrink-wrapped and weatherproof, but opened bags and Big Bags are best kept indoors or under a roof.',
   'faq.q6': 'Where do you deliver wood pellets?',
   'faq.a6':
-    'We deliver throughout Estonia, Tallinn and Harju County included, and the Baltics, and export by container and full truckload (24 t) to any country. You can also collect from our warehouse in Loo, just outside Tallinn.',
+    'We deliver with unloading in Tallinn (Lasnamäe included), all of Harju County and the rest of Estonia, from 1 pallet. You can also collect from our warehouse in Loo ({street}), 3 minutes from the Tallinn city limits. Full trucks (24 t) and containers go to the Baltics and any other country.',
   'faq.q7': 'Do the pellets contain additives?',
   'faq.a7':
     'No. The pellets are pressed from fresh softwood sawdust (pine, spruce) with no glues, binding agents or chemical additives — a 100% natural, renewable fuel.',
@@ -978,13 +1936,38 @@ const en: Dictionary = {
   'contact.role.legend': 'Who are you?',
   'contact.role.private': 'Private customer',
   'contact.role.company': 'Company with VAT',
-  'contact.warehouse.title': 'Warehouse in Loo',
+  'contact.warehouse.title': 'Warehouse in Loo, at the Tallinn city limits',
   'contact.warehouse.text':
-    'You can collect your order yourself from our warehouse in Loo, right next to Tallinn.',
+    'Collect your order yourself, from 1 pallet: the warehouse is a 3-minute drive from the Tallinn city limits and Lasnamäe. We also deliver in Tallinn and all of Harju County.',
   'contact.warehouse.map': 'Open on the map',
   'bar.call': 'Call',
   'contact.whatsappMessage':
     'Hello! I would like to request a quote for wood pellets.',
+
+  // --- Order card and order form -------------------------------------------
+  'order.stock': 'In stock in Loo',
+  'order.quick': 'Place an order',
+  'order.whatsappMessage': 'Hello! I would like to order: {product}.',
+  'order.eyebrow': 'Order',
+  'order.title': 'Work out the price and order',
+  'order.subtitle':
+    'Choose the product and the quantity to see the price at once. We confirm the order and delivery within one business day.',
+  'order.product': 'Product',
+  'order.quantity': 'Quantity',
+  'order.format.bags': 'Pallet, {palletKg} kg ({bags} × {bagKg} kg)',
+  'order.format.bigbag': 'Big Bag, {bigBagKg} kg',
+  'order.format.pallet': 'Pallet, {peatPalletKg} kg ({packs})',
+  'order.format.tons': 'By the tonne',
+  'order.method': 'Delivery or collection',
+  'order.pickup': 'I will collect: {street}, Loo',
+  'order.delivery': 'Delivery to my address',
+  'order.address': 'Delivery address',
+  'order.addressPlaceholder': 'Street, house number, town',
+  'order.contactHint': 'Phone or email: one is enough.',
+  'order.total': 'Price of the goods',
+  'order.deliveryNote': 'We will quote delivery in our reply.',
+  'order.wholesaleTotal': 'Wholesale price on request',
+  'order.submit': 'Send order',
 
   'footer.tagline':
     'Premium wood pellets from Estonia. ENplus A1 quality, dependable delivery and honest pricing.',
@@ -1007,7 +1990,7 @@ const en: Dictionary = {
     'KR Wood respects your privacy and processes personal data in accordance with the European Union General Data Protection Regulation (GDPR). This policy explains what data we collect and how we use it.',
   'privacy.s1.title': 'What data we collect',
   'privacy.s1.body':
-    'When you fill in our contact form we collect your name, email address, phone number and the content of your message. You provide this data voluntarily when submitting an enquiry.',
+    'When you fill in the contact or order form, we collect your name, email address, phone number, the content of your message and the order details, including the delivery address. You provide this information voluntarily.',
   'privacy.s2.title': 'How we use your data',
   'privacy.s2.body':
     'We use your data solely to respond to your enquiry, prepare a price quote and fulfil any resulting order. We do not use your data for marketing without your separate consent.',
@@ -1042,10 +2025,8 @@ const en: Dictionary = {
   'lignin.hero.badge': '8 mm · Big Bag 1000 kg',
   'lignin.hero.title': 'Lignin Pellets',
   'lignin.hero.titleAccent': 'Energy-dense fuel and industrial raw material',
-  'lignin.hero.lead':
-    'Lignin is the natural polymer that gives wood its strength — and one of the most energy-dense fractions of biomass. Pressed into 8 mm pellets and supplied in 1000 kg big bags, it burns hotter than conventional wood pellets and feeds a wide range of industries far beyond the boiler room.',
-  'lignin.hero.ctaPrimary': 'Request a quote',
-  'lignin.hero.ctaSecondary': 'See specifications',
+  'lignin.answer.text':
+    'KR-Wood OÜ sells 8 mm lignin pellets, an energy-dense fuel, at {price} per tonne including {vat}% VAT, in industrial {bigBagKg} kg Big Bags. The calorific value is {calorific}, the ash content {ash} and the moisture content {moisture}. We sell from 1 Big Bag at our warehouse in Loo ({street}, at the Tallinn city limits) and wholesale by the {min}-tonne truck.',
 
   'lignin.overview.eyebrow': 'Product overview',
   'lignin.overview.title': 'What lignin pellets are',
@@ -1073,6 +2054,9 @@ const en: Dictionary = {
   'lignin.audience.a2': 'Asphalt plants and concrete producers using lignin as a modifier or plasticiser',
   'lignin.audience.a3': 'Chemical and biorefinery operations sourcing lignin as a feedstock',
   'lignin.audience.a4': 'Agricultural and feed manufacturers producing sorbents and soil improvers',
+  'lignin.limit.i1': 'Household fireplaces and stoves',
+  'lignin.limit.i2':
+    'Home pellet boilers: an ash content of {ash} needs a burner with mechanical cleaning',
 
   'lignin.specs.title': 'Technical specifications',
   'lignin.specs.subtitle':
@@ -1142,39 +2126,32 @@ const en: Dictionary = {
     'Added to bitumen and asphalt, lignin extends the service life of road surfaces and slows the age-hardening of bitumen. Lignosulfonates act as plasticisers in concrete. Lignin is also made into enterosorbents for livestock, soil improvers, vanillin, resins, carbon fibre and activated carbon, and it is used in drilling fluids, foundry moulding sands and oil spill cleanup.',
   'lignin.faq.q5': 'How are lignin pellets delivered?',
   'lignin.faq.a5':
-    'Lignin pellets are supplied in 1000 kg big bags with lifting loops, which move by forklift or telehandler. We deliver throughout Estonia and the Baltics, and export by full truckload across Europe.',
+    'Lignin pellets are supplied in 1000 kg big bags with lifting loops, which move by forklift or telehandler. From 1 Big Bag you can collect from our warehouse in Loo, at the Tallinn city limits, or order delivery in Tallinn, Harju County and across Estonia. Full trucks from {min} tonnes go to the Baltics and the rest of Europe.',
   'lignin.faq.q6': 'How much do lignin pellets cost?',
   'lignin.faq.a6':
-    'Lignin pellets cost {price} {perTon}. {vatNote} For an exact quote, tell us the quantity you need and the delivery address.',
+    'Lignin pellets cost {price} {perTon}, the retail price from 1 Big Bag. {vatNote} From {min} tonnes (a full truck) we quote a wholesale price. For an exact quote, tell us the quantity and the delivery address.',
   'lignin.faq.q7': 'Does each delivery come with a certificate of analysis?',
   'lignin.faq.a7':
     'Yes. The figures in the specification table are typical for this grade; the exact values for each batch are confirmed on the certificate of analysis that accompanies it.',
 
-  'lignin.cta.title': 'Need lignin pellets in volume?',
-  'lignin.cta.text':
-    'Tell us your annual tonnage, delivery point and intended application, and we will come back with a quote and a certificate of analysis.',
-  'lignin.cta.button': 'Request a quote',
 
   // --- Peat briquettes landing page ----------------------------------------
   'nav.peat': 'Peat briquettes',
 
   'peat.meta.title': 'Peat Briquettes in Stock — Long, Even Burn | KR Wood',
   'peat.meta.description':
-    'Peat briquettes for homes and industry: a long, even burn, about 4.2 kWh/kg, low sulphur and usable ash. In stock in Estonia, 1000 kg per pallet.',
+    'Peat briquettes from 1 pallet ({peatPalletKg} kg, {price}): a long, even burn, {calorific}. In stock in Loo by Tallinn, with delivery in Harju County and across Estonia.',
 
-  'peat.stock': 'In stock',
   'peat.hero.title': 'Peat Briquettes',
   'peat.hero.titleAccent': 'Long, steady heat for homes and industry',
-  'peat.hero.lead':
-    'A peat briquette is dried peat pressed under high pressure into a dense, uniform block that catches readily from a lit fire and smoulders for hours. One load keeps a stove or boiler warm through the night.',
-  'peat.hero.ctaPrimary': 'Request a quote',
-  'peat.hero.ctaWhatsapp': 'Ask on WhatsApp',
-  'peat.whatsappMessage': 'Hello! I would like to order peat briquettes.',
+  'peat.answer.text':
+    'KR-Wood OÜ sells pressed peat briquettes in Tallinn and across Estonia at {price} per tonne including {vat}% VAT, on a {peatPalletKg} kg pallet ({packs}). The calorific value is {calorific}, and with the air turned down the fire smoulders for {burn}. Collect from our warehouse in Loo ({street}, at the Tallinn city limits) or order delivery with unloading in Tallinn, Harju County and across Estonia.',
 
   'peat.row.form': 'Form',
   'peat.row.burn': 'Burn time',
   'peat.row.availability': 'Availability',
   'peat.row.pallet': 'Pallet',
+  'peat.row.equiv': 'Energy in 1 tonne',
   'peat.value.material': 'Milled peat',
   'peat.value.form': 'Pressed briquette, no binders',
   'peat.value.calorific': '≈ 4.2 kWh/kg',
@@ -1242,6 +2219,7 @@ const en: Dictionary = {
   'peat.uses.industry.i5': 'Swimming pools and spa complexes',
   'peat.uses.industry.i6': 'Industrial and municipal boiler houses',
   'peat.uses.industry.i7': 'Thermal power plants',
+  'peat.limit.i1': 'Automatic pellet burners and pellet stoves: they need 6 or 8 mm pellets',
 
   'peat.specs.title': 'Specifications',
   'peat.specs.subtitle':
@@ -1300,7 +2278,7 @@ const en: Dictionary = {
     'Both suit manually loaded stoves and solid-fuel boilers. Wood briquettes give a little more heat per kilogram ({woodCalorific}, against {calorific} for peat), burn hotter and faster with a livelier flame, and leave little ash. Peat briquettes smoulder longer and more evenly, which makes them the better choice for the night, but they leave noticeably more ash. Many people combine the two: wood briquettes to heat up quickly, peat briquettes to hold the heat for hours.',
   'peat.faq.q5': 'How much do peat briquettes cost?',
   'peat.faq.a5':
-    'Peat briquettes cost {price} {perTon} (one pallet: {packaging}). {wholesale}{vatNote} For an exact quote, tell us the quantity you need and the delivery address. Peat briquettes are in stock.',
+    'Peat briquettes cost {price} {perTon} (one pallet: {packaging}), the retail price from 1 pallet. {vatNote} From {min} tonnes (a full truck) we quote a wholesale price. The briquettes are in stock: collect in Loo or order delivery.',
   'peat.faq.q6': 'Can peat briquette ash be used in the garden?',
   'peat.faq.a6':
     'Yes, in moderation. The ash is rich in calcium ({calcium}) and strongly alkaline (pH {ph}), so in the garden it works mainly like lime; it holds little potassium or nitrogen. Spread cold ash thinly on acidic soil, but not under acid-loving plants or on potato beds. There is more of it than with wood briquettes, so the ash pan needs emptying more often.',
@@ -1312,14 +2290,7 @@ const en: Dictionary = {
   'peat.faq.a8':
     'Peat briquettes come in packs on pallets: one pallet holds {packaging}. For a quote, tell us the quantity you need and the delivery address.',
 
-  'peat.cta.title': 'Need peat briquettes?',
-  'peat.cta.text':
-    'Tell us how much you need and where to deliver it, and we will reply with the price and delivery terms. Peat briquettes are in stock, and you can also collect them from our warehouse in Loo, just outside Tallinn.',
 
-  'peat.teaser.title': 'Also in stock: peat briquettes',
-  'peat.teaser.text':
-    'For stoves and solid-fuel boilers: a long, even burn through the night. {price} {perTon}. {vatNote}',
-  'peat.teaser.link': 'See peat briquettes',
 
   // Peat briquette card in the home page's product grid (02.12.2026).
   'specs.peat.desc':
@@ -1366,6 +2337,15 @@ const pl: Dictionary = {
   'a11y.backToTop': 'Powrót do góry',
   'a11y.homepage': 'KR Wood — strona główna',
 
+  // --- Shared labels and units ---------------------------------------------
+  'breadcrumb.home': 'Strona główna',
+  'answer.title': 'W skrócie',
+  'unit.mm': 'mm',
+  'unit.kg': 'kg',
+  'unit.t': 't',
+  'unit.kwh': 'kWh',
+  'unit.mgkg': 'mg/kg',
+
   'nav.features': 'Zalety',
   'nav.specs': 'Produkty',
   'nav.packaging': 'Opakowania',
@@ -1376,7 +2356,7 @@ const pl: Dictionary = {
   'hero.title': 'Pellet drzewny premium',
   'hero.titleAccent': 'Dla Twojego domu',
   'hero.subtitle':
-    '100% naturalne drewno iglaste bez klejów i dodatków chemicznych. Wysoka wartość opałowa, niska zawartość popiołu i stała jakość — ciepło, które oszczędza Twoje pieniądze i środowisko.',
+    '100% naturalne drewno iglaste bez klejów i dodatków chemicznych. Wysoka wartość opałowa i niska zawartość popiołu. Sprzedajemy detalicznie od 1 palety w magazynie w Loo pod Tallinnem i hurtowo, pełnymi ciężarówkami od {min} ton, z dostawą do Polski.',
   'hero.ctaPrimary': 'Zamów teraz',
   'hero.ctaSecondary': 'Zobacz produkty',
   'hero.ctaB2b': 'Sprzedaż hurtowa dla firm',
@@ -1416,18 +2396,16 @@ const pl: Dictionary = {
   'specs.d6.desc': 'Uniwersalny wybór do kotłów domowych, kominków na pellet i mniejszych instalacji.',
   'specs.d6.badge': 'Najpopularniejszy',
   'nav.pellet6': 'Pellet 6 mm',
+  'nav.pellet8': 'Pellet 8 mm',
+  'category.woodPellets': 'Pellet drzewny',
   'specs.more': 'Zobacz szczegóły',
   'pellet6.meta.title': 'Pellet 6 mm ENplus A1 — dostawa z Estonii | KR Wood',
   'pellet6.meta.description':
     'Pellet drzewny 6 mm ENplus A1 do kotłów domowych, kominków na pellet i mniejszych instalacji. ≥ 4,9 kWh/kg, popiół ≤ 0,5 %. Dostawa z Estonii lub odbiór w Loo.',
+  'pellet6.hero.title': 'Pellet 6 mm',
   'pellet6.hero.titleAccent': 'Do kotłów domowych i kominków',
-  'pellet6.hero.lead':
-    '100% naturalne drewno iglaste bez klejów i dodatków chemicznych. Jakość ENplus A1, wysoka wartość opałowa i niska zawartość popiołu — uniwersalny pellet do kotłów domowych, kominków na pellet i mniejszych instalacji.',
-  'pellet6.hero.ctaPrimary': 'Zapytaj o ofertę',
-  'pellet6.hero.ctaSecondary': 'Zobacz dane techniczne',
-  'pellet6.answer.title': 'W skrócie',
   'pellet6.answer.text':
-    'Pellet 6 mm ENplus A1 to uniwersalny wybór do kotłów domowych, kominków na pellet i mniejszych instalacji. Cena wynosi {price} {perTon} (cena hurtowa przy zamówieniach od {min} ton). {vatNote} Wartość opałowa {calorific}, zawartość popiołu {ash}. Dostarczamy do Polski i do każdego innego kraju, w kontenerach i pełnymi ładunkami (24 t); możliwy jest też odbiór własny z naszego magazynu w Loo.',
+    'KR-Wood OÜ sprzedaje certyfikowany pellet drzewny 6 mm klasy ENplus® A1 w cenie {price} za tonę (w tym {vat}% estońskiego VAT): w workach po {bagKg} kg na palecie ({bags}, {palletKg} kg) albo w big bagu {bigBagKg} kg. Wartość opałowa {calorific}, zawartość popiołu {ash}. Do Polski dostarczamy pełnymi ciężarówkami po {min} ton; w Estonii dowozimy od 1 palety, a towar można też odebrać w magazynie w Loo ({street}, przy granicy Tallinna).',
   'pellet6.overview.eyebrow': 'Produkt',
   'pellet6.overview.title': 'Pellet 6 mm w jakości ENplus A1',
   'pellet6.overview.p1':
@@ -1437,6 +2415,12 @@ const pl: Dictionary = {
   'pellet6.benefits.title': 'Dlaczego pellet 6 mm',
   'pellet6.specs.title': 'Parametry pelletu 6 mm',
   'pellet6.specs.subtitle': 'Parametry klasy ENplus A1, opakowania i cena za tonę.',
+  'pellet6.fit.title': 'Gdzie stosować pellet 6 mm',
+  'pellet6.fit.i1': 'Domowe kotły na pellet',
+  'pellet6.fit.i2': 'Kominki na pellet',
+  'pellet6.fit.i3': 'Automatyczne palniki pelletowe',
+  'pellet6.fit.i4': 'Instalacje grzewcze w domach jednorodzinnych',
+  'pellet6.limit.i1': 'Kotły, dla których producent przewidział pellet 8 mm',
   'pellet6.compare.title': 'Pellet 6 mm czy 8 mm?',
   'pellet6.compare.lead':
     'Oba mają tę samą jakość ENplus A1 — taką samą wartość opałową, zawartość popiołu i wilgotność. Różnią się średnicą i zastosowaniem.',
@@ -1451,7 +2435,7 @@ const pl: Dictionary = {
     'Średnica 6 mm to uniwersalny wybór do kotłów domowych, kominków na pellet i mniejszych instalacji. Odpowiednią średnicę określa producent urządzenia, dlatego przed zakupem sprawdź w instrukcji, jaki pellet zaleca.',
   'pellet6.faq.q2': 'Ile kosztuje pellet 6 mm?',
   'pellet6.faq.a2':
-    'Pellet 6 mm ENplus A1 kosztuje {price} {perTon} (cena hurtowa przy zamówieniach od {min} ton). {vatNote} Aby otrzymać dokładną ofertę, podaj potrzebną ilość, rodzaj opakowania i adres dostawy.',
+    'Pellet 6 mm ENplus A1 kosztuje {price} {perTon}; to cena detaliczna od 1 palety lub big baga. {vatNote} Paleta worków po {bagKg} kg ({palletKg} kg) kosztuje {palletPrice}, big bag {bigBagKg} kg — {bigBagPrice}. Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową.',
   'pellet6.faq.q3': 'Czym różni się pellet 6 mm od 8 mm?',
   'pellet6.faq.a3':
     'Jakość jest taka sama: ENplus A1, wartość opałowa {calorific}, zawartość popiołu {ash} i wilgotność {moisture}. Różni się średnica: 6 mm pasuje do kotłów domowych, kominków na pellet i mniejszych instalacji, a 8 mm do większych kotłowni, palników przemysłowych i dużego zużycia.',
@@ -1460,14 +2444,63 @@ const pl: Dictionary = {
     'Worki 15 kg na paletach (65 worków, 975 kg na palecie, zabezpieczone folią termokurczliwą i odporne na warunki atmosferyczne) albo big bag 1000 kg z uchwytami do podnoszenia i wysypem dolnym. Worki sprawdzają się w gospodarstwach domowych, a big bag to najbardziej ekonomiczny sposób magazynowania większych ilości.',
   'pellet6.faq.q5': 'Dokąd dostarczacie pellet 6 mm?',
   'pellet6.faq.a5':
-    'Dostarczamy pellet drzewny do Polski i do każdego innego kraju, w kontenerach i pełnymi ładunkami (24 t). Na terenie Estonii i krajów bałtyckich dowozimy na miejsce, możliwy jest też odbiór własny z naszego magazynu w Loo pod Tallinnem.',
+    'Do Polski i każdego innego kraju dostarczamy pellet w kontenerach i pełnymi ciężarówkami (24 t). W Estonii, w tym w Tallinnie i regionie Harju, dowozimy z rozładunkiem od 1 palety. Towar można też odebrać w magazynie w Loo ({street}), 3 minuty jazdy od granicy Tallinna.',
   'pellet6.faq.q6': 'Czy pellet zawiera dodatki?',
   'pellet6.faq.a6':
     'Nie. Pellet jest prasowany ze świeżych trocin drewna iglastego (sosna, świerk), bez klejów, środków wiążących i dodatków chemicznych — to w 100% naturalne, odnawialne paliwo.',
-  'pellet6.cta.title': 'Potrzebujesz pelletu 6 mm?',
-  'pellet6.cta.text':
-    'Napisz nam, jakiej ilości, opakowania i adresu dostawy potrzebujesz, a odpowiemy z wyceną w ciągu jednego dnia roboczego.',
-  'pellet6.cta.button': 'Zapytaj o ofertę',
+
+  // --- 8 mm pellets page (shares the 6 mm page’s component) -----------------
+  'pellet8.meta.title': 'Pellet 8 mm ENplus A1 do kotłowni — z Estonii | KR Wood',
+  'pellet8.meta.description':
+    'Pellet drzewny 8 mm ENplus A1 do mocnych kotłów i kotłowni: {calorific}, popiół {ash}. Worki {bagKg} kg lub big bagi {bigBagKg} kg. Do Polski pełne ciężarówki {min} t.',
+  'pellet8.hero.title': 'Pellet 8 mm',
+  'pellet8.hero.titleAccent': 'Do mocnych kotłów i kotłowni',
+  'pellet8.answer.text':
+    'KR-Wood OÜ sprzedaje pellet drzewny 8 mm klasy ENplus® A1 w cenie {price} za tonę (w tym {vat}% estońskiego VAT): w workach po {bagKg} kg na palecie ({palletKg} kg) albo w big bagu {bigBagKg} kg. Granulat ze 100% drewna iglastego ma wartość opałową {calorific} i zawartość popiołu {ash}. Do Polski dostarczamy pełnymi ciężarówkami po {min} ton; z magazynu w Loo ({street}, przy granicy Tallinna) wydajemy towar od 1 palety.',
+  'pellet8.overview.title': 'Pellet 8 mm w jakości ENplus A1',
+  'pellet8.overview.p1':
+    'To samo drewno, tylko w większym rozmiarze: świeże trociny iglaste (sosna, świerk) sprasowane bez klejów, środków wiążących i dodatków chemicznych. Klasa ENplus A1 to najwyższy poziom europejskiego certyfikatu jakości pelletu.',
+  'pellet8.overview.p2':
+    'Grubszego granulatu wymagają urządzenia, których podajnik i palnik są do niego dobrane: mocne kotły, kotłownie modułowe i palniki przemysłowe. Przed zakupem sprawdź dokumentację palnika, jest w niej podana dopuszczalna średnica.',
+  'pellet8.benefits.title': 'Dlaczego kotłownie wybierają 8 mm',
+  'pellet8.benefits.b1.title': 'Tyle samo ciepła co 6 mm',
+  'pellet8.benefits.b1.text':
+    'Wartość opałowa {calorific}. Średnica jej nie zmienia, więc zużycia nie trzeba przeliczać.',
+  'pellet8.benefits.b2.title': 'Mniej przerw na czyszczenie',
+  'pellet8.benefits.b2.text':
+    'Zawartość popiołu {ash}: palnik i wymiennik ciepła dłużej pozostają czyste, a popiołu do wywiezienia jest mało.',
+  'pellet8.benefits.b3.title': 'Wygodny załadunek dużych ilości',
+  'pellet8.benefits.b3.text':
+    'Big bag {bigBagKg} kg przenosi wózek widłowy za uchwyty, a wysyp dolny opróżnia go prosto do zasobnika.',
+  'pellet8.benefits.b4.title': 'Równe podawanie',
+  'pellet8.benefits.b4.text':
+    'ENplus A1 oznacza równą średnicę, dużą gęstość i mało frakcji drobnych, więc podajnik pracuje równo.',
+  'pellet8.specs.title': 'Parametry pelletu 8 mm',
+  'pellet8.fit.title': 'Gdzie stosować pellet 8 mm',
+  'pellet8.fit.i1': 'Mocne kotły na pellet w domach i firmach',
+  'pellet8.fit.i2': 'Kotłownie modułowe',
+  'pellet8.fit.i3': 'Kotłownie przemysłowe z palnikami na pellet 8 mm',
+  'pellet8.limit.i1': 'Kominki na pellet i palniki przeznaczone do pelletu 6 mm',
+  'pellet8.compare.title': 'Pellet 8 mm czy 6 mm?',
+  'pellet8.compare.lead':
+    'Wartość opałowa, popiół i wilgotność są takie same. Decyduje urządzenie: wymiar podajnika i średnica dopuszczona w dokumentacji palnika.',
+  'pellet8.compare.link': 'Zobacz pellet 6 mm',
+  'pellet8.faq.title': 'Pellet 8 mm — najczęstsze pytania',
+  'pellet8.faq.q1': 'Czym pellet 8 mm różni się od 6 mm?',
+  'pellet8.faq.a1':
+    'Tylko średnicą. Oba mają klasę ENplus A1: wartość opałowa {calorific}, zawartość popiołu {ash}, wilgotność {moisture}. Pellet 8 mm jest do mocnych kotłów i kotłowni, 6 mm do kotłów domowych i kominków na pellet.',
+  'pellet8.faq.q2': 'Ile kosztuje pellet 8 mm i w jakich opakowaniach go kupię?',
+  'pellet8.faq.a2':
+    'Pellet 8 mm kosztuje {price} {perTon}; to cena detaliczna od 1 palety lub big baga. {vatNote} Paleta worków po {bagKg} kg ({bags}, {palletKg} kg) kosztuje {palletPrice}, big bag {bigBagKg} kg — {bigBagPrice}.',
+  'pellet8.faq.q3': 'Jak odebrać pellet 8 mm: dostawa czy odbiór własny?',
+  'pellet8.faq.a3':
+    'Do Polski dostarczamy pełne ciężarówki po {min} ton pod wskazany adres. Mniejsze ilości można odebrać w magazynie w Loo ({street}, przy granicy Tallinna), {hours}, albo zamówić z dostawą na terenie Estonii.',
+  'pellet8.faq.q4': 'Czy sprzedajecie pellet 8 mm hurtowo?',
+  'pellet8.faq.a4':
+    'Tak, pełnymi ciężarówkami od {min} ton: do Estonii, krajów bałtyckich i całej UE, ze świadectwem jakości dla każdej partii. Cenę hurtową podajemy na zapytanie.',
+  'pellet8.faq.q5': 'Skąd mam wiedzieć, czy mój kocioł wymaga pelletu 8 mm?',
+  'pellet8.faq.a5':
+    'Zajrzyj do dokumentacji kotła lub palnika: producent podaje tam dopuszczalną średnicę. Jeśli jest 6 mm, pellet 8 mm się nie nada, bo podajnik może się zablokować. Bez dokumentacji zapytaj producenta albo sprzedawcę kotła.',
   'specs.d8.title': 'Pellet 8 mm',
   'specs.d8.desc': 'Przeznaczony do większych kotłowni, palników przemysłowych i dużego zużycia.',
   'specs.d8.badge': 'Przemysłowy',
@@ -1497,13 +2530,20 @@ const pl: Dictionary = {
   'specs.value.moisture': '≤ 8 %',
   'specs.value.density': '≥ 650 kg/m³',
   'specs.value.fines': '≤ 1 %',
+  'specs.row.retailPrice': 'Cena detaliczna',
+  'specs.row.wholesalePrice': 'Cena hurtowa',
+  'specs.value.retail': '{price} {perTon}, w tym {vat}% VAT',
+  'specs.value.wholesale': 'Na zapytanie, od {min} ton (pełna ciężarówka)',
 
   'price.label': 'Cena',
   'price.perTon': 'za tonę',
   // "estońskiego" on purpose: Polish VAT is 23%, and a bare 24% reads as a typo.
   'price.vatIncluded': 'Zawiera {vat}% estońskiego VAT',
   'price.netLabel': 'netto (bez VAT)',
-  'price.wholesaleNote': 'Cena hurtowa obowiązuje przy zamówieniach od {min} ton',
+  'price.wholesaleNote': 'Hurt od {min} ton: cena na zapytanie',
+  'price.retail.palletOrBigbag': 'Cena detaliczna od 1 palety lub big baga',
+  'price.retail.bigbag': 'Cena detaliczna od 1 big baga',
+  'price.retail.pallet': 'Cena detaliczna od 1 palety',
 
   'packaging.eyebrow': 'Opakowania',
   'packaging.title': 'Opakowania i dostawa',
@@ -1523,11 +2563,41 @@ const pl: Dictionary = {
   'packaging.bigbag.spec3': 'Wysyp dolny',
   'packaging.delivery.title': 'Dostawa do Polski i eksport',
   'packaging.delivery.desc':
-    'Dostarczamy pellet do Polski i do każdego innego kraju, w kontenerach i pełnymi ładunkami samochodowymi. Na terenie Estonii i krajów bałtyckich dowozimy na miejsce, możliwy jest też odbiór własny z naszego magazynu w Loo pod Tallinnem.',
+    'Dostarczamy pellet do Polski i do każdego innego kraju, w kontenerach i pełnymi ładunkami samochodowymi. W Estonii, w tym w Tallinnie i regionie Harju, dowozimy od 1 palety. Towar można też odebrać w magazynie w Loo, 3 minuty jazdy od granicy Tallinna.',
   'packaging.delivery.spec1': 'Dostawa do Polski',
   'packaging.delivery.spec2': 'Estonia, kraje bałtyckie i UE',
   'packaging.delivery.spec3': 'Pełne ładunki 24 t',
   'packaging.cta': 'Zapytaj o wycenę',
+
+  // --- Where a product fits, fuel comparison, pickup and delivery -----------
+  'fit.yes': 'Gdzie się sprawdzi',
+  'fit.no': 'Gdzie się nie sprawdzi',
+  'fit.limit.woodStoves':
+    'Piece i kominki na drewno bez palnika pelletowego: do nich pasuje brykiet torfowy',
+  'compare.eyebrow': 'Porównanie',
+  'compare.title': 'Porównaj cztery paliwa',
+  'compare.lead':
+    'Pellet, lignina i brykiet torfowy w jednej tabeli: cena, opakowanie, wartość opałowa i odpowiednie urządzenie. Ceny detaliczne, od 1 palety lub big baga.',
+  'compare.col.fuel': 'Paliwo',
+  'compare.col.price': 'Cena (z VAT {vat}%)',
+  'compare.col.use': 'Do jakich urządzeń',
+  'compare.peatAsh': 'Wyższa niż w pellecie',
+  'compare.use.pellet6': 'Domowe kotły na pellet, kominki na pellet, palniki automatyczne',
+  'compare.use.pellet8': 'Mocne kotły na pellet, kotłownie modułowe i przemysłowe',
+  'compare.use.lignin': 'Przemysłowe kotły na paliwo stałe i pellet, elektrociepłownie',
+  'compare.use.peat':
+    'Piece i kuchnie na drewno, zamknięte wkłady kominkowe, kotły na paliwo stałe',
+  'local.eyebrow': 'Magazyn i dostawa',
+  'local.title': 'Odbiór przy granicy Tallinna (Loo) i dostawa w regionie Harju',
+  'local.pickup.title': 'Odbiór własny',
+  'local.pickup.text':
+    '{street}, Loo — 3 minuty jazdy od granicy Tallinna i dzielnicy Lasnamäe. Od 1 palety lub big baga, {hours}.',
+  'local.delivery.title': 'Dostawa z rozładunkiem',
+  'local.delivery.text':
+    'Dowozimy w Tallinnie, Maardu, Viimsi, gminach Rae i Jõelähtme, w całym regionie Harju i w pozostałej części Estonii. Rozładunek windą samochodową i wózkiem paletowym albo żurawiem HDS.',
+  'local.wholesale.title': 'Hurt pełnymi ciężarówkami',
+  'local.wholesale.text':
+    'Od {min} ton do Polski, Estonii, krajów bałtyckich i całej UE, ze świadectwem jakości dla każdej partii. Cena hurtowa na zapytanie.',
 
   'faq.eyebrow': 'FAQ',
   'faq.title': 'Najczęściej zadawane pytania o pellet drzewny',
@@ -1546,7 +2616,7 @@ const pl: Dictionary = {
     'ENplus to europejski certyfikat jakości pelletu drzewnego, a A1 to jego najwyższa klasa jakości. Oznacza stałą średnicę, wysoką gęstość, niską zawartość popiołu i minimalną ilość frakcji drobnych — pellet spala się czysto, a kocioł i komin pozostają czyste.',
   'faq.q3': 'Ile kosztuje pellet drzewny?',
   'faq.a3':
-    'Pellet drzewny ENplus A1 kosztuje {price6} {perTon} w średnicy 6 mm (cena hurtowa przy zamówieniach od {min} ton) i {price8} {perTon} w średnicy 8 mm. {vatNote} Aby otrzymać dokładną ofertę, podaj ilość, opakowanie i adres dostawy.',
+    'Pellet drzewny ENplus A1 kosztuje {price6} {perTon} w średnicy 6 mm i {price8} {perTon} w średnicy 8 mm; to cena detaliczna od 1 palety lub big baga. {vatNote} Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową. Aby otrzymać dokładną wycenę, podaj ilość, opakowanie i adres dostawy.',
   'faq.q4': 'Worki 15 kg czy big bag?',
   'faq.a4':
     'Worki 15 kg dostarczamy na paletach: 65 worków, 975 kg na palecie, zabezpieczonych folią termokurczliwą i odpornych na warunki atmosferyczne. Są łatwe w transporcie i przechowywaniu, dlatego idealnie sprawdzają się w gospodarstwach domowych. Big bag 1000 kg ma uchwyty do podnoszenia i wysyp dolny — to najbardziej ekonomiczny sposób magazynowania większych ilości.',
@@ -1555,7 +2625,7 @@ const pl: Dictionary = {
     'Pellet trzeba chronić przed wilgocią: wilgoć niszczy pellet i obniża jego wartość opałową. Nasze palety są foliowane i odporne na warunki atmosferyczne, ale otwarte worki i big bagi najlepiej trzymać w pomieszczeniu lub pod dachem.',
   'faq.q6': 'Dokąd dostarczacie pellet drzewny?',
   'faq.a6':
-    'Dostarczamy pellet drzewny do Polski i do każdego innego kraju, w kontenerach i pełnymi ładunkami (24 t). Na terenie Estonii i krajów bałtyckich dowozimy na miejsce, możliwy jest też odbiór własny z naszego magazynu w Loo pod Tallinnem.',
+    'Do Polski i każdego innego kraju dostarczamy pellet w kontenerach i pełnymi ciężarówkami (24 t). W Estonii, w tym w Tallinnie i regionie Harju, dowozimy od 1 palety, a towar można też odebrać w magazynie w Loo ({street}), 3 minuty jazdy od granicy Tallinna.',
   'faq.q7': 'Czy pellet zawiera dodatki?',
   'faq.a7':
     'Nie. Pellet jest prasowany ze świeżych trocin drewna iglastego (sosna, świerk), bez klejów, środków wiążących i dodatków chemicznych — to w 100% naturalne, odnawialne paliwo.',
@@ -1598,13 +2668,38 @@ const pl: Dictionary = {
   'contact.role.legend': 'Kim jesteś?',
   'contact.role.private': 'Klient prywatny',
   'contact.role.company': 'Firma (z VAT)',
-  'contact.warehouse.title': 'Magazyn w Loo',
+  'contact.warehouse.title': 'Magazyn w Loo, przy granicy Tallinna',
   'contact.warehouse.text':
-    'Zamówienie można odebrać osobiście w naszym magazynie w Loo, tuż obok Tallinna.',
+    'Zamówienie można odebrać osobiście, od 1 palety: magazyn jest 3 minuty jazdy od granicy Tallinna i dzielnicy Lasnamäe. Dowozimy też w Tallinnie i całym regionie Harju.',
   'contact.warehouse.map': 'Pokaż na mapie',
   'bar.call': 'Zadzwoń',
   'contact.whatsappMessage':
     'Dzień dobry! Chciałbym poprosić o ofertę na pellet drzewny.',
+
+  // --- Order card and order form -------------------------------------------
+  'order.stock': 'Na stanie w Loo',
+  'order.quick': 'Złóż zamówienie',
+  'order.whatsappMessage': 'Dzień dobry! Chcę zamówić: {product}.',
+  'order.eyebrow': 'Zamówienie',
+  'order.title': 'Oblicz cenę i zamów',
+  'order.subtitle':
+    'Wybierz produkt i ilość, a od razu zobaczysz cenę towaru. Zamówienie i dostawę potwierdzimy w ciągu jednego dnia roboczego.',
+  'order.product': 'Produkt',
+  'order.quantity': 'Ilość',
+  'order.format.bags': 'Paleta {palletKg} kg ({bags} × {bagKg} kg)',
+  'order.format.bigbag': 'Big bag {bigBagKg} kg',
+  'order.format.pallet': 'Paleta {peatPalletKg} kg ({packs})',
+  'order.format.tons': 'W tonach',
+  'order.method': 'Sposób odbioru',
+  'order.pickup': 'Odbiór własny: {street}, Loo',
+  'order.delivery': 'Dostawa pod adres',
+  'order.address': 'Adres dostawy',
+  'order.addressPlaceholder': 'Ulica, numer, miejscowość',
+  'order.contactHint': 'Telefon lub e-mail, wystarczy jedno.',
+  'order.total': 'Cena towaru',
+  'order.deliveryNote': 'Koszt dostawy podamy w odpowiedzi.',
+  'order.wholesaleTotal': 'Cena hurtowa na zapytanie',
+  'order.submit': 'Wyślij zamówienie',
 
   'footer.tagline':
     'Pellet drzewny premium z Estonii. Jakość ENplus A1, niezawodna dostawa i uczciwe ceny.',
@@ -1627,7 +2722,7 @@ const pl: Dictionary = {
     'KR Wood szanuje Twoją prywatność i przetwarza dane osobowe zgodnie z Ogólnym rozporządzeniem o ochronie danych Unii Europejskiej (RODO). Niniejsza polityka wyjaśnia, jakie dane zbieramy i w jaki sposób je wykorzystujemy.',
   'privacy.s1.title': 'Jakie dane zbieramy',
   'privacy.s1.body':
-    'Po wypełnieniu formularza kontaktowego zbieramy Twoje imię, adres e-mail, numer telefonu oraz treść wiadomości. Dane te podajesz dobrowolnie, wysyłając zapytanie.',
+    'Gdy wypełniasz formularz kontaktowy lub zamówienia, zbieramy Twoje imię i nazwisko, adres e-mail, numer telefonu, treść wiadomości oraz dane zamówienia, w tym adres dostawy. Podajesz je dobrowolnie.',
   'privacy.s2.title': 'Jak wykorzystujemy dane',
   'privacy.s2.body':
     'Wykorzystujemy Twoje dane wyłącznie w celu udzielenia odpowiedzi na zapytanie, przygotowania wyceny i realizacji ewentualnego zamówienia. Nie wykorzystujemy Twoich danych do celów marketingowych bez odrębnej zgody.',
@@ -1659,13 +2754,11 @@ const pl: Dictionary = {
   'lignin.meta.imageAlt':
     'Kopiec pelletu ligninowego 8 mm na ciemnym drewnianym blacie, obok szklany słoiczek z próbką',
 
-  'lignin.hero.badge': '8 mm · Big Bag 1000 kg · hurt',
+  'lignin.hero.badge': '8 mm · Big Bag 1000 kg',
   'lignin.hero.title': 'Pellet ligninowy',
   'lignin.hero.titleAccent': 'Biopaliwo i surowiec przemysłowy — hurt prosto od producenta z Estonii',
-  'lignin.hero.lead':
-    'Lignina to naturalny polimer, który nadaje drewnu wytrzymałość — i jedna z najbardziej energetycznych frakcji biomasy. Sprasowana w pellet 8 mm i dostarczana w big bagach 1000 kg spala się goręcej niż zwykły pellet drzewny i znajduje zastosowanie w wielu branżach daleko poza kotłownią. Sprzedajemy wyłącznie w hurcie: pełnymi tirami po 24 tony, prosto od producenta z Estonii.',
-  'lignin.hero.ctaPrimary': 'Zapytaj o ofertę',
-  'lignin.hero.ctaSecondary': 'Zobacz dane techniczne',
+  'lignin.answer.text':
+    'KR-Wood OÜ sprzedaje energetyczny pellet ligninowy 8 mm w cenie {price} za tonę (w tym {vat}% estońskiego VAT), w przemysłowych big bagach po {bigBagKg} kg. Wartość opałowa {calorific}, popiół {ash}, wilgotność {moisture}. Do Polski dostarczamy hurtowo, pełnymi ciężarówkami po {min} ton; w magazynie w Loo ({street}, przy granicy Tallinna) wydajemy już 1 big bag.',
 
   'lignin.overview.eyebrow': 'Opis produktu',
   'lignin.overview.title': 'Czym jest pellet ligninowy',
@@ -1693,10 +2786,13 @@ const pl: Dictionary = {
   'lignin.audience.a2': 'Wytwórnie mas bitumicznych i producenci betonu stosujący ligninę jako modyfikator lub plastyfikator',
   'lignin.audience.a3': 'Zakłady chemiczne i biorafinerie pozyskujące ligninę jako surowiec',
   'lignin.audience.a4': 'Producenci rolni i paszowi wytwarzający sorbenty i polepszacze gleby',
+  'lignin.limit.i1': 'Domowe kominki i piece',
+  'lignin.limit.i2':
+    'Domowe kotły na pellet: popiół {ash} wymaga palnika z mechanicznym czyszczeniem',
 
   'lignin.specs.title': 'Dane techniczne',
   'lignin.specs.subtitle':
-    'Dostarczamy w jednym standardowym formacie — big bag 1000 kg, w hurcie od pełnego tira 24 t. Do każdej dostawy dostępny jest pełny certyfikat analizy.',
+    'Dostarczamy w jednym standardowym formacie — big bag 1000 kg. Do Polski wozimy pełne tiry po 24 t, w magazynie w Loo wydajemy już 1 big bag. Do każdej dostawy dostępny jest pełny certyfikat analizy.',
   'lignin.row.packaging': 'Opakowanie',
   'lignin.row.origin': 'Surowiec',
   'lignin.value.diameter': '8 mm',
@@ -1762,18 +2858,14 @@ const pl: Dictionary = {
     'Dodawana do bitumu i asfaltu lignina wydłuża żywotność nawierzchni drogowych i spowalnia starzenie się bitumu. Lignosulfoniany działają w betonie jako plastyfikatory. Z ligniny wytwarza się także enterosorbenty dla zwierząt, polepszacze gleby, wanilinę, żywice, włókno węglowe i węgiel aktywny; stosuje się ją również w płuczkach wiertniczych, masach formierskich i przy usuwaniu wycieków ropy.',
   'lignin.faq.q5': 'Jak dostarczany jest pellet ligninowy?',
   'lignin.faq.a5':
-    'Pellet ligninowy dostarczamy w big bagach 1000 kg z uchwytami do podnoszenia, które przenosi się wózkiem widłowym lub ładowarką teleskopową. Sprzedajemy w hurcie, pełnymi tirami po 24 t, z dostawą pod wskazany adres w dowolnym regionie Polski.',
+    'Pellet ligninowy dostarczamy w big bagach 1000 kg z uchwytami do podnoszenia, które przenosi się wózkiem widłowym lub ładowarką teleskopową. Do Polski jadą pełne tiry po {min} t, z dostawą pod wskazany adres w dowolnym regionie kraju. Pojedyncze big bagi można odebrać w magazynie w Loo pod Tallinnem.',
   'lignin.faq.q6': 'Ile kosztuje pellet ligninowy?',
   'lignin.faq.a6':
-    'Cena pelletu ligninowego wynosi {price} {perTon}. {vatNote} Aby otrzymać dokładną ofertę, podaj potrzebną ilość i adres dostawy.',
+    'Pellet ligninowy kosztuje {price} {perTon}; to cena detaliczna od 1 big baga. {vatNote} Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową. Aby otrzymać dokładną wycenę, podaj potrzebną ilość i adres dostawy.',
   'lignin.faq.q7': 'Czy do dostawy dołączany jest certyfikat analizy?',
   'lignin.faq.a7':
     'Tak. Wartości w tabeli danych technicznych są typowe dla tej klasy; dokładne dane dla każdej partii potwierdza dołączony do niej certyfikat analizy.',
 
-  'lignin.cta.title': 'Potrzebujesz pelletu ligninowego w hurcie?',
-  'lignin.cta.text':
-    'Podaj roczny tonaż, miejsce dostawy w Polsce i planowane zastosowanie, a przyślemy ofertę hurtową wraz z certyfikatem analizy. Wysyłamy prosto od producenta z Estonii, pełnymi tirami po 24 t.',
-  'lignin.cta.button': 'Zapytaj o ofertę',
 
   // --- Peat briquettes landing page ----------------------------------------
   'nav.peat': 'Brykiet torfowy',
@@ -1782,19 +2874,16 @@ const pl: Dictionary = {
   'peat.meta.description':
     'Brykiet torfowy do domu i przemysłu: długie, równe spalanie, ok. 4,2 kWh/kg, niska zawartość siarki. Dostępny od ręki w Estonii, 1000 kg na palecie.',
 
-  'peat.stock': 'Dostępny od ręki',
   'peat.hero.title': 'Brykiet torfowy',
   'peat.hero.titleAccent': 'Długie, równe ciepło dla domu i przemysłu',
-  'peat.hero.lead':
-    'Brykiet torfowy to wysuszony torf sprasowany pod wysokim ciśnieniem w zwarte bryły o jednakowym kształcie. Łatwo zajmuje się od rozpalonego ognia i tli się godzinami — jeden załadunek utrzymuje ciepło w piecu lub kotle przez całą noc.',
-  'peat.hero.ctaPrimary': 'Zapytaj o ofertę',
-  'peat.hero.ctaWhatsapp': 'Zapytaj na WhatsAppie',
-  'peat.whatsappMessage': 'Dzień dobry! Chciałbym zamówić brykiet torfowy.',
+  'peat.answer.text':
+    'KR-Wood OÜ sprzedaje prasowany brykiet torfowy w cenie {price} za tonę (w tym {vat}% estońskiego VAT), na palecie {peatPalletKg} kg ({packs}). Wartość opałowa wynosi {calorific}, a po przymknięciu powietrza brykiet tli się {burn}. Można go odebrać w magazynie w Loo ({street}, przy granicy Tallinna) lub zamówić z dostawą w Estonii od 1 palety; do Polski jadą pełne ciężarówki od {min} ton.',
 
   'peat.row.form': 'Postać',
   'peat.row.burn': 'Czas palenia',
   'peat.row.availability': 'Dostępność',
   'peat.row.pallet': 'Paleta',
+  'peat.row.equiv': 'Energia 1 tony',
   'peat.value.material': 'Torf frezowy',
   'peat.value.form': 'Prasowany brykiet bez lepiszczy',
   'peat.value.calorific': '≈ 4,2 kWh/kg',
@@ -1863,6 +2952,8 @@ const pl: Dictionary = {
   'peat.uses.industry.i5': 'Baseny i kompleksy rekreacyjne',
   'peat.uses.industry.i6': 'Kotłownie przemysłowe i komunalne',
   'peat.uses.industry.i7': 'Elektrociepłownie',
+  'peat.limit.i1':
+    'Automatyczne palniki pelletowe i kominki na pellet: potrzebują pelletu 6 lub 8 mm',
 
   'peat.specs.title': 'Dane techniczne',
   'peat.specs.subtitle':
@@ -1921,7 +3012,7 @@ const pl: Dictionary = {
     'Oba nadają się do ręcznie ładowanych pieców i kotłów na paliwo stałe. Brykiet drzewny daje nieco więcej ciepła z kilograma ({woodCalorific} wobec {calorific} dla torfowego), pali się goręcej i szybciej, żywszym płomieniem, i zostawia mało popiołu. Brykiet torfowy tli się dłużej i równiej, dlatego lepiej sprawdza się na noc, ale popiołu zostaje z niego wyraźnie więcej. Wiele osób łączy oba: drzewny, by szybko nagrzać dom, torfowy, by utrzymać ciepło przez wiele godzin.',
   'peat.faq.q5': 'Ile kosztuje brykiet torfowy?',
   'peat.faq.a5':
-    'Brykiet torfowy kosztuje {price} {perTon} (jedna paleta: {packaging}). {wholesale}{vatNote} Aby otrzymać dokładną ofertę, podaj potrzebną ilość i adres dostawy. Brykiet torfowy jest dostępny od ręki.',
+    'Brykiet torfowy kosztuje {price} {perTon} (jedna paleta: {packaging}); to cena detaliczna od 1 palety. {vatNote} Od {min} ton (pełna ciężarówka) przygotujemy ofertę hurtową. Brykiet jest dostępny od ręki: można go odebrać w Loo lub zamówić z dostawą.',
   'peat.faq.q6': 'Czy popiół z brykietu torfowego można stosować w ogrodzie?',
   'peat.faq.a6':
     'Tak, z umiarem. Popiół jest bogaty w wapń ({calcium}) i silnie zasadowy (pH {ph}), więc w ogrodzie działa przede wszystkim jak wapno; potasu i azotu zawiera niewiele. Rozsypuj zimny popiół cienką warstwą na kwaśnej glebie, ale nie pod rośliny lubiące kwaśne podłoże i nie na grządki ziemniaków. Popiołu jest więcej niż z brykietu drzewnego, więc popielnik trzeba częściej opróżniać.',
@@ -1933,14 +3024,7 @@ const pl: Dictionary = {
   'peat.faq.a8':
     'Brykiet torfowy dostarczamy w opakowaniach na paletach: jedna paleta to {packaging}. Aby otrzymać ofertę, podaj potrzebną ilość i adres dostawy.',
 
-  'peat.cta.title': 'Potrzebujesz brykietu torfowego?',
-  'peat.cta.text':
-    'Podaj potrzebną ilość i adres dostawy, a prześlemy cenę i warunki dostawy. Brykiet torfowy jest dostępny od ręki, możliwy jest też odbiór własny z magazynu w Loo pod Tallinnem.',
 
-  'peat.teaser.title': 'Dostępny także brykiet torfowy',
-  'peat.teaser.text':
-    'Do pieców i kotłów na paliwo stałe: długie, równe spalanie przez całą noc. Cena: {price} {perTon}. {vatNote}',
-  'peat.teaser.link': 'Zobacz brykiet torfowy',
 
   // Peat briquette card in the home page's product grid (02.12.2026).
   'specs.peat.desc':
@@ -1989,6 +3073,15 @@ const it: Dictionary = {
   'a11y.backToTop': 'Torna su',
   'a11y.homepage': 'KR Wood — home page',
 
+  // --- Shared labels and units ---------------------------------------------
+  'breadcrumb.home': 'Home',
+  'answer.title': 'In breve',
+  'unit.mm': 'mm',
+  'unit.kg': 'kg',
+  'unit.t': 't',
+  'unit.kwh': 'kWh',
+  'unit.mgkg': 'mg/kg',
+
   'nav.features': 'Vantaggi',
   'nav.specs': 'Prodotti',
   'nav.packaging': 'Confezioni',
@@ -1999,7 +3092,7 @@ const it: Dictionary = {
   'hero.title': 'Pellet di legno premium',
   'hero.titleAccent': 'Per il calore della tua casa',
   'hero.subtitle':
-    '100% legno di conifera naturale, senza colle né additivi chimici. Alto potere calorifico, basso contenuto di ceneri e qualità costante: un calore che fa bene al portafoglio e all’ambiente.',
+    '100% legno di conifera naturale, senza colle né additivi chimici. Alto potere calorifico e poche ceneri. Vendiamo al dettaglio da 1 bancale nel magazzino di Loo, alle porte di Tallinn, e all’ingrosso a carico completo da {min} tonnellate, con consegna in Italia.',
   'hero.ctaPrimary': 'Ordina ora',
   'hero.ctaSecondary': 'Scopri i prodotti',
   'hero.ctaB2b': 'Ingrosso per aziende',
@@ -2039,18 +3132,16 @@ const it: Dictionary = {
   'specs.d6.desc': 'La scelta universale per caldaie domestiche, stufe a pellet e piccoli impianti.',
   'specs.d6.badge': 'Il più richiesto',
   'nav.pellet6': 'Pellet 6 mm',
+  'nav.pellet8': 'Pellet 8 mm',
+  'category.woodPellets': 'Pellet di legno',
   'specs.more': 'Scopri i dettagli',
   'pellet6.meta.title': 'Pellet di legno 6 mm ENplus A1 | KR Wood Estonia',
   'pellet6.meta.description':
     'Pellet di legno 6 mm ENplus A1 per caldaie domestiche, stufe a pellet e piccoli impianti. ≥ 4,9 kWh/kg, ceneri ≤ 0,5 %. Consegna in Italia o ritiro a Loo.',
+  'pellet6.hero.title': 'Pellet 6 mm',
   'pellet6.hero.titleAccent': 'Per caldaie domestiche e stufe a pellet',
-  'pellet6.hero.lead':
-    '100% legno di conifera naturale, senza colle né additivi chimici. Qualità ENplus A1, alto potere calorifico e poche ceneri: il pellet universale per caldaie domestiche, stufe a pellet e piccoli impianti.',
-  'pellet6.hero.ctaPrimary': 'Richiedi un preventivo',
-  'pellet6.hero.ctaSecondary': 'Vedi i dati tecnici',
-  'pellet6.answer.title': 'In breve',
   'pellet6.answer.text':
-    'Il pellet ENplus A1 da 6 mm è la scelta universale per caldaie domestiche, stufe a pellet e piccoli impianti. Il prezzo è {price} {perTon} (prezzo all’ingrosso per ordini a partire da {min} tonnellate). {vatNote} Potere calorifico {calorific}, ceneri {ash}. Consegniamo in Italia, in container e a carico completo (24 t); è possibile anche il ritiro presso il nostro magazzino di Loo.',
+    'KR-Wood OÜ vende pellet di legno certificato ENplus® A1 da 6 mm a {price} a tonnellata (IVA estone {vat}% inclusa): in sacchi da {bagKg} kg su bancale ({bags}, {palletKg} kg) o in big bag da {bigBagKg} kg. Potere calorifico {calorific}, ceneri {ash}. In Italia consegniamo a carico completo da {min} tonnellate; in Estonia da 1 bancale, anche con ritiro nel magazzino di Loo ({street}, al confine di Tallinn).',
   'pellet6.overview.eyebrow': 'Il prodotto',
   'pellet6.overview.title': 'Pellet da 6 mm di qualità ENplus A1',
   'pellet6.overview.p1':
@@ -2060,6 +3151,12 @@ const it: Dictionary = {
   'pellet6.benefits.title': 'Perché scegliere il pellet da 6 mm',
   'pellet6.specs.title': 'Specifiche del pellet da 6 mm',
   'pellet6.specs.subtitle': 'Valori della classe ENplus A1, confezioni e prezzo a tonnellata.',
+  'pellet6.fit.title': 'Dove usare il pellet da 6 mm',
+  'pellet6.fit.i1': 'Caldaie a pellet domestiche',
+  'pellet6.fit.i2': 'Stufe a pellet',
+  'pellet6.fit.i3': 'Bruciatori automatici a pellet',
+  'pellet6.fit.i4': 'Impianti di riscaldamento di case private',
+  'pellet6.limit.i1': 'Caldaie per cui il produttore prevede il pellet da 8 mm',
   'pellet6.compare.title': 'Pellet da 6 mm o da 8 mm?',
   'pellet6.compare.lead':
     'Hanno la stessa qualità ENplus A1: stesso potere calorifico, stesse ceneri e stessa umidità. Cambiano il diametro e l’impiego.',
@@ -2074,7 +3171,7 @@ const it: Dictionary = {
     'Il diametro da 6 mm è la scelta universale per caldaie domestiche, stufe a pellet e piccoli impianti. Il diametro giusto lo stabilisce il produttore dell’apparecchio: prima dell’acquisto controlla nel manuale quale pellet consiglia.',
   'pellet6.faq.q2': 'Quanto costa il pellet da 6 mm?',
   'pellet6.faq.a2':
-    'Il pellet ENplus A1 da 6 mm costa {price} {perTon} (prezzo all’ingrosso per ordini a partire da {min} tonnellate). {vatNote} Per un preventivo preciso, indicaci la quantità, la confezione e l’indirizzo di consegna.',
+    'Il pellet ENplus A1 da 6 mm costa {price} {perTon}: è il prezzo al dettaglio da 1 bancale o big bag. {vatNote} Un bancale di sacchi da {bagKg} kg ({palletKg} kg) costa {palletPrice}, un big bag da {bigBagKg} kg {bigBagPrice}. Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso.',
   'pellet6.faq.q3': 'Che differenza c’è tra pellet da 6 mm e da 8 mm?',
   'pellet6.faq.a3':
     'La qualità è la stessa: ENplus A1, potere calorifico {calorific}, ceneri {ash} e umidità {moisture}. Cambia il diametro: il 6 mm è adatto a caldaie domestiche, stufe a pellet e piccoli impianti, l’8 mm a grandi centrali termiche, bruciatori industriali e consumi elevati.',
@@ -2083,14 +3180,63 @@ const it: Dictionary = {
     'Sacchi da 15 kg su bancale (65 sacchi, 975 kg per bancale, cellofanati e protetti dalle intemperie) oppure big bag da 1000 kg con maniglie di sollevamento e scarico dal fondo. I sacchi sono ideali per l’uso domestico, il big bag è la soluzione più conveniente per stoccare grandi quantità.',
   'pellet6.faq.q5': 'Dove consegnate il pellet da 6 mm?',
   'pellet6.faq.a5':
-    'Consegniamo in Italia, in container e a carico completo (24 t), così come in Estonia, nei Paesi baltici e in qualsiasi altro paese. È possibile anche il ritiro presso il nostro magazzino di Loo, alle porte di Tallinn.',
+    'In Italia e in qualsiasi altro paese consegniamo in container e a carico completo (24 t). In Estonia, Tallinn e contea di Harju comprese, consegniamo con scarico da 1 bancale. Il ritiro è possibile nel magazzino di Loo ({street}), a 3 minuti d’auto dal confine di Tallinn.',
   'pellet6.faq.q6': 'Il pellet contiene additivi?',
   'pellet6.faq.a6':
     'No. Il pellet è prodotto con segatura fresca di conifera (pino, abete rosso), senza colle, leganti o additivi chimici: un combustibile naturale al 100% e rinnovabile.',
-  'pellet6.cta.title': 'Ti serve il pellet da 6 mm?',
-  'pellet6.cta.text':
-    'Indicaci quantità, confezione e indirizzo di consegna: ti invieremo un preventivo entro un giorno lavorativo.',
-  'pellet6.cta.button': 'Richiedi un preventivo',
+
+  // --- 8 mm pellets page (shares the 6 mm page’s component) -----------------
+  'pellet8.meta.title': 'Pellet di legno 8 mm ENplus A1 per centrali | KR Wood',
+  'pellet8.meta.description':
+    'Pellet di legno 8 mm ENplus A1 per caldaie e centrali termiche: {calorific}, ceneri {ash}. Sacchi da {bagKg} kg o big bag. Consegna in Italia a carico completo.',
+  'pellet8.hero.title': 'Pellet 8 mm',
+  'pellet8.hero.titleAccent': 'Per caldaie potenti e centrali termiche',
+  'pellet8.answer.text':
+    'KR-Wood OÜ fornisce pellet di legno da 8 mm ENplus® A1 a {price} a tonnellata (IVA estone {vat}% inclusa): in sacchi da {bagKg} kg su bancale ({palletKg} kg) o in big bag da {bigBagKg} kg. Il pellet, 100% legno di conifera, ha un potere calorifico di {calorific} e ceneri {ash}. In Italia consegniamo a carico completo da {min} tonnellate; dal magazzino di Loo ({street}, al confine di Tallinn) vendiamo da 1 bancale.',
+  'pellet8.overview.title': 'Pellet da 8 mm di qualità ENplus A1',
+  'pellet8.overview.p1':
+    'È lo stesso legno in un formato più grande: segatura fresca di conifera (pino, abete rosso) pressata senza colle, leganti o additivi chimici. La classe è ENplus A1, il livello più alto della certificazione europea per il pellet di legno.',
+  'pellet8.overview.p2':
+    'Il pellet più grosso serve agli impianti con coclea e bruciatore progettati per questo diametro: caldaie potenti, centrali termiche modulari e bruciatori industriali. Prima dell’acquisto controlla la scheda del bruciatore: riporta il diametro ammesso.',
+  'pellet8.benefits.title': 'Perché le centrali termiche scelgono l’8 mm',
+  'pellet8.benefits.b1.title': 'Lo stesso calore del 6 mm',
+  'pellet8.benefits.b1.text':
+    'Potere calorifico {calorific}. Il diametro non lo cambia, quindi i consumi non vanno ricalcolati.',
+  'pellet8.benefits.b2.title': 'Meno fermi per la pulizia',
+  'pellet8.benefits.b2.text':
+    'Ceneri {ash}: bruciatore e scambiatore restano puliti più a lungo e c’è poca cenere da smaltire.',
+  'pellet8.benefits.b3.title': 'Facile da caricare in grandi quantità',
+  'pellet8.benefits.b3.text':
+    'Il big bag da {bigBagKg} kg si solleva dalle maniglie con il carrello elevatore e si svuota dal fondo direttamente nella tramoggia.',
+  'pellet8.benefits.b4.title': 'Alimentazione regolare',
+  'pellet8.benefits.b4.text':
+    'ENplus A1 significa diametro uniforme, alta densità e poche polveri: la coclea alimenta il bruciatore senza strappi.',
+  'pellet8.specs.title': 'Specifiche del pellet da 8 mm',
+  'pellet8.fit.title': 'Dove usare il pellet da 8 mm',
+  'pellet8.fit.i1': 'Caldaie a pellet potenti, domestiche e commerciali',
+  'pellet8.fit.i2': 'Centrali termiche modulari',
+  'pellet8.fit.i3': 'Centrali termiche industriali con bruciatori per pellet da 8 mm',
+  'pellet8.limit.i1': 'Stufe a pellet e bruciatori progettati per il 6 mm',
+  'pellet8.compare.title': 'Pellet da 8 mm o da 6 mm?',
+  'pellet8.compare.lead':
+    'Potere calorifico, ceneri e umidità sono gli stessi. Decide l’impianto: la misura della coclea e il diametro ammesso dalla scheda del bruciatore.',
+  'pellet8.compare.link': 'Vedi il pellet da 6 mm',
+  'pellet8.faq.title': 'Pellet da 8 mm: domande frequenti',
+  'pellet8.faq.q1': 'In cosa si distingue il pellet da 8 mm da quello da 6 mm?',
+  'pellet8.faq.a1':
+    'Solo nel diametro. Entrambi sono di classe ENplus A1: potere calorifico {calorific}, ceneri {ash}, umidità {moisture}. L’8 mm è per caldaie potenti e centrali termiche, il 6 mm per caldaie domestiche e stufe a pellet.',
+  'pellet8.faq.q2': 'Quanto costa il pellet da 8 mm e in quali confezioni si trova?',
+  'pellet8.faq.a2':
+    'Il pellet da 8 mm costa {price} {perTon}: è il prezzo al dettaglio da 1 bancale o big bag. {vatNote} Un bancale di sacchi da {bagKg} kg ({bags}, {palletKg} kg) costa {palletPrice}, un big bag da {bigBagKg} kg {bigBagPrice}.',
+  'pellet8.faq.q3': 'Come si riceve il pellet da 8 mm: consegna o ritiro?',
+  'pellet8.faq.a3':
+    'In Italia consegniamo a carico completo da {min} tonnellate all’indirizzo indicato. Quantità minori si ritirano nel magazzino di Loo ({street}, al confine di Tallinn), {hours}, oppure si ricevono in Estonia.',
+  'pellet8.faq.q4': 'Vendete il pellet da 8 mm all’ingrosso?',
+  'pellet8.faq.a4':
+    'Sì, a carico completo da {min} tonnellate: in Estonia, nei Paesi baltici e nel resto dell’UE, con certificato di qualità per ogni lotto. Il prezzo all’ingrosso è su richiesta.',
+  'pellet8.faq.q5': 'Come capisco se la mia caldaia richiede l’8 mm?',
+  'pellet8.faq.a5':
+    'Guarda la scheda della caldaia o del bruciatore: il produttore vi indica il diametro ammesso. Se è 6 mm, l’8 mm non va bene, perché la coclea può bloccarsi. Se la scheda manca, chiedi al produttore o al rivenditore della caldaia.',
   'specs.d8.title': 'Pellet 8 mm',
   'specs.d8.desc': 'Ideale per grandi centrali termiche, bruciatori industriali e consumi elevati.',
   'specs.d8.badge': 'Industriale',
@@ -2120,6 +3266,10 @@ const it: Dictionary = {
   'specs.value.moisture': '≤ 8 %',
   'specs.value.density': '≥ 650 kg/m³',
   'specs.value.fines': '≤ 1 %',
+  'specs.row.retailPrice': 'Prezzo al dettaglio',
+  'specs.row.wholesalePrice': 'Prezzo all’ingrosso',
+  'specs.value.retail': '{price} {perTon}, IVA {vat}% inclusa',
+  'specs.value.wholesale': 'Su richiesta, da {min} tonnellate (carico completo)',
 
   'price.label': 'Prezzo',
   'price.perTon': 'a tonnellata',
@@ -2127,7 +3277,10 @@ const it: Dictionary = {
   // English and Polish name the Estonian rate the same way.
   'price.vatIncluded': 'IVA estone al {vat}% inclusa',
   'price.netLabel': 'IVA esclusa',
-  'price.wholesaleNote': 'Prezzo all’ingrosso valido per ordini a partire da {min} tonnellate',
+  'price.wholesaleNote': 'Ingrosso da {min} tonnellate: prezzo su richiesta',
+  'price.retail.palletOrBigbag': 'Prezzo al dettaglio da 1 bancale o big bag',
+  'price.retail.bigbag': 'Prezzo al dettaglio da 1 big bag',
+  'price.retail.pallet': 'Prezzo al dettaglio da 1 bancale',
 
   'packaging.eyebrow': 'Confezioni',
   'packaging.title': 'Confezioni e consegna',
@@ -2147,11 +3300,42 @@ const it: Dictionary = {
   'packaging.bigbag.spec3': 'Scarico dal fondo',
   'packaging.delivery.title': 'Consegna in Italia e in Europa',
   'packaging.delivery.desc':
-    'Consegniamo in Italia, in container e a carico completo, così come in Estonia, nei Paesi baltici e in qualsiasi altro paese. È possibile anche il ritiro presso il nostro magazzino di Loo, alle porte di Tallinn.',
+    'Consegniamo in Italia e in qualsiasi altro paese, in container e a carico completo. In Estonia, Tallinn e contea di Harju comprese, consegniamo da 1 bancale. Il ritiro è possibile nel magazzino di Loo, a 3 minuti d’auto dal confine di Tallinn.',
   'packaging.delivery.spec1': 'Consegna in Italia',
   'packaging.delivery.spec2': 'Estonia, Paesi baltici e UE',
   'packaging.delivery.spec3': 'Bilico completo da 24 t',
   'packaging.cta': 'Richiedi un preventivo',
+
+  // --- Where a product fits, fuel comparison, pickup and delivery -----------
+  'fit.yes': 'Adatto a',
+  'fit.no': 'Non adatto a',
+  'fit.limit.woodStoves':
+    'Stufe e camini a legna senza bruciatore a pellet: per questi ci sono i bricchetti di torba',
+  'compare.eyebrow': 'Confronto',
+  'compare.title': 'Confronta i quattro combustibili',
+  'compare.lead':
+    'Pellet, lignina e bricchetti di torba in un’unica tabella: prezzo, confezione, potere calorifico e apparecchio adatto. Prezzi al dettaglio, da 1 bancale o big bag.',
+  'compare.col.fuel': 'Combustibile',
+  'compare.col.price': 'Prezzo (IVA {vat}% inclusa)',
+  'compare.col.use': 'Per quali apparecchi',
+  'compare.peatAsh': 'Più alte che nel pellet',
+  'compare.use.pellet6': 'Caldaie e stufe a pellet domestiche, bruciatori automatici',
+  'compare.use.pellet8': 'Caldaie a pellet potenti, centrali termiche modulari e industriali',
+  'compare.use.lignin':
+    'Caldaie industriali a combustibile solido e a pellet, impianti di cogenerazione',
+  'compare.use.peat':
+    'Stufe e cucine a legna, inserti per camino chiusi, caldaie a combustibile solido',
+  'local.eyebrow': 'Magazzino e consegna',
+  'local.title': 'Ritiro al confine di Tallinn (Loo) e consegna nella contea di Harju',
+  'local.pickup.title': 'Ritiro in magazzino',
+  'local.pickup.text':
+    '{street}, Loo: a 3 minuti d’auto dal confine di Tallinn e dal quartiere Lasnamäe. Da 1 bancale o big bag, {hours}.',
+  'local.delivery.title': 'Consegna con scarico',
+  'local.delivery.text':
+    'Consegniamo a Tallinn, Maardu, Viimsi, nei comuni di Rae e Jõelähtme, in tutta la contea di Harju e nel resto dell’Estonia, con scarico tramite sponda idraulica e transpallet o camion con gru.',
+  'local.wholesale.title': 'Ingrosso a carico completo',
+  'local.wholesale.text':
+    'Da {min} tonnellate verso l’Italia, l’Estonia, i Paesi baltici e il resto dell’UE, con certificato di qualità per ogni lotto. Prezzo all’ingrosso su richiesta.',
 
   'faq.eyebrow': 'FAQ',
   'faq.title': 'Domande frequenti sul pellet di legno',
@@ -2170,7 +3354,7 @@ const it: Dictionary = {
     'ENplus è la certificazione europea di qualità del pellet di legno e A1 è la sua classe più alta. Significa diametro uniforme, alta densità, basso contenuto di ceneri e minimo contenuto di fini: un pellet che brucia in modo pulito e mantiene puliti stufa, caldaia e canna fumaria.',
   'faq.q3': 'Quanto costa il pellet di legno?',
   'faq.a3':
-    'Il pellet di legno ENplus A1 da 6 mm costa {price6} {perTon} (prezzo all’ingrosso per ordini a partire da {min} tonnellate), quello da 8 mm {price8} {perTon}. {vatNote} Per un preventivo preciso, indicaci quantità, confezione e indirizzo di consegna.',
+    'Il pellet di legno ENplus A1 costa {price6} {perTon} da 6 mm e {price8} {perTon} da 8 mm: è il prezzo al dettaglio da 1 bancale o big bag. {vatNote} Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso. Per un preventivo preciso, indicaci quantità, confezione e indirizzo di consegna.',
   'faq.q4': 'Meglio i sacchi da 15 kg o il big bag?',
   'faq.a4':
     'I sacchi da 15 kg sono forniti su bancale: 65 sacchi, 975 kg per bancale, cellofanati e protetti dalle intemperie. Facili da movimentare e da stoccare, sono ideali per l’uso domestico. Il big bag da 1000 kg ha maniglie di sollevamento e scarico dal fondo: è la soluzione più conveniente per stoccare grandi quantità.',
@@ -2179,7 +3363,7 @@ const it: Dictionary = {
     'Il pellet va tenuto all’asciutto: l’umidità lo danneggia e ne riduce il potere calorifico. I nostri bancali sono cellofanati e protetti dalle intemperie, ma i sacchi aperti e i big bag vanno conservati al chiuso o sotto una tettoia.',
   'faq.q6': 'Dove consegnate il pellet di legno?',
   'faq.a6':
-    'Consegniamo in Italia, in container e a carico completo (24 t), così come in Estonia, nei Paesi baltici e in qualsiasi altro paese. È possibile anche il ritiro presso il nostro magazzino di Loo, alle porte di Tallinn.',
+    'Consegniamo in Italia e in qualsiasi altro paese, in container e a carico completo (24 t). In Estonia, Tallinn e contea di Harju comprese, consegniamo da 1 bancale. Il ritiro è possibile nel magazzino di Loo ({street}), a 3 minuti d’auto dal confine di Tallinn.',
   'faq.q7': 'Il pellet contiene additivi?',
   'faq.a7':
     'No. Il pellet è prodotto con segatura fresca di conifera (pino, abete rosso), senza colle, leganti o additivi chimici: un combustibile naturale al 100% e rinnovabile.',
@@ -2223,13 +3407,38 @@ const it: Dictionary = {
   'contact.role.legend': 'Chi sei?',
   'contact.role.private': 'Cliente privato',
   'contact.role.company': 'Azienda con partita IVA',
-  'contact.warehouse.title': 'Magazzino a Loo',
+  'contact.warehouse.title': 'Magazzino a Loo, al confine di Tallinn',
   'contact.warehouse.text':
-    'Puoi ritirare l\'ordine di persona nel nostro magazzino a Loo, alle porte di Tallinn.',
+    'Puoi ritirare l’ordine di persona, da 1 bancale: il magazzino è a 3 minuti d’auto dal confine di Tallinn e dal quartiere Lasnamäe. Consegniamo anche a Tallinn e in tutta la contea di Harju.',
   'contact.warehouse.map': 'Apri sulla mappa',
   'bar.call': 'Chiama',
   'contact.whatsappMessage':
     'Buongiorno! Vorrei richiedere un preventivo per il pellet di legno.',
+
+  // --- Order card and order form -------------------------------------------
+  'order.stock': 'Disponibile a Loo',
+  'order.quick': 'Ordina',
+  'order.whatsappMessage': 'Buongiorno! Vorrei ordinare: {product}.',
+  'order.eyebrow': 'Ordine',
+  'order.title': 'Calcola il prezzo e ordina',
+  'order.subtitle':
+    'Scegli prodotto e quantità e vedi subito il prezzo della merce. Confermiamo ordine e consegna entro un giorno lavorativo.',
+  'order.product': 'Prodotto',
+  'order.quantity': 'Quantità',
+  'order.format.bags': 'Bancale da {palletKg} kg ({bags} × {bagKg} kg)',
+  'order.format.bigbag': 'Big bag da {bigBagKg} kg',
+  'order.format.pallet': 'Bancale da {peatPalletKg} kg ({packs})',
+  'order.format.tons': 'A tonnellate',
+  'order.method': 'Consegna o ritiro',
+  'order.pickup': 'Ritiro a Loo, {street}',
+  'order.delivery': 'Consegna all’indirizzo',
+  'order.address': 'Indirizzo di consegna',
+  'order.addressPlaceholder': 'Via, numero civico, città',
+  'order.contactHint': 'Telefono o e-mail: ne basta uno.',
+  'order.total': 'Prezzo della merce',
+  'order.deliveryNote': 'Il costo della consegna sarà indicato nella risposta.',
+  'order.wholesaleTotal': 'Prezzo all’ingrosso su richiesta',
+  'order.submit': 'Invia ordine',
 
   'footer.tagline':
     'Pellet di legno premium dall’Estonia. Qualità ENplus A1, consegne affidabili e prezzi trasparenti.',
@@ -2252,7 +3461,7 @@ const it: Dictionary = {
     'KR Wood rispetta la tua privacy e tratta i dati personali in conformità al Regolamento generale sulla protezione dei dati dell’Unione europea (GDPR). La presente informativa spiega quali dati raccogliamo e come li utilizziamo.',
   'privacy.s1.title': 'Quali dati raccogliamo',
   'privacy.s1.body':
-    'Quando compili il modulo di contatto, raccogliamo nome, indirizzo e-mail, numero di telefono e testo del messaggio. Ci fornisci questi dati volontariamente al momento dell’invio della richiesta.',
+    'Quando compili il modulo di contatto o d’ordine, raccogliamo nome, indirizzo e-mail, numero di telefono, contenuto del messaggio e dati dell’ordine, compreso l’indirizzo di consegna. Li fornisci volontariamente.',
   'privacy.s2.title': 'Come utilizziamo i dati',
   'privacy.s2.body':
     'Utilizziamo i tuoi dati esclusivamente per rispondere alla tua richiesta, preparare un preventivo ed evadere l’eventuale ordine. Non utilizziamo i tuoi dati a fini di marketing senza uno specifico consenso.',
@@ -2287,10 +3496,8 @@ const it: Dictionary = {
   'lignin.hero.badge': '8 mm · Big Bag 1000 kg',
   'lignin.hero.title': 'Pellet di lignina',
   'lignin.hero.titleAccent': 'Combustibile ad alta densità energetica e materia prima industriale',
-  'lignin.hero.lead':
-    'La lignina è il polimero naturale che conferisce resistenza al legno, nonché una delle frazioni più energetiche della biomassa. Pressata in pellet da 8 mm e fornita in big bag da 1000 kg, sviluppa più calore del normale pellet di legno e alimenta numerosi settori industriali, ben oltre il locale caldaia.',
-  'lignin.hero.ctaPrimary': 'Richiedi un preventivo',
-  'lignin.hero.ctaSecondary': 'Vedi i dati tecnici',
+  'lignin.answer.text':
+    'KR-Wood OÜ vende pellet di lignina da 8 mm ad alta densità energetica a {price} a tonnellata (IVA estone {vat}% inclusa), in big bag industriali da {bigBagKg} kg. Potere calorifico {calorific}, ceneri {ash}, umidità {moisture}. In Italia consegniamo a carico completo da {min} tonnellate; dal magazzino di Loo ({street}, al confine di Tallinn) vendiamo da 1 big bag.',
 
   'lignin.overview.eyebrow': 'Il prodotto',
   'lignin.overview.title': 'Che cos’è il pellet di lignina',
@@ -2320,6 +3527,9 @@ const it: Dictionary = {
     'Impianti di asfalto e produttori di calcestruzzo che impiegano la lignina come modificante o fluidificante',
   'lignin.audience.a3': 'Aziende chimiche e bioraffinerie che si approvvigionano di lignina come materia prima',
   'lignin.audience.a4': 'Aziende agroindustriali e mangimistiche che realizzano adsorbenti e ammendanti del suolo',
+  'lignin.limit.i1': 'Camini e stufe domestiche',
+  'lignin.limit.i2':
+    'Caldaie a pellet domestiche: con ceneri {ash} serve un bruciatore a pulizia meccanica',
 
   'lignin.specs.title': 'Dati tecnici',
   'lignin.specs.subtitle':
@@ -2389,18 +3599,14 @@ const it: Dictionary = {
     'Aggiunta al bitume e all’asfalto, la lignina prolunga la vita utile delle pavimentazioni stradali e rallenta l’invecchiamento del bitume. Nel calcestruzzo i lignosolfonati agiscono da fluidificanti. Dalla lignina si ricavano inoltre adsorbenti per mangimi, ammendanti, vanillina, resine, fibra di carbonio e carbone attivo; si impiega anche nei fluidi di perforazione, nelle sabbie da fonderia e nella bonifica degli sversamenti di petrolio.',
   'lignin.faq.q5': 'Come viene consegnato il pellet di lignina?',
   'lignin.faq.a5':
-    'Il pellet di lignina è fornito in big bag da 1000 kg, che grazie alle maniglie di sollevamento si movimentano con carrello elevatore o sollevatore telescopico. Consegniamo in Italia, così come in Estonia, nei Paesi baltici e nel resto d’Europa.',
+    'Il pellet di lignina è fornito in big bag da 1000 kg, che grazie alle maniglie di sollevamento si movimentano con carrello elevatore o sollevatore telescopico. In Italia e nel resto d’Europa consegniamo a carico completo da {min} tonnellate; singoli big bag si ritirano nel magazzino di Loo, alle porte di Tallinn, o si ricevono in Estonia.',
   'lignin.faq.q6': 'Quanto costa il pellet di lignina?',
   'lignin.faq.a6':
-    'Il pellet di lignina costa {price} {perTon}. {vatNote} Per un preventivo preciso, indicaci la quantità desiderata e l’indirizzo di consegna.',
+    'Il pellet di lignina costa {price} {perTon}: è il prezzo al dettaglio da 1 big bag. {vatNote} Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso. Per un preventivo preciso, indicaci quantità e indirizzo di consegna.',
   'lignin.faq.q7': 'Ogni consegna è accompagnata da un certificato di analisi?',
   'lignin.faq.a7':
     'Sì. I valori riportati nella tabella dei dati tecnici sono quelli tipici di questa classe; i dati esatti di ogni lotto sono confermati nel certificato di analisi che lo accompagna.',
 
-  'lignin.cta.title': 'Hai bisogno di grandi quantità di pellet di lignina?',
-  'lignin.cta.text':
-    'Indicaci il fabbisogno annuo in tonnellate, il luogo di consegna e l’impiego previsto: ti invieremo un preventivo insieme al certificato di analisi.',
-  'lignin.cta.button': 'Richiedi un preventivo',
 
   // --- Peat briquettes landing page ----------------------------------------
   'nav.peat': 'Bricchetti di torba',
@@ -2409,19 +3615,16 @@ const it: Dictionary = {
   'peat.meta.description':
     'Bricchetti di torba per casa e industria: combustione lunga e regolare, circa 4,2 kWh/kg, basso tenore di zolfo. Disponibili in Estonia, 1000 kg per bancale.',
 
-  'peat.stock': 'Disponibili a magazzino',
   'peat.hero.title': 'Bricchetti di torba',
   'peat.hero.titleAccent': 'Calore lungo e costante per casa e industria',
-  'peat.hero.lead':
-    'Il bricchetto di torba è torba essiccata e pressata ad alta pressione in un blocco compatto e regolare, che prende fuoco facilmente da un fuoco già avviato e arde lentamente per ore. Una sola carica mantiene calde stufa o caldaia per tutta la notte.',
-  'peat.hero.ctaPrimary': 'Richiedi un preventivo',
-  'peat.hero.ctaWhatsapp': 'Chiedi su WhatsApp',
-  'peat.whatsappMessage': 'Buongiorno! Vorrei ordinare i bricchetti di torba.',
+  'peat.answer.text':
+    'KR-Wood OÜ vende bricchetti di torba pressata a {price} a tonnellata (IVA estone {vat}% inclusa), su bancale da {peatPalletKg} kg ({packs}). Il potere calorifico è {calorific} e, riducendo l’aria, la brace dura {burn}. Si ritirano nel magazzino di Loo ({street}, al confine di Tallinn) o si ricevono in Estonia da 1 bancale; in Italia consegniamo a carico completo da {min} tonnellate.',
 
   'peat.row.form': 'Forma',
   'peat.row.burn': 'Durata di combustione',
   'peat.row.availability': 'Disponibilità',
   'peat.row.pallet': 'Bancale',
+  'peat.row.equiv': 'Energia di 1 tonnellata',
   'peat.value.material': 'Torba fresata',
   'peat.value.form': 'Bricchetto pressato, senza leganti',
   'peat.value.calorific': '≈ 4,2 kWh/kg',
@@ -2490,6 +3693,7 @@ const it: Dictionary = {
   'peat.uses.industry.i5': 'Piscine e centri benessere',
   'peat.uses.industry.i6': 'Centrali termiche industriali e comunali',
   'peat.uses.industry.i7': 'Centrali termoelettriche',
+  'peat.limit.i1': 'Bruciatori automatici e stufe a pellet: richiedono pellet da 6 o 8 mm',
 
   'peat.specs.title': 'Dati tecnici',
   'peat.specs.subtitle':
@@ -2548,7 +3752,7 @@ const it: Dictionary = {
     'Entrambi sono adatti a stufe e caldaie a combustibile solido caricate a mano. I bricchetti di legno danno un po’ più di calore per chilogrammo ({woodCalorific}, contro {calorific} della torba), bruciano più caldi e più in fretta, con una fiamma più viva, e lasciano poca cenere. I bricchetti di torba ardono più a lungo e in modo più uniforme, quindi sono la scelta migliore per la notte, ma lasciano sensibilmente più cenere. Molti li combinano: legno per scaldare in fretta, torba per mantenere il calore per ore.',
   'peat.faq.q5': 'Quanto costano i bricchetti di torba?',
   'peat.faq.a5':
-    'I bricchetti di torba costano {price} {perTon} (un bancale: {packaging}). {wholesale}{vatNote} Per un preventivo preciso, indicaci la quantità desiderata e l’indirizzo di consegna. I bricchetti di torba sono disponibili a magazzino.',
+    'I bricchetti di torba costano {price} {perTon} (un bancale: {packaging}): è il prezzo al dettaglio da 1 bancale. {vatNote} Da {min} tonnellate (carico completo) prepariamo un’offerta all’ingrosso. Sono disponibili a magazzino: si ritirano a Loo o si ricevono con consegna.',
   'peat.faq.q6': 'La cenere dei bricchetti di torba si può usare in giardino?',
   'peat.faq.a6':
     'Sì, con moderazione. La cenere è ricca di calcio ({calcium}) e fortemente alcalina (pH {ph}), quindi in giardino agisce soprattutto come la calce; contiene poco potassio e poco azoto. Spargi la cenere fredda in uno strato sottile sui terreni acidi, ma non sotto le piante acidofile né sulle aiuole di patate. È più abbondante di quella dei bricchetti di legno, quindi il cassetto della cenere va svuotato più spesso.',
@@ -2560,14 +3764,7 @@ const it: Dictionary = {
   'peat.faq.a8':
     'I bricchetti di torba sono forniti in confezioni su bancale: un bancale contiene {packaging}. Per un preventivo, indicaci la quantità di cui hai bisogno e l’indirizzo di consegna.',
 
-  'peat.cta.title': 'Ti servono bricchetti di torba?',
-  'peat.cta.text':
-    'Indicaci la quantità di cui hai bisogno e dove consegnarla: ti invieremo il prezzo e le condizioni di consegna. I bricchetti di torba sono disponibili a magazzino, con possibilità di ritiro presso il nostro magazzino di Loo, alle porte di Tallinn.',
 
-  'peat.teaser.title': 'Disponibili anche i bricchetti di torba',
-  'peat.teaser.text':
-    'Per stufe e caldaie a combustibile solido: una combustione lunga e regolare per tutta la notte. Prezzo: {price} {perTon}. {vatNote}',
-  'peat.teaser.link': 'Scopri i bricchetti di torba',
 
   // Peat briquette card in the home page's product grid (02.12.2026).
   'specs.peat.desc':
@@ -2599,7 +3796,7 @@ const it: Dictionary = {
 
 /* -------------------------------------------------------------------------- */
 
-export const ui: Record<Lang, Dictionary> = { et, en, pl, it };
+export const ui: Record<Lang, Dictionary> = { et, ru, en, pl, it };
 
 /* -------------------------------------------------------------------------- */
 /* Market-specific copy                                                      */
@@ -2608,7 +3805,7 @@ export const ui: Record<Lang, Dictionary> = { et, en, pl, it };
 /**
  * Copy that deliberately exists in one market only.
  *
- * The three dictionaries above are exhaustive on purpose — a key missing from
+ * The dictionaries above are exhaustive on purpose — a key missing from
  * one of them is a bug, and `npm run check` catches it. This layer is the
  * opposite: the keys here are *expected* to be absent from most locales,
  * because the section they drive is written for a single market. Translating
@@ -2631,7 +3828,7 @@ const plOnly = {
 
   'lignin.trade.i1.title': 'Pełne tiry 24 t',
   'lignin.trade.i1.text':
-    'Podstawowa jednostka sprzedaży to pełna naczepa big bagów 1000 kg, czyli pellet 24t. Przy takim wolumenie koszt transportu na tonę jest najniższy.',
+    'Do Polski sprzedajemy pełne naczepy big bagów 1000 kg, czyli pellet 24t. Przy takim wolumenie koszt transportu na tonę jest najniższy.',
 
   'lignin.trade.i2.title': 'Dostawa na terenie całej Polski',
   'lignin.trade.i2.text':

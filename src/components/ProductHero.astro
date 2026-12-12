@@ -1,0 +1,104 @@
+---
+/**
+ * First screen of every product page (owner's brief, 11.12.2026, block 3):
+ *
+ *   1. breadcrumbs  Home → product
+ *   2. the H1 and «Кратко о товаре»: a short answer, the first paragraph of the
+ *      page, written to be quoted by search and AI engines as it stands
+ *   3. the order and price card (<OrderCard>)
+ *
+ * plus three headline figures under the answer. The breadcrumb trail is the
+ * one the page's BreadcrumbList in the JSON-LD describes (Layout.astro).
+ */
+import { getLangFromUrl, useTranslations, localizePath } from '../i18n/utils';
+import { PRODUCT_NAME } from '../config/products';
+import type { ProductKey } from '../config/pricing';
+import OrderCard from './OrderCard.astro';
+
+interface Props {
+  product: ProductKey;
+  /** The H1, and its second line in the accent colour. */
+  title: string;
+  titleAccent: string;
+  /** The short answer, placeholders already filled. */
+  answer: string;
+  /** Small pill above the H1; omitted when empty. */
+  badge?: string;
+  /** Up to three headline figures. */
+  facts: { label: string; value: string }[];
+}
+
+const { product, title, titleAccent, answer, badge = '', facts } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section class="relative overflow-hidden bg-forest-950 py-16 lg:py-24">
+  <div
+    class="pointer-events-none absolute -right-32 -top-32 size-[34rem] rounded-full bg-wood-600/15 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-16">
+    <div>
+      <nav aria-label="Breadcrumb" class="mb-6">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-stone-400">
+          <li>
+            <a href={localizePath('/', lang)} class="transition-colors hover:text-wood-300">
+              {t('breadcrumb.home')}
+            </a>
+          </li>
+          <li aria-hidden="true" class="text-stone-400">→</li>
+          <li class="font-semibold text-wood-300" aria-current="page">{t(PRODUCT_NAME[product])}</li>
+        </ol>
+      </nav>
+
+      {
+        badge !== '' && (
+          <p
+            data-animate
+            class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-wood-100 ring-1 ring-inset ring-white/20"
+          >
+            {badge}
+          </p>
+        )
+      }
+
+      <h1
+        data-animate
+        style="--animate-delay:80ms"
+        class="mt-6 text-[2rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]"
+      >
+        {title}
+        <span class="mt-2 block text-xl text-gradient-wood sm:text-3xl lg:text-[2rem]">
+          {titleAccent}
+        </span>
+      </h1>
+
+      <!-- The short answer: the first paragraph of the page -->
+      <div
+        data-animate
+        style="--animate-delay:140ms"
+        class="mt-8 rounded-2xl border-l-4 border-wood-500 bg-white/[0.06] p-5 sm:p-6"
+      >
+        <h2 class="text-sm font-bold uppercase tracking-wider text-wood-200">{t('answer.title')}</h2>
+        <p class="mt-2 text-[1.0625rem] leading-relaxed text-stone-200">{answer}</p>
+      </div>
+
+      <dl data-animate style="--animate-delay:200ms" class="mt-10 grid grid-cols-3 gap-4 border-t border-white/15 pt-7">
+        {
+          facts.map((fact) => (
+            <div class="flex flex-col">
+              <dt class="order-2 mt-1 text-xs font-medium uppercase tracking-wider text-stone-400">{fact.label}</dt>
+              <dd class="order-1 text-lg font-extrabold text-white sm:text-2xl">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <OrderCard product={product} />
+  </div>
+</section>

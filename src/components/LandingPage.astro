@@ -2,7 +2,7 @@
 /**
  * Shared body of the landing page.
  *
- * The locale routes (/, /en/, /pl/, /it/) are thin wrappers around this
+ * The locale routes (/, /ru/, /en/, /pl/, /it/) are thin wrappers around this
  * component. Each section resolves its own language from `Astro.url`, so
  * nothing needs to be threaded through as props.
  */
@@ -13,13 +13,18 @@ import Calculator from './Calculator.astro';
 import Packaging from './Packaging.astro';
 import LandingFaq from './LandingFaq.astro';
 import Contact from './Contact.astro';
+import FuelTable from './FuelTable.astro';
+import LocalDelivery from './LocalDelivery.astro';
 ---
 
 <Hero />
 {/* The products come straight after the hero (owner, 02.12.2026); the bento follows. */}
 <Specs />
+{/* All four fuels side by side, and pickup / delivery (owner's brief, 11.12.2026). */}
+<FuelTable class="bg-stone-100/70" />
 <Features />
 <Calculator />
 <Packaging />
+<LocalDelivery class="bg-stone-100/70" />
 <LandingFaq />
 <Contact />

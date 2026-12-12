@@ -9,8 +9,9 @@ interface Props {
   /** `light` inverts the colours for use on dark backgrounds. */
   variant?: 'dark' | 'light';
   /**
-   * Tighter padding, for the phone header bar. Four languages, the logo and
-   * the menu button only fit a 360px screen with the pills this size.
+   * Tighter padding, used in both header bars. Five languages, the logo and
+   * the menu button only fit a 360px screen with the pills this size
+   * (narrower still below 400px).
    */
   compact?: boolean;
 }
@@ -58,7 +59,7 @@ const idleItem =
             lang={option.tag}
             aria-current={option.isActive ? 'true' : undefined}
             title={option.name}
-            class={`block rounded-full py-1 text-xs font-bold uppercase tracking-wide transition-all duration-200 ${compact ? 'px-2' : 'px-2.5'} ${
+            class={`block rounded-full py-1 text-xs font-bold uppercase tracking-wide transition-all duration-200 ${compact ? 'px-1.5 min-[400px]:px-2' : 'px-2.5'} ${
               option.isActive ? activeItem : idleItem
             }`}
           >

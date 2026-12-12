@@ -1,7 +1,9 @@
 # KR Wood — krwood.ee
 
-Single-page marketing site for KR Wood, a premium wood pellet supplier in Estonia.
-Static build, three languages, deployed automatically to Radicenter shared hosting.
+Marketing site for KR Wood, a wood pellet and peat briquette supplier with a
+warehouse in Loo, next to Tallinn. Static build: a landing page and four
+product pages in five languages (et, ru, en, pl, it) — 30 indexable pages —
+deployed over SSH to Radicenter shared hosting.
 
 **Stack:** [Astro](https://astro.build) 5 (SSG) · [Tailwind CSS](https://tailwindcss.com) 4 · TypeScript
 
@@ -21,10 +23,13 @@ npm run dev        # http://localhost:4321
 | `npm run preview` | Serve `dist/` locally, exactly as it will be deployed |
 | `npm run check` | Type-check `.astro` + `.ts`, **and verify no translation key is missing** |
 | `npm run check:pricing` | Verify every built page prices every product, in the JSON-LD and on the page. Needs a build first |
+| `npm run check:pages` | Page rules from the 2026-12 rework: unique titles, descriptions and H1s, mutual canonicals and hreflang, one `@graph` per page, FAQ = `FAQPage`, tables and llms files present. Needs a build |
+| `npm run check:sitemap` | Sitemap against the built pages, both ways. Needs a build |
 
-`check:pricing` takes an optional directory, so the deployed site can be held
-to the same assertions after downloading it:
-`npm run check:pricing -- ./downloaded-site`
+All three take an optional directory instead of `dist/`, so the deployed site
+can be held to the same assertions after downloading it:
+`npm run check:pricing -- ./downloaded-site`. `deploy.sh` runs all three on
+`dist/` before anything is uploaded.
 
 ---
 
@@ -33,7 +38,7 @@ to the same assertions after downloading it:
 All company, contact and legal details live in **`src/config/site.ts`**, and
 nothing else hard-codes them. Editing that one file updates the contact
 section, the footer, the `tel:` / `mailto:` links and the Schema.org JSON-LD
-in `<head>` together, across all three locales.
+in `<head>` together, across all five locales.
 
 | Field | Value |
 | --- | --- |
@@ -81,29 +86,35 @@ All prices live in **`src/config/pricing.ts`**. Both the price a visitor sees
 and the Schema.org `Offer` in the JSON-LD are built from that one file, so the
 visible price and the structured data cannot drift apart.
 
-| Product | Price | Minimum order |
-| --- | --- | --- |
-| Graanulid 6 mm | €400 / t | 24 t — a full truck load |
-| Graanulid 8 mm | €400 / t | — |
-| Ligniini pelletid | €390 / t | — |
-| Turbabrikett | €390 / t | 24 t — wholesale price |
+| Product | Price per tonne | Retail from | Pack prices shown |
+| --- | --- | --- | --- |
+| Wood pellets 6 mm | €400 | 1 pallet or Big Bag | pallet 975 kg €390 · Big Bag 1000 kg €400 |
+| Wood pellets 8 mm | €400 | 1 pallet or Big Bag | the same |
+| Lignin pellets | €390 | 1 Big Bag | Big Bag 1000 kg €390 |
+| Peat briquettes | €390 | 1 pallet | pallet 1000 kg (96 packs) €390 |
 
-**Peat briquettes: €390 per pallet**, which is one tonne (96 packs, 1000 kg),
-so it fits the per-tonne scheme below unchanged. Price, pack count and pallet
-weight confirmed by the owner on 11 December 2026. First priced on
-3 November 2026; until then it was "on request" and the page had no `Product`
-node. Now the page shows `<PriceTag>` in its hero, carries a `Product` node with
-`buildOffer('peatBriquettes', …)` (same `@id` as in the offer catalogue), and
-the FAQ answer and the landing-page teaser quote the amount through `{price}`
-placeholders, so changing the number in `src/config/pricing.ts` updates all of
-them. The spec table has no price row on purpose: `check:pricing` counts every
-visible "Price" label, and the page is listed with exactly one.
+**What the price means (changed 2026-12-11, owner's brief).** The listed
+prices are **retail, from one pallet or Big Bag**. Wholesale starts at
+`WHOLESALE_MIN_TONS` = 24 t (a full truck) and is priced **on request** — the
+site shows no wholesale figure. Before this, 6 mm pellets and peat briquettes
+were described as wholesale-only from 24 t; that wording, `minOrderTons` and
+the `eligibleQuantity` in the markup are gone. `PriceTag.astro` prints the
+VAT line, then the retail note (`RETAIL_NOTE`: which pack sizes, per
+product), then the wholesale note.
+
+**Pack prices are computed, never typed:** `packPrice()` in
+`src/config/copy.ts` is the tonne price × the pack weight, and the pack
+weights come from the packaging copy through `src/config/packs.ts` (the build
+stops if 65 × 15 ≠ 975 or the peat pallet weight disagrees with its packaging
+line). The 975 kg pallet at €390 is that calculation, not a price the owner
+named.
+
+**Peat briquettes: €390 per pallet**, which is one tonne (96 packs, 1000 kg).
+Price, pack count and pallet weight confirmed by the owner on 11 December 2026.
 
 **Prices are per metric tonne.** That unit is emitted as
-`priceSpecification.referenceQuantity` with `unitCode: TNE`, and the 6 mm
-minimum as `eligibleQuantity.minValue`. Change an amount in
-`src/config/pricing.ts` and the product cards, the lignin page and all the
-structured data follow.
+`priceSpecification.referenceQuantity` with `unitCode: TNE`, and `price` as
+a string with two decimals (`"400.00"`), which `check:pricing` insists on.
 
 **Prices include 24% Estonian VAT** (käibemaks, the standard rate since
 1 July 2025). That is stated next to every price and mirrored in the
@@ -111,8 +122,10 @@ structured data as `priceSpecification.valueAddedTaxIncluded`, so the page
 and the markup cannot say different things. Both come from `VAT_PERCENT` and
 `PRICES_INCLUDE_VAT` in `src/config/pricing.ts`.
 
-`priceValidUntil` is deliberately absent from the JSON-LD: Google lists it as
-recommended, but a stale date is worse than none.
+`priceValidUntil` is **2027-04-30** (`PRICE_VALID_UNTIL`). `priceValidUntil()`
+drops it from the markup once that date has passed — a stale date is worse
+than none — and `check:pricing` warns from 30 days before. **Confirm the
+prices with the owner and move the date before then.**
 
 ### Reviews and ratings
 
@@ -136,12 +149,12 @@ ratings than there are reviews to back it.
 
 ### Adding a priced product
 
-1. Add an entry to `pricing` and to `PRODUCT_IDS` in `src/config/pricing.ts`.
-2. Add it to the `catalogue` array in `src/layouts/Layout.astro`, so it joins
-   the business's `hasOfferCatalog` on the landing page, and add its id to
-   `expectedProducts()` in `scripts/check-pricing.mjs`.
+1. Add it to `pricing`, `RETAIL_NOTE`, `PRODUCT_KEYS` and `PRODUCT_IDS` in
+   `src/config/pricing.ts`; TypeScript then lists what else needs it
+   (`src/config/products.ts`, `faq.ts`, `routes.ts`).
+2. Add its id to `expectedProducts()` in `scripts/check-pricing.mjs`.
 3. Render `<PriceTag product="yourKey" />` wherever the product is shown.
-4. `npm run build && npm run check:pricing`.
+4. `npm run build && npm run check:pricing && npm run check:pages`.
 
 ### `PriceTag.astro`
 
@@ -164,24 +177,25 @@ Verified in the build output and live:
 
 | | |
 | --- | --- |
-| hreflang | `et` / `en` / `pl` / `it` + `x-default`, language-only (no region subtags, which would exclude speakers outside that country). Identical in the HTML and the sitemap. `x-default` is **English** (`xDefaultLang` in `src/i18n/ui.ts`): it is the version for a visitor whose language the site lacks, and a buyer in Latvia or Germany reads English, not Estonian |
-| Canonicals | Self-referencing on all 16 indexable pages |
+| hreflang | `et` / `ru` / `en` / `pl` / `it` + `x-default`, language-only (no region subtags, which would exclude speakers outside that country). Identical in the HTML and the sitemap. `x-default` is **Estonian** (`xDefaultLang` in `src/i18n/ui.ts`) since 2026-12-11, at the owner's request; it was English before |
+| Canonicals | Self-referencing on all 30 indexable pages |
 | Robots meta | `index, follow, max-snippet:-1, max-image-preview:large` on every indexable page — full snippets are what AI answers quote from |
-| Titles | ≤60 chars, keyword-first, unique |
-| Descriptions | ≤158 chars, unique |
+| Titles | ≤60 chars, keyword-first, unique. **Exception:** the four Russian product pages carry the titles from the owner's brief word for word, 80–90 chars; Google will cut them |
+| Descriptions | ≤160 chars, unique. Same exception: the Russian product descriptions are 181–189 chars, as briefed |
 | Headings | Exactly one H1 per page, no skipped levels |
 | `404.html` | `noindex, follow`, no canonical, no hreflang, excluded from the sitemap |
 | Sitemap | `/sitemap-index.xml`, `/sitemap.xml` 301s to it. `lastmod` is when the page last **changed**, not when it was built — see below |
-| Social | `og:image` is **1200×630** raster — SVG is not rendered by Facebook, LinkedIn or X. The lignin pages use a JPEG crop of their product photo (made at build time in `Layout.astro`); the rest use `public/images/og-image.png`. `og:locale:alternate` lists the other three locales |
+| Social | `og:image` is **1200×630** raster — SVG is not rendered by Facebook, LinkedIn or X. The lignin pages use a JPEG crop of their product photo (made at build time in `Layout.astro`); the rest use `public/images/og-image.png`. `og:locale:alternate` lists the other four locales |
 | Icons | `favicon.svg` is the source; `favicon.ico` (16/32/48) and `apple-touch-icon.png` (180, full-bleed) are rendered from it by `node scripts/make-icons.mjs` and committed. Re-run after changing the SVG |
 | Search engine verification | `google-site-verification` and Bing's `msvalidate.01` meta tags in `src/layouts/Layout.astro` |
-| FAQ | Wood pellets on the landing page, lignin on its own page, each with `FAQPage` JSON-LD mirroring the visible text. Shared `src/components/Faq.astro`; prices and specs are filled in from config |
-| `/llms.txt` | Plain-text summary for AI assistants, generated at build time by `src/pages/llms.txt.ts` from the same translations and config as the pages |
+| FAQ | Every landing and product page. The questions are chosen per page in `src/config/faq.ts` (`faqEntries()`), rendered by `Faq.astro` and emitted as the `FAQPage` node of the same page's graph, so the visible text and the markup are one list. `check:pages` fails if they differ |
+| Short answers and tables | Each product page opens with a "Short answer" block (TL;DR) and has real `<table>`s: the spec table, the four-fuel comparison (`FuelTable.astro`, also on the landing pages) and, on the pellet pages, 6 mm vs 8 mm |
+| `/llms.txt`, `/llms-full.txt` | Plain-text summaries for AI assistants in Estonian, Russian and English, generated at build time by `src/config/llms.ts` from the same dictionary and config as the pages. The full one adds the spec rows, fit and limits, FAQs and the page list |
 | IndexNow | `scripts/indexnow.mjs` submits the **changed** URLs after each successful deploy (Bing, which also feeds ChatGPT search). The key file `public/<key>.txt` must stay in place |
 
 ### `lastmod` and IndexNow: only what changed
 
-Stamping all sixteen URLs with the build time on every deploy told search
+Stamping every URL with the build time on every deploy told search
 engines that everything had changed, every time; Google stops trusting a
 `lastmod` like that, and Bing asks for only changed URLs over IndexNow.
 
@@ -295,27 +309,30 @@ the site does, but it is not legal advice.
 
 ### Structured data
 
-`src/config/schema.ts` builds a `LocalBusiness` node (a subtype of
-`Organization`, so it satisfies both). It carries `legalName`, `vatID`,
-`taxID`, a `PostalAddress`, `openingHoursSpecification`, a `ContactPoint`, an
-`areaServed` list and `priceRange` (derived from `pricing.ts`: `390–400 EUR/t`).
-The `@id` is a stable `https://krwood.ee/#organization` so every page and
-locale references one entity — which is why its `description` is the
-business's own (`meta.description`), the same on every page of a locale, and
-why it has no `mainEntityOfPage`.
+Since 2026-12-11 every page carries **one** `<script type="application/ld+json">`
+holding one linked `@graph`, built by `buildPageGraph()` in
+`src/config/schema.ts` and called once from `Layout.astro`. Nodes reference
+each other by `@id`, so search engines read one entity, not six loose ones:
 
-Every indexable page adds two more nodes:
+| Node | `@id` | Carries |
+| --- | --- | --- |
+| `["Store", "WholesaleStore"]` | `/#organization` | `legalName`, `vatID` / `taxID` (EE102060728), registry code in `identifier`, address with region Harju maakond, `geo` from the address register, `hasMap`, hours, `areaServed` (Tallinn, Maardu, Viimsi, Rae, Jõelähtme, Harju maakond, Estonia, Latvia, Lithuania, Poland, Italy, EU), `priceRange`, `sameAs`. `hasOfferCatalog` with all four products on the landing pages only |
+| `WebSite` | `/#website` | `name` "KR Wood", `alternateName` "KR-Wood OÜ" — what Google shows as the site name |
+| `WebPage` | `<url>#webpage` | The page's title, description, language, preview image; `mainEntity` → the page's `Product` on product pages, `about` → the business elsewhere |
+| `BreadcrumbList` | `<url>#breadcrumb` | Product pages: Home → product, matching the visible crumbs |
+| `Product` | `/#product-pellet-6mm` … | Product pages: brand, category, material, the spec rows as `additionalProperty`, `hasCertification` (ENplus® A1) on the wood pellets, a priced `Offer` |
+| `FAQPage` | `<url>#faq` | The questions shown on that page |
 
-| Node | Carries |
-| --- | --- |
-| `WebSite` (`/#website`) | `name` "KR Wood", `alternateName` "KR-Wood OÜ" — what Google shows as the site name |
-| `WebPage` (`<url>#webpage`) | The page's own title, description, language and preview image. On the lignin and peat pages `mainEntity` points at that page's `Product` and `breadcrumb` at its `BreadcrumbList`; elsewhere `about` points at the business |
+**Why `Store` + `WholesaleStore` and not `FuelSupplier`:** the brief asked for
+`FuelSupplier`, but schema.org has no such type, and an unknown type is an
+error in Google's validator. Both chosen types are `LocalBusiness` subtypes,
+so the node still satisfies `Organization` and `LocalBusiness`.
 
-**Products are marked up only where they are shown.** The four-product
-`hasOfferCatalog` is on the landing pages only (they show all four prices);
-the lignin and peat pages each carry their own `Product`; the privacy and 404
-pages carry none. Google requires marked-up content to be visible on the
-page. `npm run check:pricing` fails if a page marks up any other set.
+**Products are marked up only where they are shown.** The catalogue is on the
+landing pages (they show all four prices), each product page carries its own
+`Product`, privacy and 404 carry none. `npm run check:pricing` fails if a
+page marks up any other set; `check:pages` fails on more than one JSON-LD
+script or a `FAQPage` that differs from the visible questions.
 
 Validate after changes:
 [validator.schema.org](https://validator.schema.org/) ·
@@ -323,28 +340,18 @@ Validate after changes:
 
 #### Products carry their own priced offer
 
-Search Console reports two errors on a product with no price —
-*Missing field `offers`* and *Missing field `price`*. Both are avoided by
-construction:
-
 - Every catalogue entry is a **priced `Offer`** whose `itemOffered` is a
-  `Product` that **also** carries its own priced `Offer`. Neither node is
-  missing `offers` or `price` however a consumer walks the graph.
-- `price` is emitted as a bare number with a separate `priceCurrency: EUR`.
-  A currency symbol inside the value is itself an error.
-- Product `@id`s are stable and locale-independent
-  (`https://krwood.ee/#product-pellet-6mm`, …). The lignin page's own
-  `Product` node reuses the same `@id` as its catalogue entry, so the two
-  describe **one** product rather than two competing ones.
+  `Product` with its own priced `Offer` — no node lacks `offers` or `price`.
+- `price` is a string with two decimals and a separate `priceCurrency: EUR`;
+  a currency symbol inside the value is an error.
+- Product `@id`s are stable and locale-independent, so the catalogue entry and
+  the product page's `Product` describe **one** product.
 
-`npm run check:pricing` walks every built page and fails if any `Product`
-node anywhere in the graph is missing an offer, a numeric price or `EUR`.
-
-`geo` and `sameAs` come from `siteConfig.geo` and `siteConfig.profiles` (plus
-any `social` URL). Add the Google Business Profile URL to `profiles` once it
-exists. Still absent: a product **`image`** for the 6 mm, 8 mm and peat
-products — Google's merchant listings require one, and there are no photos
-yet.
+Still absent: a product **`image`** for the 6 mm, 8 mm and peat products —
+only lignin has a photo. Google's merchant listings want one; add the photos
+when the owner sends them. `geo` stays on the register coordinates of the
+building (59.430213, 24.956551). Add the Google Business Profile URL to
+`profiles` in `site.ts` once it exists.
 
 ### Hero
 
@@ -360,10 +367,20 @@ The "B2B" button opens the contact form with *Company with VAT* preselected.
 
 | Locale | Routes |
 | --- | --- |
-| Estonian (`et`) | `/` · `/pelletid-6-mm/` · `/ligniin-pelletid/` · `/turbabrikett/` · `/privacy/` — default, no `/et/` prefix |
-| English (`en`) | `/en/` · `/en/wood-pellets-6-mm/` · `/en/lignin-pellets/` · `/en/peat-briquettes/` · `/en/privacy/` |
-| Polish (`pl`) | `/pl/` · `/pl/pellet-drzewny-6-mm/` · `/pl/pellet-ligninowy/` · `/pl/brykiet-torfowy/` · `/pl/privacy/` |
-| Italian (`it`) | `/it/` · `/it/pellet-di-legno-6-mm/` · `/it/pellet-di-lignina/` · `/it/bricchetti-di-torba/` · `/it/privacy/` |
+| Estonian (`et`) | `/` · `/pelletid-6-mm/` · `/pelletid-8-mm/` · `/ligniin-pelletid/` · `/turbabrikett/` · `/privacy/` — default, no `/et/` prefix |
+| Russian (`ru`) | `/ru/` · `/ru/pellety-6-mm/` · `/ru/pellety-8-mm/` · `/ru/ligninovye-pellety/` · `/ru/torfyanoy-briket/` · `/ru/privacy/` |
+| English (`en`) | `/en/` · `/en/wood-pellets-6-mm/` · `/en/wood-pellets-8-mm/` · `/en/lignin-pellets/` · `/en/peat-briquettes/` · `/en/privacy/` |
+| Polish (`pl`) | `/pl/` · `/pl/pellet-drzewny-6-mm/` · `/pl/pellet-drzewny-8-mm/` · `/pl/pellet-ligninowy/` · `/pl/brykiet-torfowy/` · `/pl/privacy/` |
+| Italian (`it`) | `/it/` · `/it/pellet-di-legno-6-mm/` · `/it/pellet-di-legno-8-mm/` · `/it/pellet-di-lignina/` · `/it/bricchetti-di-torba/` · `/it/privacy/` |
+
+**Russian (added 2026-12-11, owner's brief)** has its own commercial slugs.
+Someone who swaps `et` for `ru` in an Estonian address
+(`/ru/pelletid-6-mm/`, `/ru/pelletid-8-mm/`, `/ru/ligniin-pelletid/`,
+`/ru/turbabrikett/`) gets a 301 to the Russian page in one hop
+(`public/.htaccess`, checked by `deploy.sh`). The Russian titles, H1s,
+descriptions and short answers are the brief's text; the rest was written for
+the site. **The 8 mm page is new in every language** — before, 8 mm pellets
+only had a card on the landing page.
 
 Routing is configured by the `i18n` block in `astro.config.ts`
 (`prefixDefaultLocale: false`), whose locale list is read from `languages` in
@@ -399,23 +416,24 @@ const et = { 'nav.contact': 'Kontakt', /* … */ } as const;
 export type TranslationKey = keyof typeof et;
 type Dictionary = Record<TranslationKey, string>;
 
+const ru: Dictionary = { /* must implement every key */ };
 const en: Dictionary = { /* must implement every key */ };
 const pl: Dictionary = { /* must implement every key */ };
 const it: Dictionary = { /* must implement every key */ };
 ```
 
-Miss a key in `en`, `pl` or `it` and `npm run check` fails — which also fails
+Miss a key in `ru`, `en`, `pl` or `it` and `npm run check` fails — which also fails
 CI, so an untranslated string can never reach production.
 
 ### Adding several strings at once
 
-`node scripts/add-i18n-keys.cjs keys.json` inserts new keys into all four dictionaries
-right after an anchor key. `keys.json`: `{ "anchor": "hero.ctaSecondary", "keys": { "hero.ctaB2b": { "et": "…", "en": "…", "pl": "…", "it": "…" } } }`.
+`node scripts/add-i18n-keys.cjs keys.json` inserts new keys into all five dictionaries
+right after an anchor key. `keys.json`: `{ "anchor": "hero.ctaSecondary", "keys": { "hero.ctaB2b": { "et": "…", "ru": "…", "en": "…", "pl": "…", "it": "…" } } }`.
 
 ### Adding a string
 
 1. Add the key to `et` in `src/i18n/ui.ts`.
-2. `npm run check` — TypeScript now reports it missing from `en`, `pl` and `it`.
+2. `npm run check` — TypeScript now reports it missing from `ru`, `en`, `pl` and `it`.
 3. Fill them in.
 4. Use it: `const t = useTranslations(getLangFromUrl(Astro.url)); t('your.key')`
 
@@ -428,16 +446,21 @@ What it cannot see is the handful of lists outside the build:
 1. `src/i18n/ui.ts` — the code in `languages`, `languageLabels`,
    `languageTags` and `ogLocales`, a full dictionary, and the `ui` export.
 2. `src/i18n/routes.ts` — a slug for every route (the type check insists).
-3. `src/pages/<code>/` — `index.astro`, `privacy.astro`, the lignin page and
-   the peat briquette page, each named after its slug. Copy the Italian ones;
-   they are three-line wrappers.
+3. `src/pages/<code>/` — `index.astro`, `privacy.astro` and the four product
+   pages, each named after its slug. Copy the Italian ones; they are
+   three-line wrappers.
 4. `public/contact.php` — `$allowedLangs`, or enquiries are labelled `ET`.
 5. `scripts/deploy.sh` — `REQUIRED` and `SMOKE_PATHS`.
-6. `scripts/check-pricing.mjs` — `PRICED_PAGES`, `ALL_PAGES`, and the new
-   words for "Price" and "per tonne" in `PRICE_LABELS` / `PRICE_UNITS`.
+6. `scripts/check-pricing.mjs` — `PRICED_PAGES`, `ALL_PAGES`, the home-page
+   pattern in `expectedProducts()`, and the new words for "Price" and
+   "per tonne" in `PRICE_LABELS` / `PRICE_UNITS`.
 7. `src/pages/404.astro` — the "page not found" line is written out by hand.
-8. Check the header at 360px and 1024px. Each language adds a pill to the
-   switcher, and both widths had almost no room left at four.
+8. `src/config/llms.ts` (`LLMS_LANGS`) and `scripts/check-pages.mjs`
+   (`LANGS`, `isHome`) — whether the language gets a section of its own in
+   the llms files (et, ru, en do; pl and it are linked).
+9. Check the header at 360px, 1024px and 1280px. Each language adds a pill to
+   the switcher; at five, Russian fills the desktop bar to within a few pixels
+   and the phone pills narrow below 400px.
 
 ### Helpers (`src/i18n/utils.ts`)
 
@@ -460,26 +483,35 @@ from `/en/privacy/` lands on `/pl/privacy/`, not the homepage.
 ```
 src/
 ├── components/
-│   ├── Header.astro          Sticky backdrop-blur nav + mobile hamburger; Benefits
-│   │                         and Packaging leave the bar below xl (1280px) so the
-│   │                         lignin and peat links fit at 1024px
-│   ├── Hero.astro            Headline, CTAs, key figures
-│   ├── Features.astro        4-up icon grid (inline SVG)
-│   ├── Specs.astro           6 mm / 8 mm product cards with spec tables
-│   ├── Packaging.astro       15 kg pallets · Big Bag · delivery
-│   ├── Contact.astro         Validated form + contact details
-│   ├── Footer.astro          Nav, contact, legal, social
-│   ├── LanguagePicker.astro  EE | EN | PL | IT, highlights the active locale
-│   ├── LandingPage.astro     Composes the five landing sections
-│   ├── PeatBriquettes.astro  Peat briquette page — €390 / t, in stock
-│   ├── PrivacyContent.astro  Shared privacy-policy body
-│   └── Logo.astro
+│   ├── Header.astro          Sticky nav + mobile menu; Benefits and Packaging leave the
+│   │                         bar below xl. The CTA opens #order on product pages
+│   ├── LanguagePicker.astro  ET | RU | EN | PL | IT, compact pills in both bars
+│   ├── LandingPage.astro     Composes the landing page sections
+│   ├── Hero · Features · Specs · Calculator · Packaging · Contact · LandingFaq
+│   ├── FuelTable.astro       Four fuels in one <table>, current product highlighted
+│   ├── LocalDelivery.astro   Pickup in Loo · delivery in Harjumaa · wholesale from 24 t
+│   ├── WoodPellets.astro     The 6 mm and 8 mm pages (`size={6 | 8}`)
+│   ├── LigninPellets.astro   Lignin page
+│   ├── PeatBriquettes.astro  Peat briquette page
+│   ├── ProductHero.astro     Crumbs, H1, short answer, key figures, OrderCard
+│   ├── OrderCard.astro       Stock badge, price, pack prices, order / WhatsApp buttons
+│   ├── SpecTable.astro       Spec <table> of a product page
+│   ├── FitLimits.astro       "Suitable for" / "not suitable for", with links
+│   ├── OrderForm.astro       #order: product, pack, quantity, pickup or delivery, estimate
+│   ├── Faq.astro             Shared FAQ (topic chips, search)
+│   ├── PriceTag.astro        Every price: VAT, retail and wholesale notes
+│   ├── Footer.astro · PrivacyContent.astro · MobileActionBar.astro · Logo.astro
 ├── config/
 │   ├── site.ts               Company, contact and legal details
-│   └── schema.ts             Schema.org LocalBusiness JSON-LD builder
-├── i18n/{ui.ts,utils.ts}     Dictionary and helpers
+│   ├── pricing.ts            Prices, VAT, wholesale threshold, priceValidUntil
+│   ├── packs.ts · copy.ts    Pack figures read from the copy; placeholder values
+│   ├── products.ts           Names, spec rows, figures per product
+│   ├── faq.ts                Which questions each page shows
+│   ├── llms.ts               /llms.txt and /llms-full.txt
+│   └── schema.ts             The page's JSON-LD @graph
+├── i18n/{ui.ts,routes.ts,utils.ts}  Dictionary, translated slugs, helpers
 ├── layouts/Layout.astro      <head>, SEO, JSON-LD, scroll reveal, back-to-top
-├── pages/                    index · en/ · pl/ · it/ · privacy · 404
+├── pages/                    index · product pages · ru/ · en/ · pl/ · it/ · privacy · 404 · llms
 └── styles/global.css         Tailwind theme tokens + base styles
 
 public/                       Copied verbatim into dist/
@@ -542,11 +574,26 @@ each with price and description** — `npm run check:pricing` counts four prices
 | Mobile bar | `MobileActionBar.astro` | Phones only: call / get a quote, 48 px targets; slides away while the contact form is on screen |
 | Form helpers | `src/scripts/prefill.ts` | `prefillMessage()` never overwrites text the visitor typed |
 
-**No figure is typed twice.** The calculator reads weights and pack counts from the
-packaging copy ("65 kotti × 15 kg", "96 pakki, kokku 1000 kg") and heat values from
-the product cards; the build stops if a figure can no longer be read or
-65 × 15 ≠ 975. The wholesale threshold comes from `pricing.ts`. The calculator shows no
-price on purpose: 6 mm pellets and peat briquettes are priced as wholesale from 24 t.
+**No figure is typed twice.** The calculator and the order form read weights and
+pack counts from the packaging copy ("65 kotti × 15 kg", "96 pakki, kokku 1000 kg",
+via `src/config/packs.ts`) and heat values from the product cards; the build stops
+if a figure can no longer be read or 65 × 15 ≠ 975. The wholesale threshold comes
+from `pricing.ts`. The landing-page calculator shows weight and energy, not money;
+the price estimate is in the order form on each product page.
+
+The landing pages also show the four-fuel table (`FuelTable.astro`) after the
+product cards and the warehouse-and-delivery block (`LocalDelivery.astro`)
+before the FAQ, in every language.
+
+### Product pages (2026-12)
+
+All four share one order of blocks: `ProductHero` (crumbs, H1, short answer,
+key figures, `OrderCard` with stock, price and pack prices) → spec table →
+suitable / not suitable → about and benefits → (pellets: 6 mm vs 8 mm) →
+four-fuel table → warehouse and delivery → FAQ → order form. Lignin keeps its
+photo, trade and applications sections; peat keeps the gas equivalent and the
+ash section.
+
 
 ---
 
@@ -569,6 +616,17 @@ The form has a *Who are you?* choice (private customer / company with VAT).
 choice into the first line of the message (`[Company with VAT]`). Quick call /
 WhatsApp / email buttons sit above the form and a warehouse card (Saha tee 18d, Loo)
 beside it.
+
+### Order form (product pages)
+
+`OrderForm.astro` (`#order`) posts to the same `contact.php` with
+`form=order`: product, pack, quantity (1–9999), pickup or delivery, the
+delivery address (required only for delivery), the estimate the visitor saw,
+name, and **phone or e-mail** — one of the two is enough. The estimate is goods
+only, from `pricing.ts`; from 24 t it says "wholesale price on request"
+instead. The e-mail subject is *New order*, and `Reply-To` is set only when an
+e-mail was given. The honeypot, throttle and header filter are the same.
+**Never send a test order to the live site** — it reaches the owner's inbox.
 
 Change the recipient by editing `MAIL_TO` at the top of the file. If mail is not
 arriving, check `~/public_html/error_log` on the server.
@@ -677,13 +735,15 @@ the site in a single pass with no visible gap.
 
 ```
 npm run check + build
-   └─ verify dist/ has index.html, en/, pl/, it/, .htaccess, contact.php
-        └─ tar → scp → ~/.deploy/staging/
-             └─ guard: refuse to sync if staging has no index.html
-                  └─ back up current site → ~/.deploy/backups/<timestamp>.tar.gz
-                       └─ rsync -rlt --delete --chmod=D755,F644 staging/ → public_html/
-                            └─ prune to the last 5 backups, clean staging
-                                 └─ curl every locale's home and lignin page, /privacy/ — non-200 fails the run
+   └─ verify dist/ has index.html, ru/ en/ pl/ it/, .htaccess, contact.php, llms files
+        └─ check:sitemap, check:pricing, check:pages on dist/
+             └─ tar → scp → ~/.deploy/staging/
+                  └─ guard: refuse to sync if staging has no index.html
+                       └─ back up current site → ~/.deploy/backups/<timestamp>.tar.gz
+                            └─ rsync -rlt --delete --chmod=D755,F644 staging/ → public_html/
+                                 └─ prune to the last 5 backups, clean staging
+                                      └─ curl every home and product page, privacy, llms files,
+                                         the redirect hop budgets and a 404 — any miss fails the run
 ```
 
 ### What is never deleted

@@ -12,20 +12,26 @@ import {
   routePath,
   stripLocale,
   findRouteKey,
+  fillPlaceholders,
   type Lang,
 } from '../i18n/utils';
 import { languageTags, ogLocales, xDefaultLang } from '../i18n/ui';
 import { siteConfig } from '../config/site';
-import { PRODUCT_IDS } from '../config/pricing';
+import { PRODUCT_KEYS, type ProductKey } from '../config/pricing';
+import { buildPageGraph, type SchemaProduct } from '../config/schema';
+import { copyValues } from '../config/copy';
+import { faqEntries } from '../config/faq';
 import {
-  buildLocalBusinessSchema,
-  buildWebSiteSchema,
-  buildWebPageSchema,
-  type SchemaProduct,
-} from '../config/schema';
-import { pelletSpecRows, pelletPackagingRow, ligninSpecRows, peatSpecRows } from '../config/specs';
+  PRODUCT_NAME,
+  PRODUCT_CATEGORY,
+  PRODUCT_META,
+  ENPLUS_CERTIFIED,
+  productMaterial,
+  productSpecRows,
+} from '../config/products';
 // The same hashed asset the lignin page shows. There is no photo of the wood
-// pellets yet; add one to src/assets/ and pass it below the same way.
+// pellets or the peat briquettes yet; add one to src/assets/ and pass it below
+// the same way.
 import ligninPhoto from '../assets/lignin-pellets.webp';
 
 import Header from '../components/Header.astro';
@@ -34,9 +40,9 @@ import MobileActionBar from '../components/MobileActionBar.astro';
 import Analytics from '../components/Analytics.astro';
 
 interface Props {
-  /** Overrides the default localized <title>. */
+  /** Overrides the default localized <title>. Placeholders are filled here. */
   title?: string;
-  /** Overrides the default localized meta description. */
+  /** Overrides the default localized meta description. Placeholders are filled here. */
   description?: string;
   /**
    * Keeps the page out of the index. Also suppresses the canonical and
@@ -51,17 +57,20 @@ const { title, description, noindex = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const pageTitle = title ?? t('meta.title');
-const pageDescription = description ?? t('meta.description');
+// Which page this is, in any locale: 'home', 'ligninPellets', ... The 404
+// page maps to nothing.
+const routeKey = noindex ? undefined : findRouteKey(stripLocale(Astro.url.pathname));
+const product = PRODUCT_KEYS.find((key) => key === routeKey) as ProductKey | undefined;
+
+// Titles and descriptions quote prices and pack sizes: {price}, {bagKg}, …
+const values = copyValues(lang, product);
+const pageTitle = fillPlaceholders(title ?? t('meta.title'), values);
+const pageDescription = fillPlaceholders(description ?? t('meta.description'), values);
 
 const origin = Astro.site ?? new URL(Astro.url.origin);
 
 const canonical = new URL(Astro.url.pathname, origin).href;
 const alternates = noindex ? [] : getAlternateLinks(Astro.url, Astro.site);
-
-// Which page this is, in any locale: 'home', 'ligninPellets', ... The 404
-// page maps to nothing.
-const routeKey = noindex ? undefined : findRouteKey(stripLocale(Astro.url.pathname));
 
 // Raster, not SVG: Facebook, LinkedIn and X do not render SVG link previews.
 // A page with a photo of its own product previews with that photo, cropped
@@ -101,109 +110,58 @@ if (routeKey === 'ligninPellets') {
   };
 }
 
-const ogImage = og.url;
-
 // Every other locale, for og:locale:alternate.
 const otherOgLocales = (Object.keys(ogLocales) as Lang[])
   .filter((code) => code !== lang)
   .map((code) => ogLocales[code]);
 
-// Where each product can be enquired about, in the visitor's locale. The 8 mm
-// pellet lives in the landing page's product cards; the 6 mm pellet, lignin
-// and peat each have a page of their own, with a per-locale slug.
-const landingUrl = new URL(localizePath('/', lang), origin).href;
-const ligninUrl = new URL(routePath('ligninPellets', lang), origin).href;
-const peatUrl = new URL(routePath('peatBriquettes', lang), origin).href;
-const pellet6Url = new URL(routePath('pellet6mm', lang), origin).href;
+/* ------------------------------------------------------------------ */
+/* JSON-LD: one @graph per page — see src/config/schema.ts            */
+/* ------------------------------------------------------------------ */
 
-// Spec rows for `additionalProperty` — the same rows the visible tables show,
-// with the diameter first and, for the wood pellets, both packaging formats.
-const diameterRow = (value: string) => ({ label: t('specs.row.diameter'), value });
-const pelletProperties = (diameter: string) => [
-  diameterRow(diameter),
-  pelletPackagingRow(t),
-  ...pelletSpecRows(t),
-];
+// A product as its own page describes it: the page's URL and meta description,
+// the spec rows its table shows, the photo where there is one.
+const schemaProduct = (key: ProductKey): SchemaProduct => {
+  const own = copyValues(lang, key);
+  return {
+    key,
+    name: t(PRODUCT_NAME[key]),
+    description: fillPlaceholders(t(PRODUCT_META[key].description), own),
+    url: new URL(routePath(key, lang), origin).href,
+    category: t(PRODUCT_CATEGORY[key]),
+    material: productMaterial(key, t),
+    properties: productSpecRows(key, t),
+    enplusCertified: ENPLUS_CERTIFIED[key],
+    ...(key === 'ligninPellets' ? { image: new URL(ligninPhoto.src, origin).href } : {}),
+  };
+};
 
-// The four products, as the landing page shows them. Only the landing page
-// carries this catalogue — see `products` in src/config/schema.ts. The lignin
-// and peat pages each mark up their own product instead.
-const catalogue: SchemaProduct[] = [
-  {
-    key: 'pellet6mm',
-    name: t('specs.d6.title'),
-    description: t('specs.d6.desc'),
-    // The 6 mm pellet has a page of its own since 02.12.2026.
-    url: pellet6Url,
-    material: t('specs.value.material'),
-    properties: pelletProperties('6 mm'),
-    enplusCertified: true,
-  },
-  {
-    key: 'pellet8mm',
-    name: t('specs.d8.title'),
-    description: t('specs.d8.desc'),
-    url: `${landingUrl}#pellet-8mm`,
-    material: t('specs.value.material'),
-    properties: pelletProperties('8 mm'),
-    enplusCertified: true,
-  },
-  {
-    key: 'ligninPellets',
-    name: t('lignin.hero.title'),
-    description: t('lignin.meta.description'),
-    url: ligninUrl,
-    material: t('lignin.value.origin'),
-    // Not ENplus certified — no hasCertification.
-    properties: [diameterRow(t('lignin.value.diameter')), ...ligninSpecRows(t)],
-    image: new URL(ligninPhoto.src, origin).href,
-  },
-  {
-    key: 'peatBriquettes',
-    name: t('peat.hero.title'),
-    description: t('peat.meta.description'),
-    url: peatUrl,
-    material: t('peat.value.material'),
-    properties: peatSpecRows(t),
-  },
-];
+const homeUrl = new URL(localizePath('/', lang), origin).href;
 
-// Schema.org LocalBusiness — see src/config/schema.ts. The description is
-// the business's, not the page's, so the entity reads the same on every page.
-const businessSchema = buildLocalBusinessSchema({
-  description: t('meta.description'),
+const jsonLd = buildPageGraph({
+  // The business's description, not the page's, so the entity reads the same
+  // on every page of a locale.
+  description: fillPlaceholders(t('meta.description'), values),
   imageUrl: new URL('/images/og-image.png', origin).href,
   logoUrl: new URL('/favicon.svg', origin).href,
   offerCatalogName: t('specs.eyebrow'),
-  products: routeKey === 'home' ? catalogue : [],
+  // Only the home page shows all four products priced, so only it lists them.
+  catalogue: routeKey === 'home' ? PRODUCT_KEYS.map(schemaProduct) : [],
+  canonical: noindex ? undefined : canonical,
+  locale: languageTags[lang],
+  title: pageTitle,
+  pageDescription,
+  pageImageUrl: og.url,
+  product: product !== undefined ? schemaProduct(product) : undefined,
+  breadcrumb:
+    product !== undefined
+      ? [
+          { name: t('breadcrumb.home'), url: homeUrl },
+          { name: t(PRODUCT_NAME[product]), url: canonical },
+        ]
+      : undefined,
+  faq: routeKey === 'home' ? faqEntries('home', lang) : product !== undefined ? faqEntries(product, lang) : undefined,
 });
-
-// What each product page is about. The ids match the Product nodes those
-// pages emit, and the BreadcrumbList id the same components give theirs.
-const mainEntityId =
-  routeKey === 'ligninPellets'
-    ? PRODUCT_IDS.ligninPellets
-    : routeKey === 'peatBriquettes'
-      ? PRODUCT_IDS.peatBriquettes
-      : routeKey === 'pellet6mm'
-        ? PRODUCT_IDS.pellet6mm
-        : undefined;
-
-const jsonLd = noindex
-  ? [businessSchema]
-  : [
-      businessSchema,
-      buildWebSiteSchema(),
-      buildWebPageSchema({
-        url: canonical,
-        name: pageTitle,
-        description: pageDescription,
-        locale: languageTags[lang],
-        imageUrl: ogImage,
-        mainEntityId,
-        breadcrumbId: mainEntityId !== undefined ? `${canonical}#breadcrumb` : undefined,
-      }),
-    ];
 ---
 
 <!doctype html>
@@ -284,11 +242,8 @@ const jsonLd = noindex
     <meta name="twitter:image" content={og.url} />
     <meta name="twitter:image:alt" content={og.alt} />
 
-    {
-      jsonLd.map((node) => (
-        <script is:inline type="application/ld+json" set:html={JSON.stringify(node)} />
-      ))
-    }
+    {/* One JSON-LD script per page, a linked @graph — see src/config/schema.ts */}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     {/*
       Marks the document as JS-capable before first paint, so scroll-reveal

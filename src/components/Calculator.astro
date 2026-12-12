@@ -7,39 +7,29 @@
  * No figure is typed here a second time. Weights and pack counts are read
  * from the packaging copy the page already shows ("65 kotti × 15 kg",
  * "96 pakki, kokku 1000 kg"), calorific values from the product cards, and
- * the wholesale threshold from src/config/pricing.ts. If the packaging copy
- * is ever reworded so a figure can no longer be read, the build stops here
- * instead of publishing a wrong calculator.
+ * the wholesale threshold from src/config/pricing.ts. The pack figures are
+ * read by src/config/packs.ts: if the packaging copy is ever reworded so a
+ * figure can no longer be read, the build stops there instead of publishing a
+ * wrong calculator.
  *
  * The calculator is JavaScript-only: without it the section shows a plain
  * "write to us" prompt.
  */
 import { getLangFromUrl, useTranslations, anchorLink } from '../i18n/utils';
 import { calorificFigures } from '../config/figures';
-import { pricing } from '../config/pricing';
+import { WHOLESALE_MIN_TONS } from '../config/pricing';
+import { packFigures } from '../config/packs';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const numbers = (text: string): number[] => (text.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => Number(n.replace(',', '.')));
-
-// Pellets in 15 kg bags: 65 bags make a 975 kg pallet.
-const [bagsPerPallet, bagKg] = numbers(t('packaging.bags.spec1'));
-const [palletKg] = numbers(t('packaging.bags.spec2'));
-// Big Bag: the weight is in the title ("Big Bag 1000 kg").
-const [bigBagKg] = numbers(t('packaging.bigbag.title'));
-// Peat briquettes: "96 packs, 1000 kg in total".
-const [peatPacks, peatPalletKg] = numbers(t('peat.value.packaging'));
-
-if (![bagsPerPallet, bagKg, palletKg, bigBagKg, peatPacks, peatPalletKg].every((n) => Number.isFinite(n) && n > 0)) {
-  throw new Error('Calculator: could not read the packaging figures from the packaging copy in src/i18n/ui.ts.');
-}
-if (bagsPerPallet * bagKg !== palletKg) {
-  throw new Error(`Calculator: ${bagsPerPallet} bags × ${bagKg} kg is not the ${palletKg} kg pallet the copy states.`);
-}
+// 65 bags of 15 kg make a 975 kg pallet; a Big Bag is 1000 kg; a pallet of peat
+// briquettes is 96 packs, 1000 kg — all read from the copy by packFigures().
+const { bags: bagsPerPallet, palletKg, bigBagKg, peatPacks, peatPalletKg } = packFigures(t);
 
 const heat = calorificFigures(t);
-const TRUCK_KG = 24_000;
+// A full truck is the wholesale threshold.
+const TRUCK_KG = WHOLESALE_MIN_TONS * 1000;
 
 const formats = {
   bags: { label: t('packaging.bags.title'), short: t('packaging.bags.title'), unitKg: palletKg, packs: bagsPerPallet, packLabel: t('calc.unit.bags') },
@@ -49,10 +39,10 @@ const formats = {
 };
 
 const products = [
-  { id: 'pellet6', title: t('specs.d6.title'), kwh: heat.pellet, approx: false, minTons: pricing.pellet6mm.minOrderTons, formats: ['bags', 'bigbag'] },
-  { id: 'pellet8', title: t('specs.d8.title'), kwh: heat.pellet, approx: false, minTons: pricing.pellet8mm.minOrderTons, formats: ['bags', 'bigbag'] },
-  { id: 'lignin', title: t('specs.lignin.title'), kwh: heat.lignin, approx: false, minTons: pricing.ligninPellets.minOrderTons, formats: ['bigbag'] },
-  { id: 'peat', title: t('peat.hero.title'), kwh: heat.peat, approx: true, minTons: pricing.peatBriquettes.minOrderTons, formats: ['pallet'] },
+  { id: 'pellet6', title: t('specs.d6.title'), kwh: heat.pellet, approx: false, minTons: WHOLESALE_MIN_TONS, formats: ['bags', 'bigbag'] },
+  { id: 'pellet8', title: t('specs.d8.title'), kwh: heat.pellet, approx: false, minTons: WHOLESALE_MIN_TONS, formats: ['bags', 'bigbag'] },
+  { id: 'lignin', title: t('specs.lignin.title'), kwh: heat.lignin, approx: false, minTons: WHOLESALE_MIN_TONS, formats: ['bigbag'] },
+  { id: 'peat', title: t('nav.peat'), kwh: heat.peat, approx: true, minTons: WHOLESALE_MIN_TONS, formats: ['pallet'] },
 ];
 
 const data = {
@@ -169,7 +159,7 @@ const stepButton =
         <dl class="relative mt-6 grid gap-5">
           <div>
             <dt class="text-sm text-stone-300">{t('calc.result.weight')}</dt>
-            <dd class="mt-1 text-4xl font-extrabold tabular-nums sm:text-5xl"><span data-out="weight">—</span> <span class="text-lg font-bold text-stone-300">kg</span></dd>
+            <dd class="mt-1 text-4xl font-extrabold tabular-nums sm:text-5xl"><span data-out="weight">—</span> <span class="text-lg font-bold text-stone-300">{t('unit.kg')}</span></dd>
             <dd class="text-sm font-semibold tabular-nums text-stone-300" data-out="tons"></dd>
           </div>
           <div class="grid grid-cols-2 gap-5 border-t border-white/10 pt-5">
@@ -179,7 +169,7 @@ const stepButton =
             </div>
             <div>
               <dt class="text-sm text-stone-300">{t('calc.result.energy')}</dt>
-              <dd class="mt-1 text-xl font-bold tabular-nums"><span data-out="energy">—</span> kWh</dd>
+              <dd class="mt-1 text-xl font-bold tabular-nums"><span data-out="energy">—</span> {t('unit.kwh')}</dd>
               <dd class="text-xs text-stone-400">{t('calc.result.energyNote')}</dd>
             </div>
           </div>

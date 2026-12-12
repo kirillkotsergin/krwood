@@ -79,7 +79,7 @@ export default defineConfig({
   trailingSlash: 'always',
 
   // Estonian is the default locale and is served from the root (no /et/ prefix).
-  // English -> /en/, Polish -> /pl/, Italian -> /it/
+  // Russian -> /ru/, English -> /en/, Polish -> /pl/, Italian -> /it/
   // Both values come from src/i18n/ui.ts, so adding a language there is the
   // whole change — the routing and the sitemap below follow it.
   i18n: {
@@ -129,7 +129,7 @@ export default defineConfig({
           url: new URL(pathFor(key, lang), SITE).href,
         }));
 
-        // x-default points at English (`xDefaultLang`), matching the HTML.
+        // x-default points at Estonian (`xDefaultLang`), matching the HTML.
         links.push({ lang: 'x-default', url: new URL(pathFor(key, xDefaultLang), SITE).href });
 
         return { ...item, lastmod: lastmodFor(pathname), links };

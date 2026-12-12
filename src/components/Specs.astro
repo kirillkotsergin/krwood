@@ -1,6 +1,7 @@
 ---
 import { getLangFromUrl, useTranslations, anchorLink, routePath, fillPlaceholders } from '../i18n/utils';
 import type { ProductKey } from '../config/pricing';
+import { copyValues } from '../config/copy';
 import { pelletSpecRows, ligninSpecRows, type SpecRow } from '../config/specs';
 import PriceTag from './PriceTag.astro';
 
@@ -54,7 +55,7 @@ const products: Product[] = [
   {
     id: 'peat-briquettes',
     priceKey: 'peatBriquettes',
-    title: t('peat.hero.title'),
+    title: t('nav.peat'),
     // The form of the briquette — no pellet certification to name here.
     grade: t('peat.value.form'),
     desc: t('specs.peat.desc'),
@@ -73,7 +74,7 @@ const products: Product[] = [
     desc: t('specs.d6.desc'),
     badge: t('specs.d6.badge'),
     segments: 'home',
-    lead: { label: diameter, value: '6 mm' },
+    lead: { label: diameter, value: `6 ${t('unit.mm')}` },
     rows: pelletRows,
     featured: true,
     href: routePath('pellet6mm', lang),
@@ -87,9 +88,12 @@ const products: Product[] = [
     desc: t('specs.d8.desc'),
     badge: t('specs.d8.badge'),
     segments: 'boiler',
-    lead: { label: diameter, value: '8 mm' },
+    lead: { label: diameter, value: `8 ${t('unit.mm')}` },
     rows: pelletRows,
     featured: false,
+    // Its own page since 11.12.2026.
+    href: routePath('pellet8mm', lang),
+    titleHref: routePath('pellet8mm', lang),
   },
   {
     id: 'lignin-pellets',
@@ -153,7 +157,7 @@ const isLoneLast = (index: number) =>
         {t('specs.title')}
       </h2>
       <p data-animate style="--animate-delay:120ms" class="mt-5 text-lg leading-relaxed text-stone-600">
-        {t('specs.subtitle')}
+        {fillPlaceholders(t('specs.subtitle'), copyValues(lang))}
       </p>
     </div>
 

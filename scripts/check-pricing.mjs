@@ -3,12 +3,14 @@
  * look at it:
  *
  *   1. Every Schema.org `Product` node, on every page, has an `offers` object
- *      carrying a numeric `price` and `priceCurrency: EUR`. These are the two
+ *      carrying a `price` ("400.00") and `priceCurrency: EUR`, and a
+ *      UnitPriceSpecification per tonne with VAT included. These are the two
  *      fields Search Console reports as "Missing field" when they are absent.
  *      And each page marks up exactly the products it shows — see
  *      `expectedProducts()` below.
  *   2. Every product page in every locale renders a visible price, with the
- *      unit, and the wholesale note wherever the price has a minimum order.
+ *      unit, the VAT note, the retail note (from 1 pallet / Big Bag) and the
+ *      wholesale threshold (24 t).
  *
  * Run after a build:
  *   npm run build && npm run check:pricing
@@ -29,6 +31,7 @@ const NBSP = ' ';
 const PRICED_PAGES = {
   // Home: the three pellets plus the peat briquette card (02.12.2026).
   'index.html': 4,
+  'ru/index.html': 4,
   'en/index.html': 4,
   'pl/index.html': 4,
   'it/index.html': 4,
@@ -36,20 +39,30 @@ const PRICED_PAGES = {
   'en/wood-pellets-6-mm/index.html': 1,
   'pl/pellet-drzewny-6-mm/index.html': 1,
   'it/pellet-di-legno-6-mm/index.html': 1,
+  'ru/pellety-6-mm/index.html': 1,
+  // The 8 mm page, since 11.12.2026.
+  'pelletid-8-mm/index.html': 1,
+  'ru/pellety-8-mm/index.html': 1,
+  'en/wood-pellets-8-mm/index.html': 1,
+  'pl/pellet-drzewny-8-mm/index.html': 1,
+  'it/pellet-di-legno-8-mm/index.html': 1,
   'ligniin-pelletid/index.html': 1,
   'en/lignin-pellets/index.html': 1,
   'pl/pellet-ligninowy/index.html': 1,
   'it/pellet-di-lignina/index.html': 1,
+  'ru/ligninovye-pellety/index.html': 1,
   'turbabrikett/index.html': 1,
   'en/peat-briquettes/index.html': 1,
   'pl/brykiet-torfowy/index.html': 1,
   'it/bricchetti-di-torba/index.html': 1,
+  'ru/torfyanoy-briket/index.html': 1,
 };
 
 /** Every page, including those that must carry no product at all. */
 const ALL_PAGES = [
   ...Object.keys(PRICED_PAGES),
   'privacy/index.html',
+  'ru/privacy/index.html',
   'en/privacy/index.html',
   'pl/privacy/index.html',
   'it/privacy/index.html',
@@ -71,17 +84,18 @@ const ID = {
  * up its own product, and the privacy and 404 pages carry none.
  */
 function expectedProducts(page) {
-  if (/^((en|pl|it)\/)?index\.html$/.test(page)) {
+  if (/^((ru|en|pl|it)\/)?index\.html$/.test(page)) {
     return [ID.pellet6mm, ID.pellet8mm, ID.lignin, ID.peat];
   }
   if (/lign/.test(page)) return [ID.lignin];
-  if (/(pelletid-6|6-mm)/.test(page)) return [ID.pellet6mm];
+  if (/6-mm/.test(page)) return [ID.pellet6mm];
+  if (/8-mm/.test(page)) return [ID.pellet8mm];
   if (/(turba|peat|torf|torba)/.test(page)) return [ID.peat];
   return [];
 }
 
-const PRICE_LABELS = ['Hind', 'Price', 'Cena', 'Prezzo'];
-const PRICE_UNITS = ['tonni kohta', 'per tonne', 'za tonę', 'a tonnellata'];
+const PRICE_LABELS = ['Hind', 'Цена', 'Price', 'Cena', 'Prezzo'];
+const PRICE_UNITS = ['tonni kohta', 'за тонну', 'per tonne', 'za tonę', 'a tonnellata'];
 
 /**
  * Pages that also show the net price — NET_PRICE_LOCALES in
@@ -95,10 +109,14 @@ const VAT_RATE = 24;
 /** "24%" in any locale's phrasing, without pinning the wording. */
 const VAT_PATTERN = /\b24\s*%/;
 
-/** The 24-tonne minimum order, as distinct from the 24% VAT rate. */
+/** The retail note: the price applies from one pallet or Big Bag. */
+const RETAIL_PATTERN = /\b1\b/;
+
+/** The 24-tonne wholesale threshold, as distinct from the 24% VAT rate. */
 const MIN_ORDER_PATTERN = /\b24\b(?!\s*%)/;
 
 const problems = [];
+const warnings = new Set();
 const fail = (page, message) => problems.push(`${page}: ${message}`);
 
 /* ------------------------------------------------------------------ */
@@ -142,8 +160,15 @@ for (const page of ALL_PAGES) {
       fail(page, `"${product.name}" has no offers`);
       continue;
     }
-    if (typeof offer.price !== 'number') {
-      fail(page, `"${product.name}" offer price is not a number: ${JSON.stringify(offer.price)}`);
+    // "400.00": a string with two decimals (owner's brief, 11.12.2026); a
+    // currency sign or a thousands separator in it would be an error.
+    if (!(typeof offer.price === 'string' && /^\d+\.\d{2}$/.test(offer.price))) {
+      fail(page, `"${product.name}" offer price is not like "400.00": ${JSON.stringify(offer.price)}`);
+    }
+    if (offer.priceValidUntil !== undefined) {
+      const days = (Date.parse(`${offer.priceValidUntil}T23:59:59Z`) - Date.now()) / 86_400_000;
+      if (!(days > 0)) fail(page, `"${product.name}" priceValidUntil ${offer.priceValidUntil} has passed`);
+      else if (days < 30) warnings.add(`priceValidUntil ${offer.priceValidUntil} is ${Math.floor(days)} day(s) away: PRICE_VALID_UNTIL in src/config/pricing.ts`);
     }
     if (offer.priceCurrency !== 'EUR') {
       fail(page, `"${product.name}" priceCurrency is ${JSON.stringify(offer.priceCurrency)}`);
@@ -158,8 +183,11 @@ for (const page of ALL_PAGES) {
       if (spec.priceCurrency !== 'EUR') {
         fail(page, `"${product.name}" priceSpecification.priceCurrency is ${JSON.stringify(spec.priceCurrency)}`);
       }
-      if (typeof spec.valueAddedTaxIncluded !== 'boolean') {
-        fail(page, `"${product.name}" priceSpecification does not state valueAddedTaxIncluded`);
+      if (spec.valueAddedTaxIncluded !== true) {
+        fail(page, `"${product.name}" priceSpecification does not state valueAddedTaxIncluded: true`);
+      }
+      if (spec.unitCode !== 'TNE' || spec.price !== offer.price) {
+        fail(page, `"${product.name}" priceSpecification is not ${offer.price} per tonne (TNE)`);
       }
     }
 
@@ -216,14 +244,15 @@ for (const [page, expected] of Object.entries(PRICED_PAGES)) {
     if (!PRICE_LABELS.includes(run)) return;
 
     // PriceTag renders: label, amount, unit, the net price on export pages,
-    // the VAT note, then the wholesale note where the price has a minimum.
+    // the VAT note, the retail note, then the wholesale note.
     const amount = runs[i + 1] ?? '';
     const unit = runs[i + 2] ?? '';
     const isExport = NET_PRICE_PREFIXES.some((prefix) => page.startsWith(prefix));
     const net = isExport ? (runs[i + 3] ?? '') : null;
     const offset = isExport ? 1 : 0;
     const vat = runs[i + 3 + offset] ?? '';
-    const wholesale = runs[i + 4 + offset] ?? '';
+    const retail = runs[i + 4 + offset] ?? '';
+    const wholesale = runs[i + 5 + offset] ?? '';
 
     // The net price must be exactly gross / (1 + VAT), to the cent.
     if (net !== null) {
@@ -247,12 +276,19 @@ for (const [page, expected] of Object.entries(PRICED_PAGES)) {
       fail(page, `price not followed by a VAT statement: ${JSON.stringify(vat)}`);
     }
 
+    if (!RETAIL_PATTERN.test(retail)) {
+      fail(page, `price not followed by the retail note: ${JSON.stringify(retail)}`);
+    }
+    if (!MIN_ORDER_PATTERN.test(wholesale)) {
+      fail(page, `price not followed by the wholesale threshold: ${JSON.stringify(wholesale)}`);
+    }
+
     found.push({
       amount,
       unit,
       net,
       vat,
-      note: MIN_ORDER_PATTERN.test(wholesale) ? wholesale : null,
+      note: `${retail} · ${wholesale}`,
     });
   });
 
@@ -269,6 +305,8 @@ for (const [page, expected] of Object.entries(PRICED_PAGES)) {
 }
 
 /* ------------------------------------------------------------------ */
+
+warnings.forEach((warning) => console.warn(`\nWarning: ${warning}`));
 
 if (problems.length > 0) {
   console.error(`\n${problems.length} problem(s):`);

@@ -3,14 +3,19 @@
  * Compact action bar for phones (redesign 2026): call, or ask for a price.
  * Both targets are at least 44 × 44 px and the bar respects the iPhone home
  * indicator. It is not shown from lg up, where the header carries the same
- * actions, and it slides away while the contact form is on screen so it never
- * covers the submit button.
+ * actions, and it slides away while the contact or order form is on screen so
+ * it never covers the submit button. On a product page the price button opens
+ * that page's order form.
  */
-import { getLangFromUrl, useTranslations, anchorLink } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, anchorLink, stripLocale, findRouteKey } from '../i18n/utils';
+import { PRODUCT_KEYS } from '../config/pricing';
 import { siteConfig } from '../config/site';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const routeKey = findRouteKey(stripLocale(Astro.url.pathname));
+const quoteHref = PRODUCT_KEYS.some((key) => key === routeKey) ? '#order' : anchorLink('contact', lang);
 ---
 
 <nav
@@ -28,7 +33,7 @@ const t = useTranslations(lang);
     {t('bar.call')}
   </a>
   <a
-    href={anchorLink('contact', lang)}
+    href={quoteHref}
     class="inline-flex min-h-12 flex-[1.4] items-center justify-center rounded-2xl bg-wood-600 px-4 text-base font-bold text-white active:bg-wood-700"
   >
     {t('nav.cta')}
@@ -36,16 +41,21 @@ const t = useTranslations(lang);
 </nav>
 
 <script>
-  // Step aside while the contact section is on screen.
+  // Step aside while a form section (contact, order) is on screen.
   const bar = document.getElementById('mobile-action-bar');
-  const contact = document.getElementById('contact');
-  if (bar && contact && 'IntersectionObserver' in window) {
-    new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) bar.setAttribute('data-away', '');
+  const forms = ['contact', 'order']
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+  if (bar && forms.length > 0 && 'IntersectionObserver' in window) {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
+        if (visible.size > 0) bar.setAttribute('data-away', '');
         else bar.removeAttribute('data-away');
       },
       { threshold: 0.15 },
-    ).observe(contact);
+    );
+    forms.forEach((el) => observer.observe(el));
   }
 </script>

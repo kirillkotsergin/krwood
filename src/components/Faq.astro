@@ -1,17 +1,13 @@
 ---
 /**
- * FAQ section with matching FAQPage JSON-LD, shared by the landing page and
- * the lignin pellets page.
+ * FAQ section, shared by the home page and the four product pages.
  *
  * Questions are written as direct answers so search and AI engines can quote
- * them. The markup mirrors the visible text word for word, as Google
- * requires. FAQ rich results are shown only for government and health sites,
- * so the JSON-LD is not for a snippet: it hands Bing and AI engines the
- * question/answer pairs directly.
- *
- * Callers pass answers with every figure already filled in (see
- * `fillPlaceholders` in src/i18n/utils.ts), so an answer cannot contradict
- * the price block or spec table on the same page.
+ * them. Callers pass `faqEntries()` from src/config/faq.ts — the same list
+ * the page's FAQPage node in the JSON-LD @graph is built from (Layout.astro),
+ * so the markup mirrors the visible text word for word, as Google requires.
+ * Every figure in an answer is already filled in from config, so an answer
+ * cannot contradict the price block or spec table on the same page.
  *
  * Redesign 2026: topic chips and a search box narrow a long list (JavaScript
  * only). Every question and answer stays in the HTML at all times — the
@@ -34,7 +30,7 @@ export interface FaqTopic {
 }
 
 interface Props {
-  /** Section id, also used for the JSON-LD @id fragment. */
+  /** Section id. */
   id: string;
   eyebrow: string;
   title: string;
@@ -53,21 +49,6 @@ const t = useTranslations(lang);
 const searchable = items.length >= 6;
 const chip =
   'min-h-11 rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-bold text-stone-700 transition-colors hover:border-forest-700 aria-pressed:border-graphite-900 aria-pressed:bg-graphite-900 aria-pressed:text-white';
-const origin = Astro.site ?? new URL(Astro.url.origin);
-const pageUrl = new URL(Astro.url.pathname, origin).href;
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': `${pageUrl}#${id}`,
-  isPartOf: { '@id': `${pageUrl}#webpage` },
-  inLanguage: languageTags[lang],
-  mainEntity: items.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: { '@type': 'Answer', text: item.answer },
-  })),
-};
 ---
 
 <section id={id} class={`scroll-mt-20 ${sectionClass}`}>
@@ -186,4 +167,3 @@ const faqSchema = {
   });
 </script>
 
-<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

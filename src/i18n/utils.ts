@@ -3,6 +3,7 @@
  *
  * Routing contract (mirrors `i18n` in astro.config.ts):
  *   et -> /            (default locale, no prefix)
+ *   ru -> /ru/
  *   en -> /en/
  *   pl -> /pl/
  *   it -> /it/
@@ -139,7 +140,7 @@ export function anchorLink(id: string, lang: Lang): string {
   return `${localizePath('/', lang)}#${id}`;
 }
 
-/** One hreflang alternate per locale, plus x-default pointing at Estonian. */
+/** One hreflang alternate per locale. x-default is added by Layout.astro. */
 export interface AlternateLink {
   lang: Lang;
   hreflang: string;

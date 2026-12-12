@@ -57,16 +57,19 @@ KEEP_BACKUPS="${KRWOOD_KEEP_BACKUPS:-5}"
 PROTECTED=('.well-known')
 
 # Files that must exist in dist/ or the deploy aborts.
-REQUIRED=('index.html' 'en/index.html' 'pl/index.html' 'it/index.html' '.htaccess' 'contact.php' 'counter.php')
+REQUIRED=('index.html' 'ru/index.html' 'en/index.html' 'pl/index.html' 'it/index.html' '.htaccess' 'contact.php' 'counter.php' 'llms.txt' 'llms-full.txt')
 
 SITE_URL='https://krwood.ee'
 
 # Public URLs that must return 200 after deploying.
 SMOKE_PATHS=(
-  '/' '/en/' '/pl/' '/it/'
-  '/ligniin-pelletid/' '/en/lignin-pellets/' '/pl/pellet-ligninowy/' '/it/pellet-di-lignina/'
-  '/turbabrikett/' '/en/peat-briquettes/' '/pl/brykiet-torfowy/' '/it/bricchetti-di-torba/'
-  '/privacy/'
+  '/' '/ru/' '/en/' '/pl/' '/it/'
+  '/pelletid-6-mm/' '/ru/pellety-6-mm/' '/en/wood-pellets-6-mm/' '/pl/pellet-drzewny-6-mm/' '/it/pellet-di-legno-6-mm/'
+  '/pelletid-8-mm/' '/ru/pellety-8-mm/' '/en/wood-pellets-8-mm/' '/pl/pellet-drzewny-8-mm/' '/it/pellet-di-legno-8-mm/'
+  '/ligniin-pelletid/' '/ru/ligninovye-pellety/' '/en/lignin-pellets/' '/pl/pellet-ligninowy/' '/it/pellet-di-lignina/'
+  '/turbabrikett/' '/ru/torfyanoy-briket/' '/en/peat-briquettes/' '/pl/brykiet-torfowy/' '/it/bricchetti-di-torba/'
+  '/privacy/' '/ru/privacy/'
+  '/llms.txt' '/llms-full.txt'
 )
 
 # Redirects that must resolve in a known number of hops, to a known URL.
@@ -98,6 +101,13 @@ REDIRECT_CHECKS=(
   "http://www.krwood.ee/lignin-pellets|1|$SITE_URL/ligniin-pelletid/"
   "http://krwood.ee/en|1|$SITE_URL/en/"
   "https://www.krwood.ee/sitemap.xml|1|$SITE_URL/sitemap-index.xml"
+
+  # Estonian slugs under /ru/ (added 2026-12-11): someone who swaps et for ru
+  # in the address bar lands on the Russian page in one hop.
+  "$SITE_URL/ru/pelletid-6-mm/|1|$SITE_URL/ru/pellety-6-mm/"
+  "$SITE_URL/ru/pelletid-8-mm/|1|$SITE_URL/ru/pellety-8-mm/"
+  "$SITE_URL/ru/ligniin-pelletid/|1|$SITE_URL/ru/ligninovye-pellety/"
+  "$SITE_URL/ru/turbabrikett|1|$SITE_URL/ru/torfyanoy-briket/"
 )
 
 # A path that does not exist must 404, not redirect. If the trailing-slash
@@ -346,6 +356,14 @@ info "pages ................... $(find "$DIST" -name '*.html' | wc -l | tr -d ' 
 step "Verifying the sitemap"
 node "$PROJECT_ROOT/scripts/check-sitemap.mjs" "$DIST" 2>&1 | sed 's/^/    /' \
   || die "The sitemap does not match the build — refusing to deploy."
+
+# Prices in the JSON-LD against the visible ones, and the page rules of the
+# 2026-12 rework (one @graph, FAQ = FAQPage, unique titles, tables, llms).
+step "Verifying prices and pages"
+node "$PROJECT_ROOT/scripts/check-pricing.mjs" "$DIST" 2>&1 | sed 's/^/    /' \
+  || die "Prices on the pages and in the structured data disagree — refusing to deploy."
+node "$PROJECT_ROOT/scripts/check-pages.mjs" "$DIST" 2>&1 | sed 's/^/    /' \
+  || die "A page breaks the page rules — refusing to deploy."
 
 # ---------------------------------------------------------------------------
 # Package and upload

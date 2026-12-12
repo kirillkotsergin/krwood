@@ -106,7 +106,7 @@ export const siteConfig: SiteConfig = {
     street: 'Saha tee 18d',
     locality: 'Loo',
     postalCode: '74201',
-    region: 'Harjumaa',
+    region: 'Harju maakond',
     countryCode: 'EE',
   },
 

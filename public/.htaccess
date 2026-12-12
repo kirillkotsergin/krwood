@@ -55,6 +55,14 @@ Options -Indexes
   RewriteRule ^lignin-pellets/?$    https://krwood.ee/ligniin-pelletid/ [R=301,L]
   RewriteRule ^pl/lignin-pellets/?$ https://krwood.ee/pl/pellet-ligninowy/ [R=301,L]
 
+  # The Russian product pages have Russian slugs (owner's brief, 11.12.2026).
+  # The Estonian slug under /ru/ is the URL people and links guess first, so
+  # it answers 301 to the real page instead of 404.
+  RewriteRule ^ru/turbabrikett/?$     https://krwood.ee/ru/torfyanoy-briket/ [R=301,L]
+  RewriteRule ^ru/pelletid-6-mm/?$    https://krwood.ee/ru/pellety-6-mm/ [R=301,L]
+  RewriteRule ^ru/pelletid-8-mm/?$    https://krwood.ee/ru/pellety-8-mm/ [R=301,L]
+  RewriteRule ^ru/ligniin-pelletid/?$ https://krwood.ee/ru/ligninovye-pellety/ [R=301,L]
+
   # Collapse the directory-index duplicate onto the canonical URL.
   RewriteRule ^index\.html$      https://krwood.ee/ [R=301,L]
   RewriteRule ^(.+)/index\.html$ https://krwood.ee/$1/ [R=301,L]

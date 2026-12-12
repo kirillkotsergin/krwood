@@ -9,7 +9,8 @@
  * contact form with "company" preselected (`data-role`, handled in Contact.astro).
  * White text on the terracotta button is 5.28:1 (wood-600), WCAG 2.2 AA.
  */
-import { getLangFromUrl, useTranslations, anchorLink } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, anchorLink, fillPlaceholders } from '../i18n/utils';
+import { copyValues } from '../config/copy';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -68,7 +69,7 @@ const metrics = [
         style="--animate-delay:160ms"
         class="mt-7 max-w-2xl text-lg leading-relaxed text-stone-600 sm:text-xl"
       >
-        {t('hero.subtitle')}
+        {fillPlaceholders(t('hero.subtitle'), copyValues(lang))}
       </p>
 
       <!-- Actions -->

@@ -1,10 +1,17 @@
 <?php
 /**
- * krwood.ee — contact form handler
+ * krwood.ee — contact and order form handler
  *
  * The site itself is a static Astro build; this is the only dynamic endpoint.
  * It runs on the Radicenter cPanel host (PHP 8.3) straight out of the document
  * root, so no extra server configuration is needed.
+ *
+ * Two forms post here: the enquiry form in the contact section (name, email,
+ * message) and the order form on the product pages (form=order: product,
+ * pack, quantity, pickup or delivery, and a phone number or an email — one of
+ * the two is enough, owner's brief 11.12.2026). For an order the message is
+ * composed here from those fields, so the owner reads them the same way
+ * whatever language the visitor used.
  *
  * Returns JSON: {"ok":true} on success, {"ok":false,"error":"..."} otherwise.
  */
@@ -124,6 +131,8 @@ if (throttled($ip)) {
     respond(false, 429, 'too_many_requests');
 }
 
+$isOrder = clean_field('form', 10) === 'order';
+
 $name    = clean_field('name', 120);
 $email   = clean_field('email', 180);
 $phone   = clean_field('phone', 40);
@@ -131,12 +140,47 @@ $message = clean_field('message', 4000);
 $lang    = clean_field('lang', 5);
 $consent = isset($_POST['consent']) && (string) $_POST['consent'] !== '';
 
-if ($name === '' || $message === '' || !$consent) {
-    respond(false, 422, 'missing_required_fields');
-}
+if ($isOrder) {
+    // The order form: the goods and how to get them, then a way to reply.
+    $product  = clean_field('product', 120);
+    $format   = clean_field('format', 160);
+    $quantity = clean_field('quantity', 10);
+    $method   = clean_field('method', 10);
+    $address  = clean_field('address', 300);
+    $estimate = clean_field('estimate', 160);
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    respond(false, 422, 'invalid_email');
+    if ($name === '' || $product === '' || !$consent || !preg_match('/^\d{1,4}$/', $quantity) || (int) $quantity < 1) {
+        respond(false, 422, 'missing_required_fields');
+    }
+    if (!in_array($method, ['pickup', 'delivery'], true) || ($method === 'delivery' && $address === '')) {
+        respond(false, 422, 'missing_required_fields');
+    }
+    // A phone number or a valid email — one of the two is enough.
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        respond(false, 422, 'invalid_email');
+    }
+    if ($email === '' && $phone === '') {
+        respond(false, 422, 'missing_required_fields');
+    }
+
+    $message = implode("\n", array_filter([
+        'ORDER',
+        'Product:   ' . $product,
+        'Pack:      ' . ($format !== '' ? $format : '—'),
+        'Quantity:  ' . $quantity,
+        'Receipt:   ' . ($method === 'pickup' ? 'pickup at the Loo warehouse' : 'delivery'),
+        $method === 'delivery' ? 'Address:   ' . $address : '',
+        'Estimate:  ' . ($estimate !== '' ? $estimate : '—') . ' (goods only, as shown on the site)',
+        $message !== '' ? "\n" . $message : '',
+    ], static fn (string $line): bool => $line !== ''));
+} else {
+    if ($name === '' || $message === '' || !$consent) {
+        respond(false, 422, 'missing_required_fields');
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        respond(false, 422, 'invalid_email');
+    }
 }
 
 // Single-line fields must never contain newlines destined for mail headers.
@@ -147,7 +191,7 @@ if (has_header_injection($name) || has_header_injection($email) || has_header_in
 // Keep in step with `languages` in src/i18n/ui.ts. An unknown value falls
 // back to 'et', so a language missing here is mislabelled in the enquiry
 // email rather than rejected.
-$allowedLangs = ['et', 'en', 'pl', 'it'];
+$allowedLangs = ['et', 'ru', 'en', 'pl', 'it'];
 if (!in_array($lang, $allowedLangs, true)) {
     $lang = 'et';
 }
@@ -156,13 +200,13 @@ if (!in_array($lang, $allowedLangs, true)) {
 // Compose and send
 // --------------------------------------------------------------------------
 
-$subject = sprintf('[krwood.ee] New enquiry from %s (%s)', $name, strtoupper($lang));
+$subject = sprintf('[krwood.ee] %s from %s (%s)', $isOrder ? 'New order' : 'New enquiry', $name, strtoupper($lang));
 
 $body = implode("\n", [
     'New enquiry submitted via krwood.ee',
     str_repeat('-', 52),
     'Name:     ' . $name,
-    'Email:    ' . $email,
+    'Email:    ' . ($email !== '' ? $email : '—'),
     'Phone:    ' . ($phone !== '' ? $phone : '—'),
     'Language: ' . strtoupper($lang),
     str_repeat('-', 52),
@@ -181,9 +225,13 @@ $headers = [
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
     'From: ' . sprintf('=?UTF-8?B?%s?= <%s>', base64_encode(MAIL_FROM_NAME), MAIL_FROM),
-    'Reply-To: ' . $email,
     'X-Mailer: krwood.ee',
 ];
+// Reply-To only when there is an address to reply to: an order may come with
+// a phone number alone.
+if ($email !== '') {
+    $headers[] = 'Reply-To: ' . $email;
+}
 
 $sent = @mail(
     MAIL_TO,
@@ -194,7 +242,7 @@ $sent = @mail(
 );
 
 if (!$sent) {
-    error_log('krwood.ee contact form: mail() failed for ' . $email);
+    error_log('krwood.ee contact form: mail() failed for ' . ($email !== '' ? $email : $phone));
     respond(false, 502, 'mail_failed');
 }
 

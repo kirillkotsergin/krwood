@@ -12,6 +12,7 @@
     "check": "astro check",
     "check:pricing": "node scripts/check-pricing.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
     "astro": "astro",
     "deploy": "bash scripts/deploy.sh",
     "deploy:dry": "bash scripts/deploy.sh --dry-run",

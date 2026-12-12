@@ -1,0 +1,244 @@
+---
+/**
+ * Wood pellets product page, 6 mm or 8 mm — one component for both diameters
+ * (the 6 mm page since 02.12.2026, the 8 mm page since 11.12.2026).
+ *
+ * Order of sections, the owner's brief of 11.12.2026 (block 3): first screen
+ * with breadcrumbs, H1, short answer and the order card → spec table → where
+ * the pellet fits and where it does not → about the product → 6 mm or 8 mm →
+ * all four fuels compared → pickup in Loo and delivery → FAQ → order form.
+ *
+ * Every figure is the one the rest of the site uses: prices from
+ * src/config/pricing.ts, spec rows from src/config/products.ts, FAQ from
+ * src/config/faq.ts (the same list the FAQPage node is built from). There is
+ * no photo of the wood pellets yet, so the page carries none and its Product
+ * node has no `image`.
+ */
+import { getLangFromUrl, useTranslations, routePath, fillPlaceholders } from '../i18n/utils';
+import { pricing, formatPrice } from '../config/pricing';
+import { copyValues } from '../config/copy';
+import { faqEntries } from '../config/faq';
+import { productSpecRows } from '../config/products';
+import { PELLET_CERTIFICATION } from '../config/specs';
+import ProductHero from './ProductHero.astro';
+import SpecTable, { type SpecTableRow } from './SpecTable.astro';
+import FitLimits from './FitLimits.astro';
+import FuelTable from './FuelTable.astro';
+import LocalDelivery from './LocalDelivery.astro';
+import Faq from './Faq.astro';
+import OrderForm from './OrderForm.astro';
+
+interface Props {
+  size: 6 | 8;
+}
+
+const { size } = Astro.props;
+const product = size === 6 ? 'pellet6mm' : 'pellet8mm';
+const other = size === 6 ? 'pellet8mm' : 'pellet6mm';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const values = copyValues(lang, product);
+const fill = (text: string) => fillPlaceholders(text, values);
+
+/* ------------------------------------------------------------------ */
+/* Content                                                            */
+/* ------------------------------------------------------------------ */
+
+// The three figures the home page's hero shows.
+const facts = [
+  { label: t('hero.stat1Label'), value: `${t('hero.stat1Value')} ${t('hero.stat1Unit')}` },
+  { label: t('hero.stat2Label'), value: `${t('hero.stat2Value')} ${t('hero.stat2Unit')}` },
+  { label: t('hero.stat3Label'), value: `${t('hero.stat3Value')} ${t('hero.stat3Unit')}` },
+];
+
+// The Product node's rows (diameter first, picked out), then the prices.
+const specRows: SpecTableRow[] = [
+  ...productSpecRows(product, t).map((row, index) => ({ ...row, highlight: index === 0 })),
+  { label: t('specs.row.retailPrice'), value: fill(t('specs.value.retail')) },
+  { label: t('specs.row.wholesalePrice'), value: fill(t('specs.value.wholesale')) },
+];
+
+const fitItems =
+  size === 6
+    ? [t('pellet6.fit.i1'), t('pellet6.fit.i2'), t('pellet6.fit.i3'), t('pellet6.fit.i4')]
+    : [t('pellet8.fit.i1'), t('pellet8.fit.i2'), t('pellet8.fit.i3')];
+
+// 6 mm: the home page's four reasons, as they are worded there. 8 mm: its own.
+const benefits =
+  size === 6
+    ? [
+        { title: t('features.heat.title'), text: t('features.heat.text') },
+        { title: t('features.ash.title'), text: t('features.ash.text') },
+        { title: t('features.eco.title'), text: t('features.eco.text') },
+        { title: t('features.quality.title'), text: t('features.quality.text') },
+      ]
+    : ([1, 2, 3, 4] as const).map((n) => ({
+        title: t(`pellet8.benefits.b${n}.title`),
+        text: fill(t(`pellet8.benefits.b${n}.text`)),
+      }));
+
+// 6 mm against 8 mm. The quality figures are identical, so only what differs
+// (use, price) gets a row, plus the class they share.
+const mm = t('unit.mm');
+const compareRows = [
+  { label: t('specs.row.diameter'), a: `6 ${mm}`, b: `8 ${mm}` },
+  { label: t('pellet6.compare.use'), a: t('specs.d6.desc'), b: t('specs.d8.desc') },
+  {
+    label: t('pellet6.compare.price'),
+    a: formatPrice(pricing.pellet6mm.amount, lang),
+    b: formatPrice(pricing.pellet8mm.amount, lang),
+  },
+  { label: t('pellet6.compare.grade'), a: PELLET_CERTIFICATION.name, b: PELLET_CERTIFICATION.name },
+];
+---
+
+<article>
+  <ProductHero
+    product={product}
+    title={t(`pellet${size}.hero.title`)}
+    titleAccent={t(`pellet${size}.hero.titleAccent`)}
+    answer={fill(t(`pellet${size}.answer.text`))}
+    badge={t('hero.badge')}
+    facts={facts}
+  />
+
+  <SpecTable
+    id={`pellet${size}-specs`}
+    title={t(`pellet${size}.specs.title`)}
+    subtitle={t('pellet6.specs.subtitle')}
+    rows={specRows}
+  />
+
+  <FitLimits
+    id={`pellet${size}-fit`}
+    title={t(`pellet${size}.fit.title`)}
+    groups={[{ items: fitItems }]}
+    limits={[t(`pellet${size}.limit.i1`), t('fit.limit.woodStoves')]}
+    links={[
+      { href: routePath(other, lang), label: t(`pellet${size}.compare.link`) },
+      { href: routePath('peatBriquettes', lang), label: t('nav.peat') },
+    ]}
+  />
+
+  <!-- ==================== About the product ==================== -->
+  <section id={`pellet${size}-overview`} class="scroll-mt-20 bg-stone-50 py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mx-auto max-w-3xl">
+        <p
+          data-animate
+          class="inline-flex items-center gap-2 rounded-full bg-forest-100 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-forest-700"
+        >
+          <span class="size-1.5 rounded-full bg-forest-500"></span>
+          {t('pellet6.overview.eyebrow')}
+        </p>
+        <h2 data-animate style="--animate-delay:60ms" class="mt-5 text-3xl sm:text-4xl lg:text-5xl">
+          {t(`pellet${size}.overview.title`)}
+        </h2>
+        <p data-animate style="--animate-delay:120ms" class="mt-6 text-lg leading-relaxed text-stone-600">
+          {t(`pellet${size}.overview.p1`)}
+        </p>
+        <p data-animate style="--animate-delay:160ms" class="mt-4 text-lg leading-relaxed text-stone-600">
+          {t(`pellet${size}.overview.p2`)}
+        </p>
+      </div>
+
+      <h3 data-animate class="mt-16 text-center text-2xl sm:text-3xl">{t(`pellet${size}.benefits.title`)}</h3>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          benefits.map((benefit) => (
+            <li
+              data-animate
+              data-animate-stagger
+              class="rounded-2xl border border-stone-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-wood-200 hover:shadow-xl"
+            >
+              <h4 class="text-lg font-bold text-stone-900">{benefit.title}</h4>
+              <p class="mt-3 text-[0.9375rem] leading-relaxed text-stone-600">{benefit.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 6 mm or 8 mm ==================== -->
+  <section id={`pellet${size}-compare`} class="scroll-mt-20 bg-stone-100/70 py-20 lg:py-28">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8">
+      <h2 data-animate class="text-3xl sm:text-4xl lg:text-5xl">{t(`pellet${size}.compare.title`)}</h2>
+      <p data-animate style="--animate-delay:60ms" class="mt-5 text-lg leading-relaxed text-stone-600">
+        {t(`pellet${size}.compare.lead`)}
+      </p>
+
+      <div
+        data-animate
+        style="--animate-delay:120ms"
+        class="mt-8 overflow-x-auto rounded-3xl border border-stone-200 bg-white shadow-sm"
+      >
+        <table class="w-full min-w-[34rem] border-collapse text-left">
+          <caption class="sr-only">{t(`pellet${size}.compare.title`)}</caption>
+          <thead class="bg-stone-100">
+            <tr>
+              <td class="px-6 py-3"></td>
+              <th scope="col" class={`px-6 py-3 text-xs font-bold uppercase tracking-wider ${size === 6 ? 'text-wood-700' : 'text-stone-600'}`}>
+                {t('specs.d6.title')}
+              </th>
+              <th scope="col" class={`px-6 py-3 text-xs font-bold uppercase tracking-wider ${size === 8 ? 'text-wood-700' : 'text-stone-600'}`}>
+                {t('specs.d8.title')}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              compareRows.map((row) => (
+                <tr class="border-t border-stone-100 align-top">
+                  <th scope="row" class="px-6 py-4 font-medium text-stone-600">
+                    {row.label}
+                  </th>
+                  <td class="px-6 py-4 font-bold text-stone-900">{row.a}</td>
+                  <td class="px-6 py-4 font-bold text-stone-900">{row.b}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p data-animate class="mt-4 text-sm leading-relaxed text-stone-600">{values.vatNote}</p>
+
+      <a
+        data-animate
+        href={routePath(other, lang)}
+        class="group mt-6 inline-flex items-center gap-2 rounded-full bg-forest-700 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:scale-[1.02] hover:bg-forest-600 hover:shadow-lg active:scale-100"
+      >
+        {t(`pellet${size}.compare.link`)}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-4 transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <FuelTable current={product} id="fuel-compare" />
+
+  <LocalDelivery />
+
+  <Faq
+    id={`pellet${size}-faq`}
+    eyebrow={t('pellet6.faq.eyebrow')}
+    title={t(`pellet${size}.faq.title`)}
+    items={faqEntries(product, lang)}
+    class="bg-white py-20 lg:py-28"
+  />
+
+  <OrderForm product={product} />
+</article>

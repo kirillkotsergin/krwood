@@ -6,9 +6,9 @@
  *
  * keys.json:
  *   { "anchor": "hero.ctaSecondary",
- *     "keys": { "hero.ctaB2b": { "et": "…", "en": "…", "pl": "…", "it": "…" } } }
+ *     "keys": { "hero.ctaB2b": { "et": "…", "ru": "…", "en": "…", "pl": "…", "it": "…" } } }
  *
- * The dictionaries are located by their `const et|en|pl|it` declarations.
+ * The dictionaries are located by their `const et|ru|en|pl|it` declarations.
  */
 const fs = require('fs');
 
@@ -23,7 +23,8 @@ const BACKSLASH = String.fromCharCode(92);
 const quote = (value) =>
   "'" + String(value).split(BACKSLASH).join(BACKSLASH + BACKSLASH).split("'").join(BACKSLASH + "'") + "'";
 
-const languages = ['et', 'en', 'pl', 'it'];
+// In the order the dictionaries stand in the file.
+const languages = ['et', 'ru', 'en', 'pl', 'it'];
 const declaration = (lang) => new RegExp(`^(export )?const ${lang}\\b`);
 
 // Work from the last dictionary to the first, so line numbers above stay valid.
@@ -57,4 +58,4 @@ for (const lang of [...languages].reverse()) {
 
 const result = lines.join('\n');
 fs.writeFileSync(file, crlf ? result.replace(/\n/g, '\r\n') : result);
-console.log('добавлено ключей:', Object.keys(spec.keys).length, '× 4 языка');
+console.log('добавлено ключей:', Object.keys(spec.keys).length, `× ${languages.length} языков`);

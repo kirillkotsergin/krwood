@@ -10,6 +10,9 @@
  * src/pages/ to match.
  *
  * An empty string means "the locale root".
+ *
+ * Russian slugs are transliterated Russian words. The Estonian slugs under /ru/
+ * (/ru/turbabrikett/ and the rest) answer 301 to them: see public/.htaccess.
  */
 
 import type { Lang } from './ui';
@@ -17,30 +20,42 @@ import type { Lang } from './ui';
 export const routes = {
   home: {
     et: '',
+    ru: '',
     en: '',
     pl: '',
     it: '',
   },
   privacy: {
     et: 'privacy',
+    ru: 'privacy',
     en: 'privacy',
     pl: 'privacy',
     it: 'privacy',
   },
   ligninPellets: {
     et: 'ligniin-pelletid',
+    ru: 'ligninovye-pellety',
     en: 'lignin-pellets',
     pl: 'pellet-ligninowy',
     it: 'pellet-di-lignina',
   },
   pellet6mm: {
     et: 'pelletid-6-mm',
+    ru: 'pellety-6-mm',
     en: 'wood-pellets-6-mm',
     pl: 'pellet-drzewny-6-mm',
     it: 'pellet-di-legno-6-mm',
   },
+  pellet8mm: {
+    et: 'pelletid-8-mm',
+    ru: 'pellety-8-mm',
+    en: 'wood-pellets-8-mm',
+    pl: 'pellet-drzewny-8-mm',
+    it: 'pellet-di-legno-8-mm',
+  },
   peatBriquettes: {
     et: 'turbabrikett',
+    ru: 'torfyanoy-briket',
     en: 'peat-briquettes',
     pl: 'brykiet-torfowy',
     it: 'bricchetti-di-torba',
