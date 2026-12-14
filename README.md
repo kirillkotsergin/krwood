@@ -759,7 +759,13 @@ npm run check + build
 challenge files — removing it breaks HTTPS certificate renewal.
 
 Anything else you place in `public_html` by hand **will be deleted** on the
-next deploy. Put it in `public/` in this repo instead.
+next deploy. Put it in `public/` in this repo instead, unless it must not be in
+the repository at all. In that case list its top-level name, one per line, in
+`~/.deploy/protected.list` **on the server**. Both `deploy.sh` and the Actions
+workflow read that list and leave those paths alone: no `--delete`, no copy in
+the backup, nothing removed on rollback. The list is kept only on the server,
+so the names in it never appear in this public repository. A dry run prints
+how many entries it found (`server-protected paths`).
 
 ### Rollback
 

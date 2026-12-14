@@ -166,6 +166,32 @@ for p in "${PROTECTED[@]}"; do
   RSYNC_EXCLUDES+=" --exclude='${p}/' --exclude='${p}'"
 done
 
+# More paths to keep, listed on the server only: $REMOTE_BASE/protected.list,
+# one top-level name per line. Private tools placed in the document root by
+# hand live there, so a deploy neither deletes them (--delete), nor copies
+# them into a backup, nor wipes them on --rollback -- and their names never
+# appear in this repository. Pasted verbatim into the remote scripts below;
+# single-quoted, so nothing in it is expanded on this machine.
+#
+# `${a[@]+"${a[@]}"}` rather than "${a[@]}": the server's bash predates 4.4,
+# where an empty array under `set -u` counts as unbound.
+READ_PROTECTED='
+EXTRA_EX=(); TAR_EX=(); KEEP_EX=()
+if [ -f "$BASE/protected.list" ]; then
+  while IFS= read -r p || [ -n "$p" ]; do
+    p="${p%%#*}"; p="${p//[[:space:]]/}"
+    [ -n "$p" ] || continue
+    case "$p" in
+      *[!A-Za-z0-9._-]*|.|..) echo "ABORT: bad entry in protected.list: $p"; exit 1 ;;
+    esac
+    EXTRA_EX+=("--exclude=/$p/" "--exclude=/$p")
+    TAR_EX+=("--exclude=./$p")
+    KEEP_EX+=("!" "-name" "$p")
+  done < "$BASE/protected.list"
+  echo "    server-protected paths .. ${#TAR_EX[@]} (from protected.list)"
+fi
+'
+
 # ---------------------------------------------------------------------------
 # Preflight
 # ---------------------------------------------------------------------------
@@ -294,8 +320,10 @@ if [ "$MODE" = 'rollback' ]; then
 
   ssh "${SSH_OPTS[@]}" "$SSH_HOST" "bash -s" <<REMOTE
 set -eu
+BASE='$REMOTE_BASE'
 BACKUPS='$BACKUPS'
 DOCROOT='$DOCROOT'
+$READ_PROTECTED
 
 LATEST=\$(ls -1t "\$BACKUPS"/*.tar.gz 2>/dev/null | head -1 || true)
 [ -n "\$LATEST" ] || { echo "No backups found in \$BACKUPS"; exit 1; }
@@ -304,8 +332,8 @@ gzip -t "\$LATEST"
 echo "restoring: \$(basename "\$LATEST")"
 
 cd "\$DOCROOT"
-find . -mindepth 1 -maxdepth 1 $(printf "! -name '%s' " "${PROTECTED[@]}") -exec rm -rf {} +
-tar -xzf "\$LATEST" -C "\$DOCROOT"
+find . -mindepth 1 -maxdepth 1 $(printf "! -name '%s' " "${PROTECTED[@]}") \${KEEP_EX[@]+"\${KEEP_EX[@]}"} -exec rm -rf {} +
+tar -xzf "\$LATEST" -C "\$DOCROOT" \${TAR_EX[@]+"\${TAR_EX[@]}"}
 
 find "\$DOCROOT" -type d -exec chmod 755 {} +
 find "\$DOCROOT" -type f -exec chmod 644 {} +
@@ -425,11 +453,12 @@ rm -f "\$UPLOAD"
 # Guard: never sync an empty staging directory over a live site.
 [ -f "\$STAGING/index.html" ] || { echo "ABORT: staging has no index.html"; exit 1; }
 echo "    staging ................. \$(find "\$STAGING" -type f | wc -l | tr -d ' ') files"
+$READ_PROTECTED
 
 if [ "\$DRY" = '1' ]; then
   echo
   echo "    changes rsync would make:"
-  rsync -rlt --delete --itemize-changes --dry-run $RSYNC_EXCLUDES \
+  rsync -rlt --delete --itemize-changes --dry-run $RSYNC_EXCLUDES \${EXTRA_EX[@]+"\${EXTRA_EX[@]}"} \
     "\$STAGING/" "\$DOCROOT/" | sed 's/^/      /'
   rm -rf "\$STAGING"
   exit 0
@@ -437,12 +466,12 @@ fi
 
 # --- back up the current site so --rollback has something to restore ---
 if [ -n "\$(find "\$DOCROOT" -mindepth 1 -maxdepth 1 ! -name '.well-known' -print -quit)" ]; then
-  tar -czf "\$BACKUPS/\$STAMP.tar.gz" -C "\$DOCROOT" --exclude='./.well-known' . 2>/dev/null
+  tar -czf "\$BACKUPS/\$STAMP.tar.gz" -C "\$DOCROOT" --exclude='./.well-known' \${TAR_EX[@]+"\${TAR_EX[@]}"} . 2>/dev/null
   echo "    backup .................. \$(basename "\$BACKUPS/\$STAMP.tar.gz") (\$(du -h "\$BACKUPS/\$STAMP.tar.gz" | cut -f1))"
 fi
 
 # --- the actual swap: one rsync pass, .well-known untouched ---
-rsync -rlt --delete --chmod=D755,F644 $RSYNC_EXCLUDES "\$STAGING/" "\$DOCROOT/"
+rsync -rlt --delete --chmod=D755,F644 $RSYNC_EXCLUDES \${EXTRA_EX[@]+"\${EXTRA_EX[@]}"} "\$STAGING/" "\$DOCROOT/"
 echo "    synced .................. \$(find "\$DOCROOT" -type f | wc -l | tr -d ' ') files in docroot"
 
 # --- prune old backups ---

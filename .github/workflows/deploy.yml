@@ -107,6 +107,19 @@ jobs:
             echo "::notice::Dry run - no files will be written to the server."
           fi
 
+          # Paths listed in ~/.deploy/protected.list on the server are kept
+          # out of --delete, as scripts/deploy.sh does. The list lives only on
+          # the server, so their names are not in this repository.
+          PROTECTED_EX=()
+          while IFS= read -r p; do
+            p="${p%%#*}"; p="${p//[[:space:]]/}"
+            [[ "$p" =~ ^[A-Za-z0-9._-]+$ ]] && [ "$p" != . ] && [ "$p" != .. ] || continue
+            PROTECTED_EX+=(--exclude "/$p/" --exclude "/$p")
+          done < <(ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o StrictHostKeyChecking=yes \
+                     -o UserKnownHostsFile=~/.ssh/known_hosts "$SSH_USER@$SSH_HOST" \
+                     'cat ~/.deploy/protected.list 2>/dev/null' || true)
+          echo "Server-protected paths: $(( ${#PROTECTED_EX[@]} / 4 ))"
+
           rsync \
             --recursive \
             --links \
@@ -122,6 +135,7 @@ jobs:
             --exclude 'cgi-bin/' \
             --exclude 'error_log' \
             --exclude '.user.ini' \
+            "${PROTECTED_EX[@]}" \
             -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
             dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH"
 

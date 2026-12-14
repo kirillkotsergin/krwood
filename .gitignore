@@ -27,3 +27,11 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Private server-side tools, uploaded over SSH and never committed: their
+# code, configs (password hashes) and databases stay out of the repository.
+/private/
+*.sqlite
+*.sqlite3
+*.db
+config.local.php
